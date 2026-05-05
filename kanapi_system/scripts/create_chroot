@@ -130,7 +130,9 @@ install_package() {
     done
 
     if [[ -n "$deps" ]]; then
-      install_package $deps
+      for dep in $deps; do
+        install_package $dep
+      done
     fi
   fi
   popd >/dev/null
