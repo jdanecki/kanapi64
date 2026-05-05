@@ -2,7 +2,10 @@
 
 # TODO: allow to specify version
 # TODO: allow using a file
-# TODO: deps
+
+set -e          # exit on error
+set -u          # use of unset variables as error
+set -o pipefail # if anything fails in a pipe chain, the full command errors out
 
 KANAPI_VER=$(cat KANAPI_VER)
 sdir=$(dirname "$(realpath "$0")")
@@ -12,11 +15,15 @@ KANAPI_DIR=${CHROOT_DIR}/kanapi_${KANAPI_VER}
 PACKAGES_DIR=${KANAPI_DIR}/packages
 KANAPI_BIN=${KANAPI_DIR}/bin
 
+KANAPI_GIT_NO_MODIFY=${sdir}/kanapi-nomodify
+KANAPI_GIT_MODIFY=${sdir}/kanapi-modify
+
 KANAPI_DIR_GLOBAL=/kanapi_${KANAPI_VER}
 PACKAGES_DIR_GLOBAL=${KANAPI_DIR_GLOBAL}/packages
 KANAPI_BIN_GLOBAL=${KANAPI_DIR_GLOBAL}/bin
 
 get_version() {
+  pushd ${sdir}
   pkg_trimmed=$(echo $1 | tr "-" "_")
   line=$(grep "^${pkg_trimmed}_ver=" config.kanapi)
   pkg_version=${line#*=}
@@ -27,6 +34,7 @@ get_version() {
     echo "Does the package exist?"
     exit 1
   fi
+  popd
 }
 
 # FIXME: do not copy from update_include (create "library" script)
@@ -48,7 +56,7 @@ search_in_dir() {
 # FIXME: move to "library" script to use with `pkg` later on
 # TODO: also deal with cmake, pkgconfig, aclocal
 install_package_links() {
-  cd ${PACKAGES_DIR}
+  pushd ${PACKAGES_DIR}
   p=$1
   PREFIX=${PACKAGES_DIR}/$p
   PREFIX_GLOBAL=${PACKAGES_DIR_GLOBAL}/$p
@@ -83,22 +91,57 @@ install_package_links() {
       fi
     done
   fi
+  popd
 }
 
 # FIXME: cleanup
 install_package() {
   get_version $1
-  cd ${sdir}/kanapi-clone/kanapi_system
-  pkg_ver=$1-$pkg_version
-  path=$(find -name "$pkg_ver")
-  cd ${sdir}/..
+  cd ${KANAPI_GIT_NO_MODIFY}/kanapi_system
+  local pkg_ver=$1-$pkg_version
+  local path=$(find -name "$pkg_ver")
+  cd ${KANAPI_GIT_MODIFY}/kanapi_system
   cd $(dirname $path)
-  mkdir ../build/$pkg_ver
-  cd ../build/$pkg_ver
-  pkg_kanapi=${pkg}.kanapi
+  cd ../build
+
+  pushd .
+  if [[ -z "${NODEPS:-}" ]]; then
+    for d in *; do
+      if [[ -d $d ]]; then
+        if [[ "$(pwd)" == */build ]]; then
+          rm -r $d
+        fi
+      fi
+    done
+    ./verify $1
+
+    local deps=""
+    for d in *; do
+      if [[ -d $d ]]; then
+        if [[ $d == "$pkg_ver" ]]; then
+          continue
+        fi
+        cd $d
+        local filekanapi=$(find -name "*.kanapi")
+        deps="${deps} $(basename ${filekanapi} .kanapi)"
+        cd ..
+      fi
+    done
+
+    if [[ -n "$deps" ]]; then
+      install_package $deps
+    fi
+  fi
+  popd
+
+  mkdir -p $pkg_ver
+  cd $pkg_ver
+  local pkg_kanapi=${1}.kanapi
   ln -sf ../../packages/${pkg_ver}/${pkg_kanapi}
+
   pkg_kanapi ${pkg_kanapi} verify
   echo installing $pkg_ver
+
   if [[ ! -f kanapi_verify ]]; then
     export DESTDIR=$CHROOT_DIR
     pkg_kanapi ${pkg_kanapi} download
@@ -121,35 +164,37 @@ install_layer() {
   fi
   echo "in install layer"
   cd ${sdir}
-  git clone ../.. kanapi-clone-for-layer-build
-  cd ${sdir}/kanapi-clone-for-layer-build/kanapi_system/$1/build
+  cd ${KANAPI_GIT_MODIFY}/kanapi_system/$1/build
   ./verify $1
+
   for d in *; do
     if [ -d $d ]; then
       echo installing $d
-      if [[ "$d" == "busybox-1.37.0" ]]; then # FIXME: busybox will get removed in kanapi 13. This is a hack to simplify stuff
-        continue
-      fi
       rsync -a --info=progress2 /kanapi_${KANAPI_VER}/packages/"$d" "${PACKAGES_DIR}/"
       install_package_links $d
     fi
-    cd ${sdir}/kanapi-clone-for-layer-build/kanapi_system/$1/build
+    cd ${KANAPI_GIT_MODIFY}/kanapi_system/$1/build
   done
 }
 
 mkdir -p ${KANAPI_DIR}/packages/libs
 mkdir -p ${KANAPI_DIR}/packages/include
-# TODO: maybe deal with these too?
-# mkdir -p ${KANAPI_DIR}/icons
-# mkdir -p ${KANAPI_DIR}/desktop
 mkdir -p ${KANAPI_DIR}/bin
 
-if [ -d kanapi-clone ]; then
-  cd kanapi-clone
+if [ -d ${KANAPI_GIT_NO_MODIFY} ]; then
+  cd ${KANAPI_GIT_NO_MODIFY}
   git pull
   cd ..
 else
-  git clone ../.. kanapi-clone
+  git clone ../.. ${KANAPI_GIT_NO_MODIFY}
+fi
+
+if [ -d ${KANAPI_GIT_MODIFY} ]; then
+  cd ${KANAPI_GIT_MODIFY}
+  git pull
+  cd ..
+else
+  git clone ../.. ${KANAPI_GIT_MODIFY}
 fi
 
 if [[ $# -gt 0 ]]; then
