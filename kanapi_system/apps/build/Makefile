@@ -462,10 +462,7 @@ xmlsec1:
 firefox: # requires nodejs and rust
 	@$(RUN_TARGET)
 
-flatpak: libcap fuse3 libostree gpgme
-	@$(RUN_TARGET)
-
-fuse3:
+flatpak: libcap fuse libostree gpgme
 	@$(RUN_TARGET)
 
 libostree:
