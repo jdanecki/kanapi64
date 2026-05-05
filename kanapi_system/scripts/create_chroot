@@ -152,7 +152,7 @@ install_package() {
     pkg_kanapi ${pkg_kanapi} install
     rmdir /kanapi_${KANAPI_VER}/packages/${pkg_ver} # NOTE: gets rid of the line with `mkdir ${PREFIX}` that doesn't care about DESTDIR in `settings` script
   else
-    cp -r /kanapi_${KANAPI_VER}/packages/${pkg_ver} ${PACKAGES_DIR}
+    rsync -a --info=progress2 /kanapi_${KANAPI_VER}/packages/${pkg_ver} "${PACKAGES_DIR}/"
   fi
   install_package_links ${pkg_ver}
 }
