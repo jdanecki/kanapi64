@@ -23,18 +23,18 @@ PACKAGES_DIR_GLOBAL=${KANAPI_DIR_GLOBAL}/packages
 KANAPI_BIN_GLOBAL=${KANAPI_DIR_GLOBAL}/bin
 
 get_version() {
-  pushd ${sdir}
+  pushd ${sdir} >/dev/null
   pkg_trimmed=$(echo $1 | tr "-" "_")
-  line=$(grep "^${pkg_trimmed}_ver=" config.kanapi)
-  pkg_version=${line#*=}
-  pkg_version=${pkg_version#(}
-  pkg_version=${pkg_version%)}
-  if [[ "$pkg_version" == "" ]]; then
+  if [[ -z "$(grep "^${pkg_trimmed}_ver=" config.kanapi)" ]]; then
     echo "Couldn't find version for ${pkg}"
     echo "Does the package exist?"
     exit 1
   fi
-  popd
+  line="$(grep "^${pkg_trimmed}_ver=" config.kanapi)"
+  pkg_version=${line#*=}
+  pkg_version=${pkg_version#(}
+  pkg_version=${pkg_version%)}
+  popd >/dev/null
 }
 
 # FIXME: do not copy from update_include (create "library" script)
@@ -56,7 +56,7 @@ search_in_dir() {
 # FIXME: move to "library" script to use with `pkg` later on
 # TODO: also deal with cmake, pkgconfig, aclocal
 install_package_links() {
-  pushd ${PACKAGES_DIR}
+  pushd ${PACKAGES_DIR} >/dev/null
   p=$1
   PREFIX=${PACKAGES_DIR}/$p
   PREFIX_GLOBAL=${PACKAGES_DIR_GLOBAL}/$p
@@ -91,7 +91,7 @@ install_package_links() {
       fi
     done
   fi
-  popd
+  popd >/dev/null
 }
 
 # FIXME: cleanup
@@ -103,8 +103,9 @@ install_package() {
   cd ${KANAPI_GIT_MODIFY}/kanapi_system
   cd $(dirname $path)
   cd ../build
+  echo installing $pkg_ver
 
-  pushd .
+  pushd . >/dev/null
   if [[ -z "${NODEPS:-}" ]]; then
     for d in *; do
       if [[ -d $d ]]; then
@@ -113,7 +114,7 @@ install_package() {
         fi
       fi
     done
-    ./verify $1
+    ./verify $1 >/dev/null
 
     local deps=""
     for d in *; do
@@ -132,14 +133,14 @@ install_package() {
       install_package $deps
     fi
   fi
-  popd
+  popd >/dev/null
 
   mkdir -p $pkg_ver
   cd $pkg_ver
   local pkg_kanapi=${1}.kanapi
   ln -sf ../../packages/${pkg_ver}/${pkg_kanapi}
 
-  pkg_kanapi ${pkg_kanapi} verify
+  pkg_kanapi ${pkg_kanapi} verify >/dev/null
   echo installing $pkg_ver
 
   if [[ ! -f kanapi_verify ]]; then
