@@ -103,8 +103,8 @@ install_package() {
   cd ${KANAPI_GIT_MODIFY}/kanapi_system
   cd $(dirname $path)
   cd ../build
-  echo installing $pkg_ver
 
+  echo "dependency lookup for $pkg_ver"
   pushd . >/dev/null
   if [[ -z "${NODEPS:-}" ]]; then
     for d in *; do
@@ -186,18 +186,18 @@ mkdir -p ${KANAPI_DIR}/bin
 
 if [ -d ${KANAPI_GIT_NO_MODIFY} ]; then
   cd ${KANAPI_GIT_NO_MODIFY}
-  git pull
+  git pull >/dev/null
   cd ..
 else
-  git clone ../.. ${KANAPI_GIT_NO_MODIFY}
+  git clone ../.. ${KANAPI_GIT_NO_MODIFY} >/dev/null
 fi
 
 if [ -d ${KANAPI_GIT_MODIFY} ]; then
   cd ${KANAPI_GIT_MODIFY}
-  git pull
+  git pull >/dev/null
   cd ..
 else
-  git clone ../.. ${KANAPI_GIT_MODIFY}
+  git clone ../.. ${KANAPI_GIT_MODIFY} >/dev/null
 fi
 
 if [[ $# -gt 0 ]]; then
@@ -216,10 +216,10 @@ mkdir -p kanapi_build
 cd kanapi_build
 if [ -d kanapi64 ]; then
   cd kanapi64
-  git pull
+  git pull >/dev/null
   cd ..
 else
-  git clone ../../../.. kanapi64
+  git clone ../../../.. kanapi64 >/dev/null
 fi
 ln -sf kanapi64 kanapi
 ln -sf ${KANAPI_BIN_GLOBAL} ${CHROOT_DIR}/bin
