@@ -3,7 +3,7 @@
 ## Chroots/images - to test all new changes
 - [ ] Fully switch from dockers to chroots.
 - [x] Allow creating chroots from host using selected packages
-  - [ ] Allow to specify version (or to omit it) ex: `foo bar-5.12 hello cmake cmake-3.smth` would fetch: newest foo, bar-5.12, newest hello, newest cmake and cmake-3.smth (with deps)
+  - [x] Allow to specify version (or to omit it) ex: `foo bar=5.12 hello cmake cmake=3.smth` would fetch: newest foo, bar-5.12, newest hello, newest cmake and cmake-3.smth (with deps)
   - [x] Nice if it would be in file, not as arguments
   - [x] With deps (./create_chroot neovim => creates a chroot using host-built packages (or compiles them), with all deps (like lua for neovim))
   - [x] Allow using `@cli` tag (example) to fetch all packages from cli + deps

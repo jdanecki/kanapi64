@@ -96,9 +96,14 @@ install_package_links() {
 
 # FIXME: cleanup
 install_package() {
+  echo ${2:-}
   get_version $1
+  if [[ -z "${2:-}" ]]; then
+    local pkg_ver=$1-$pkg_version
+  else
+    local pkg_ver=$1-$2
+  fi
   cd ${KANAPI_GIT_NO_MODIFY}/kanapi_system
-  local pkg_ver=$1-$pkg_version
   local path=$(find -name "$pkg_ver")
   cd ${KANAPI_GIT_MODIFY}/kanapi_system
   cd $(dirname $path)
@@ -119,7 +124,7 @@ install_package() {
     local deps=""
     for d in *; do
       if [[ -d $d ]]; then
-        if [[ $d == "$pkg_ver" ]]; then
+        if [[ $d == "$1-$pkg_version" ]]; then
           continue
         fi
         cd $d
@@ -215,7 +220,13 @@ if [[ $# -gt 0 ]]; then
     if [[ ${pkg:0:1} == "@" ]]; then # detect `@` layer tag
       install_layer ${pkg:1}
     else
-      install_package $pkg
+      if [[ $pkg == *"="* ]]; then
+        package="${pkg%%=*}"
+        version="${pkg#*=}"
+        install_package $package $version
+      else
+        install_package $pkg
+      fi
     fi
     cd ${sdir}
   done
