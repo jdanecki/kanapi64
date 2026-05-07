@@ -401,7 +401,7 @@ icewm:
 fvwm3:
 	@$(RUN_TARGET)
 
-emacs: giflib
+emacs: giflib # emacs-git requires texinfo
 	@$(RUN_TARGET)
 
 giflib:
@@ -544,4 +544,7 @@ libfyaml:
 	@$(RUN_TARGET)
 
 snowball:
+	@$(RUN_TARGET)
+
+texinfo:
 	@$(RUN_TARGET)
