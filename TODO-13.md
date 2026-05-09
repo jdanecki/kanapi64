@@ -36,7 +36,22 @@
 - [ ] java
 - [ ] wasi support in clang for firefox (???)
 - [ ] gtk+3 with gobject and introspection support.
-
+- [ ] iostat
+- [ ] lsof
+- [ ] fuser
+- [ ] man
+- [ ] mkfs.vfat
+- [ ] netcat
+- [ ] openvt
+- [ ] passwd
+- [ ] poweroff
+- [ ] reboot
+- [ ] telnet
+- [ ] time
+- [ ] traceroute
+- [ ] iputils
+- [ ] unzip
+- [ ] which
 
 # not as important, but still cool
 
@@ -45,7 +60,7 @@
   - [ ] + .iso image
 - [ ] ***Perhaps*** distribute gui chroot/image.
 - [ ] ~Obsolete `pkg` or~ host new binary packages.
-- [ ] Switch to codeberg (github is getting worse and worse)
+- [x] Switch to codeberg (github is getting worse and worse)
 
 ## Documentation - in case I get dementia
 

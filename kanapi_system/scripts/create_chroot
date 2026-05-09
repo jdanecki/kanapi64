@@ -1,8 +1,5 @@
 #!/bin/bash
 
-# TODO: allow to specify version
-# TODO: allow using a file
-
 set -e          # exit on error
 set -u          # use of unset variables as error
 set -o pipefail # if anything fails in a pipe chain, the full command errors out
@@ -11,9 +8,9 @@ KANAPI_VER=$(cat KANAPI_VER)
 sdir=$(dirname "$(realpath "$0")")
 cd $sdir
 CHROOT_DIR=${sdir}/chroot
-KANAPI_DIR=${CHROOT_DIR}/kanapi_${KANAPI_VER}
-PACKAGES_DIR=${KANAPI_DIR}/packages
-KANAPI_BIN=${KANAPI_DIR}/bin
+CHROOT_KANAPI_DIR=${CHROOT_DIR}/kanapi_${KANAPI_VER}
+CHROOT_PACKAGES_DIR=${CHROOT_KANAPI_DIR}/packages
+CHROOT_KANAPI_BIN=${CHROOT_KANAPI_DIR}/bin
 
 KANAPI_GIT_NO_MODIFY=${sdir}/kanapi-nomodify
 KANAPI_GIT_MODIFY=${sdir}/kanapi-modify
@@ -32,8 +29,6 @@ get_version() {
   fi
   line="$(grep "^${pkg_trimmed}_ver=" config.kanapi)"
   pkg_version=${line#*=}
-  pkg_version=${pkg_version#(}
-  pkg_version=${pkg_version%)}
   popd >/dev/null
 }
 
@@ -56,27 +51,27 @@ search_in_dir() {
 # FIXME: move to "library" script to use with `pkg` later on
 # TODO: also deal with cmake, pkgconfig, aclocal
 install_package_links() {
-  pushd ${PACKAGES_DIR} >/dev/null
+  pushd ${CHROOT_PACKAGES_DIR} >/dev/null
   p=$1
-  PREFIX=${PACKAGES_DIR}/$p
+  PREFIX=${CHROOT_PACKAGES_DIR}/$p
   PREFIX_GLOBAL=${PACKAGES_DIR_GLOBAL}/$p
-  if [ ! -d ${KANAPI_BIN} ]; then mkdir ${KANAPI_BIN}; fi
+  if [ ! -d ${CHROOT_KANAPI_BIN} ]; then mkdir ${CHROOT_KANAPI_BIN}; fi
   if [ -d ${PREFIX}/bin ]; then
-    ln -sf ${PREFIX_GLOBAL}/bin/* ${KANAPI_BIN}
+    ln -sf ${PREFIX_GLOBAL}/bin/* ${CHROOT_KANAPI_BIN}
   fi
   if [ -d ${PREFIX}/sbin ]; then
-    ln -sf ${PREFIX_GLOBAL}/sbin/* ${KANAPI_BIN}
+    ln -sf ${PREFIX_GLOBAL}/sbin/* ${CHROOT_KANAPI_BIN}
   fi
   if [ -d ${PREFIX}/usr/bin ]; then
-    ln -sf ${PREFIX_GLOBAL}/usr/bin/* ${KANAPI_BIN}
+    ln -sf ${PREFIX_GLOBAL}/usr/bin/* ${CHROOT_KANAPI_BIN}
   fi
   if [ -d ${PREFIX}/usr/sbin ]; then
-    ln -sf ${PREFIX_GLOBAL}/usr/sbin/* ${KANAPI_BIN}
+    ln -sf ${PREFIX_GLOBAL}/usr/sbin/* ${CHROOT_KANAPI_BIN}
   fi
 
   for f in $p/lib/lib*.so* $p/lib/lib*.a $p/lib/lib*.la $p/lib64/lib*.so* $p/lib64/lib*.a $p/lib64/lib*.la; do
     if [ -f $f ]; then
-      ln -sf ${PACKAGES_DIR_GLOBAL}/$f ${PACKAGES_DIR}/libs/$(basename $f)
+      ln -sf ${PACKAGES_DIR_GLOBAL}/$f ${CHROOT_PACKAGES_DIR}/libs/$(basename $f)
     fi
   done
   if [ -d $p/include ]; then
@@ -94,7 +89,6 @@ install_package_links() {
   popd >/dev/null
 }
 
-# FIXME: cleanup
 install_package() {
   echo ${2:-}
   get_version $1
@@ -105,9 +99,7 @@ install_package() {
   fi
   cd ${KANAPI_GIT_NO_MODIFY}/kanapi_system
   local path=$(find -name "$pkg_ver")
-  cd ${KANAPI_GIT_MODIFY}/kanapi_system
-  cd $(dirname $path)
-  cd ../build
+  cd ${KANAPI_GIT_MODIFY}/kanapi_system/"$(dirname $path)"/../build
 
   echo "dependency lookup for $pkg_ver"
   pushd . >/dev/null
@@ -151,15 +143,20 @@ install_package() {
   echo installing $pkg_ver
 
   if [[ ! -f kanapi_verify ]]; then
-    export DESTDIR=$CHROOT_DIR
-    pkg_kanapi ${pkg_kanapi} download
-    pkg_kanapi ${pkg_kanapi} prepare
-    pkg_kanapi ${pkg_kanapi} configure
-    pkg_kanapi ${pkg_kanapi} build
-    pkg_kanapi ${pkg_kanapi} install
-    rmdir /kanapi_${KANAPI_VER}/packages/${pkg_ver} # NOTE: gets rid of the line with `mkdir ${PREFIX}` that doesn't care about DESTDIR in `settings` script
+    if [[ ! -z "${BUILD_MISSING_PACKAGES:-}" ]]; then
+      export DESTDIR=$CHROOT_DIR
+      pkg_kanapi ${pkg_kanapi} download
+      pkg_kanapi ${pkg_kanapi} prepare
+      pkg_kanapi ${pkg_kanapi} configure
+      pkg_kanapi ${pkg_kanapi} build
+      pkg_kanapi ${pkg_kanapi} install
+      rmdir /kanapi_${KANAPI_VER}/packages/${pkg_ver} # NOTE: gets rid of the line with `mkdir ${PREFIX}` that doesn't care about DESTDIR in `settings` script
+    else
+      echo "Package $pkg_ver is not avaible on host. Will not build without 'BUILD_MISSING_PACKAGES' set"
+      return
+    fi
   else
-    rsync -a --info=progress2 /kanapi_${KANAPI_VER}/packages/${pkg_ver} "${PACKAGES_DIR}/"
+    rsync -a --info=progress2 /kanapi_${KANAPI_VER}/packages/${pkg_ver} "${CHROOT_PACKAGES_DIR}/"
   fi
   install_package_links ${pkg_ver}
 }
@@ -171,7 +168,6 @@ install_layer() {
     exit 1
   fi
   echo "installing $1"
-  cd ${sdir}
   cd ${KANAPI_GIT_MODIFY}/kanapi_system/$1/build
   for d in *; do
     if [[ -d $d ]]; then
@@ -185,34 +181,35 @@ install_layer() {
   for d in *; do
     if [ -d $d ]; then
       echo installing $d
-      if [ "$d" == "rootfs-0.7" ]; then
+      if [ "$d" == "rootfs-"* ]; then
+	echo "skipping rootfs $d"
         continue
       fi
-      rsync -a --info=progress2 /kanapi_${KANAPI_VER}/packages/"$d" "${PACKAGES_DIR}/"
+      rsync -a --info=progress2 /kanapi_${KANAPI_VER}/packages/"$d" "${CHROOT_PACKAGES_DIR}/"
       install_package_links $d
     fi
     cd ${KANAPI_GIT_MODIFY}/kanapi_system/$1/build
   done
 }
 
-mkdir -p ${KANAPI_DIR}/packages/libs
-mkdir -p ${KANAPI_DIR}/packages/include
-mkdir -p ${KANAPI_DIR}/bin
+mkdir -p ${CHROOT_KANAPI_DIR}/packages/libs
+mkdir -p ${CHROOT_KANAPI_DIR}/packages/include
+mkdir -p ${CHROOT_KANAPI_DIR}/bin
 
 if [ -d ${KANAPI_GIT_NO_MODIFY} ]; then
   cd ${KANAPI_GIT_NO_MODIFY}
-  git pull >/dev/null
+  git pull >/dev/null 2>/dev/null
   cd ..
 else
-  git clone ../.. ${KANAPI_GIT_NO_MODIFY} >/dev/null
+  git clone ../.. ${KANAPI_GIT_NO_MODIFY} >/dev/null 2>/dev/null
 fi
 
 if [ -d ${KANAPI_GIT_MODIFY} ]; then
   cd ${KANAPI_GIT_MODIFY}
-  git pull >/dev/null
+  git pull >/dev/null 2>/dev/null
   cd ..
 else
-  git clone ../.. ${KANAPI_GIT_MODIFY} >/dev/null
+  git clone ../.. ${KANAPI_GIT_MODIFY} >/dev/null 2>/dev/null
 fi
 
 if [[ $# -gt 0 ]]; then
@@ -230,22 +227,28 @@ if [[ $# -gt 0 ]]; then
     fi
     cd ${sdir}
   done
+else
+  echo "Usage:"
+  echo "./create_chroot <packages or layers>"
+  echo ""
+  echo "packages or layers are divided by spaces (for example 'foo bar')"
+  echo "to specify a layer use '@' (for example '@sbs')"
+  echo "to specify a package version use '=' (for example 'foo=1.2.3')"
 fi
 
 cd ${sdir}/chroot
 mkdir -p kanapi_build
 cd kanapi_build
-if [ -d kanapi64 ]; then
-  cd kanapi64
-  git pull >/dev/null
+if [ -d kanapi ]; then
+  cd kanapi
+  git pull >/dev/null 2>/dev/null
   cd ..
 else
-  git clone ../../../.. kanapi64 >/dev/null
+  git clone ../../../.. kanapi >/dev/null 2>/dev/null
 fi
-ln -sf kanapi64 kanapi
 ln -sf ${KANAPI_BIN_GLOBAL} ${CHROOT_DIR}/bin
-ln -sf /kanapi_build/kanapi/kanapi_system/scripts/pkg_kanapi ${KANAPI_BIN}
-ln -sf /kanapi_build/kanapi/kanapi_system/scripts/pkg ${KANAPI_BIN}
-ln -sf /kanapi_build/kanapi/kanapi_system/scripts/pkg_dev ${KANAPI_BIN}
+ln -sf /kanapi_build/kanapi/kanapi_system/scripts/pkg_kanapi ${CHROOT_KANAPI_BIN}
+ln -sf /kanapi_build/kanapi/kanapi_system/scripts/pkg ${CHROOT_KANAPI_BIN}
+ln -sf /kanapi_build/kanapi/kanapi_system/scripts/pkg_dev ${CHROOT_KANAPI_BIN}
 mkdir -p ${CHROOT_DIR}/usr
 ln -sf ${KANAPI_BIN_GLOBAL} ${CHROOT_DIR}/usr/bin
