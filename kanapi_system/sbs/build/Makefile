@@ -5,7 +5,7 @@ SCRIPTS_DIR:=$(REPO_BASE)/kanapi_system/scripts
 
 include $(SCRIPTS_DIR)/Makefile.common
 
-sbs: gcc rootfs file busybox bash make openssl curl
+sbs: gcc rootfs file bash make openssl curl
 
 linux-headers:
 	@$(RUN_TARGET)
@@ -64,7 +64,10 @@ make:
 openssl: 
 	@$(RUN_TARGET)
 
-libgpg-error:
+libassuan:
+	@$(RUN_TARGET)
+
+libgpg-error: libassuan
 	@$(RUN_TARGET)
 
 libgcrypt: libgpg-error

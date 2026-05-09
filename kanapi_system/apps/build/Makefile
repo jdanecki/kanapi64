@@ -245,10 +245,7 @@ csound:
 csoundqt: csound
 	@$(RUN_TARGET)
 
-lame:
-	@$(RUN_TARGET)
-
-musescore: lame 
+musescore: # requires lame from sound
 	@$(RUN_TARGET)
 
 test-sbs: hello
@@ -462,10 +459,7 @@ xmlsec1:
 firefox: # requires nodejs and rust
 	@$(RUN_TARGET)
 
-flatpak: libcap fuse3 libostree gpgme AppStream
-	@$(RUN_TARGET)
-
-fuse3:
+flatpak: libcap fuse libostree gpgme AppStream
 	@$(RUN_TARGET)
 
 libostree:
@@ -477,13 +471,7 @@ AppStream: itstool libfyaml snowball
 itstool:
 	@$(RUN_TARGET)
 
-gpgme: libgpg-error gnupg
-	@$(RUN_TARGET)
-
-libgpg-error: 
-	@$(RUN_TARGET)
-
-libassuan:
+gpgme: gnupg # needs libgpg-error from sbs
 	@$(RUN_TARGET)
 
 gnupg: libksba npth

@@ -1,0 +1,256 @@
+#!/bin/bash
+
+set -e          # exit on error
+set -u          # use of unset variables as error
+set -o pipefail # if anything fails in a pipe chain, the full command errors out
+
+KANAPI_VER=$(cat KANAPI_VER)
+sdir=$(dirname "$(realpath "$0")")
+cd $sdir
+CHROOT_DIR=${sdir}/chroot
+CHROOT_KANAPI_DIR=${CHROOT_DIR}/kanapi_${KANAPI_VER}
+CHROOT_PACKAGES_DIR=${CHROOT_KANAPI_DIR}/packages
+CHROOT_KANAPI_BIN=${CHROOT_KANAPI_DIR}/bin
+
+KANAPI_GIT_NO_MODIFY=${sdir}/kanapi-nomodify
+KANAPI_GIT_MODIFY=${sdir}/kanapi-modify
+
+KANAPI_DIR_GLOBAL=/kanapi_${KANAPI_VER}
+PACKAGES_DIR_GLOBAL=${KANAPI_DIR_GLOBAL}/packages
+KANAPI_BIN_GLOBAL=${KANAPI_DIR_GLOBAL}/bin
+
+get_version() {
+  pushd ${sdir} >/dev/null
+  pkg_trimmed=$(echo $1 | tr "-" "_")
+  if [[ -z "$(grep "^${pkg_trimmed}_ver=" config.kanapi)" ]]; then
+    echo "Couldn't find version for ${pkg}"
+    echo "Does the package exist?"
+    exit 1
+  fi
+  line="$(grep "^${pkg_trimmed}_ver=" config.kanapi)"
+  pkg_version=${line#*=}
+  popd >/dev/null
+}
+
+# FIXME: do not copy from update_include (create "library" script)
+search_in_dir() {
+  if [ -d $2 ]; then
+    name=$(echo $2 | sed "s@$1\/@@")
+    #	echo "dir: $1 --- $2 -> $name"
+    if [ ! -d $name ]; then mkdir -p $name; fi
+    for f in $2/*; do
+      search_in_dir $1 $f
+    done
+  else
+    name=$(echo $2 | sed "s@$1\/@@")
+    #	echo "fil: $1 --- $2 -> $name"
+    ln -sf ${PACKAGES_DIR_GLOBAL}/$2 $name
+  fi
+}
+
+# FIXME: move to "library" script to use with `pkg` later on
+# TODO: also deal with cmake, pkgconfig, aclocal
+install_package_links() {
+  pushd ${CHROOT_PACKAGES_DIR} >/dev/null
+  p=$1
+  PREFIX=${CHROOT_PACKAGES_DIR}/$p
+  PREFIX_GLOBAL=${PACKAGES_DIR_GLOBAL}/$p
+  if [ ! -d ${CHROOT_KANAPI_BIN} ]; then mkdir ${CHROOT_KANAPI_BIN}; fi
+  if [ -d ${PREFIX}/bin ]; then
+    ln -sf ${PREFIX_GLOBAL}/bin/* ${CHROOT_KANAPI_BIN}
+  fi
+  if [ -d ${PREFIX}/sbin ]; then
+    ln -sf ${PREFIX_GLOBAL}/sbin/* ${CHROOT_KANAPI_BIN}
+  fi
+  if [ -d ${PREFIX}/usr/bin ]; then
+    ln -sf ${PREFIX_GLOBAL}/usr/bin/* ${CHROOT_KANAPI_BIN}
+  fi
+  if [ -d ${PREFIX}/usr/sbin ]; then
+    ln -sf ${PREFIX_GLOBAL}/usr/sbin/* ${CHROOT_KANAPI_BIN}
+  fi
+
+  for f in $p/lib/lib*.so* $p/lib/lib*.a $p/lib/lib*.la $p/lib64/lib*.so* $p/lib64/lib*.a $p/lib64/lib*.la; do
+    if [ -f $f ]; then
+      ln -sf ${PACKAGES_DIR_GLOBAL}/$f ${CHROOT_PACKAGES_DIR}/libs/$(basename $f)
+    fi
+  done
+  if [ -d $p/include ]; then
+    for fd in $p/include/*; do
+      dir=$(basename $p)
+      if [ "${dir:0:3}" = "gcc" -o "${dir:0:5}" = "glibc" ]; then
+        #echo "don't link compiler $dir"
+        continue
+      else
+        #echo "$p ($dir)-> $fd"
+        search_in_dir $p $fd
+      fi
+    done
+  fi
+  popd >/dev/null
+}
+
+install_package() {
+  echo ${2:-}
+  get_version $1
+  if [[ -z "${2:-}" ]]; then
+    local pkg_ver=$1-$pkg_version
+  else
+    local pkg_ver=$1-$2
+  fi
+  cd ${KANAPI_GIT_NO_MODIFY}/kanapi_system
+  local path=$(find -name "$pkg_ver")
+  echo -n "looking up path for $pkg_ver... "
+  cd ${KANAPI_GIT_MODIFY}/kanapi_system/"$(dirname $path)"/../build
+  echo "found $path"
+
+  echo "dependency lookup for $pkg_ver"
+  pushd . >/dev/null
+  if [[ -z "${NODEPS:-}" ]]; then
+    for d in *; do
+      if [[ -d $d ]]; then
+        if [[ "$(pwd)" == */build ]]; then
+          rm -r $d
+        fi
+      fi
+    done
+    ./verify $1 >/dev/null
+
+    local deps=""
+    for d in *; do
+      if [[ -d $d ]]; then
+        if [[ $d == "$1-$pkg_version" ]]; then
+          continue
+        fi
+        cd $d
+        local filekanapi=$(find -name "*.kanapi")
+        deps="${deps} $(basename ${filekanapi} .kanapi)"
+        cd ..
+      fi
+    done
+
+    if [[ -n "$deps" ]]; then
+      for dep in $deps; do
+        install_package $dep
+      done
+    fi
+  fi
+  popd >/dev/null
+
+  mkdir -p $pkg_ver
+  cd $pkg_ver
+  local pkg_kanapi=${1}.kanapi
+  ln -sf ../../packages/${pkg_ver}/${pkg_kanapi}
+
+  pkg_kanapi ${pkg_kanapi} verify >/dev/null
+  echo installing $pkg_ver
+
+  if [[ ! -f kanapi_verify ]]; then
+    if [[ ! -z "${BUILD_MISSING_PACKAGES:-}" ]]; then
+      export DESTDIR=$CHROOT_DIR
+      pkg_kanapi ${pkg_kanapi} download
+      pkg_kanapi ${pkg_kanapi} prepare
+      pkg_kanapi ${pkg_kanapi} configure
+      pkg_kanapi ${pkg_kanapi} build
+      pkg_kanapi ${pkg_kanapi} install
+      rmdir /kanapi_${KANAPI_VER}/packages/${pkg_ver} # NOTE: gets rid of the line with `mkdir ${PREFIX}` that doesn't care about DESTDIR in `settings` script
+    else
+      echo "Package $pkg_ver is not avaible on host. Will not build without 'BUILD_MISSING_PACKAGES' set"
+      return
+    fi
+  else
+    rsync -a --info=progress2 /kanapi_${KANAPI_VER}/packages/${pkg_ver} "${CHROOT_PACKAGES_DIR}/"
+  fi
+  install_package_links ${pkg_ver}
+}
+
+install_layer() {
+  cd ${sdir}/..
+  if [ ! -d $1 ]; then
+    echo "layer $1 doesn't exist"
+    exit 1
+  fi
+  echo "installing $1"
+  cd ${KANAPI_GIT_MODIFY}/kanapi_system/$1/build
+  for d in *; do
+    if [[ -d $d ]]; then
+      if [[ "$(pwd)" == */build ]]; then
+        rm -r $d
+      fi
+    fi
+  done
+  ./verify $1 >/dev/null
+
+  for d in *; do
+    if [ -d $d ]; then
+      echo installing $d
+      if [ "$d" == "rootfs-"* ]; then
+	echo "skipping rootfs $d"
+        continue
+      fi
+      rsync -a --info=progress2 /kanapi_${KANAPI_VER}/packages/"$d" "${CHROOT_PACKAGES_DIR}/"
+      install_package_links $d
+    fi
+    cd ${KANAPI_GIT_MODIFY}/kanapi_system/$1/build
+  done
+}
+
+mkdir -p ${CHROOT_KANAPI_DIR}/packages/libs
+mkdir -p ${CHROOT_KANAPI_DIR}/packages/include
+mkdir -p ${CHROOT_KANAPI_DIR}/bin
+
+if [ -d ${KANAPI_GIT_NO_MODIFY} ]; then
+  cd ${KANAPI_GIT_NO_MODIFY}
+  git pull >/dev/null 2>/dev/null
+  cd ..
+else
+  git clone ../.. ${KANAPI_GIT_NO_MODIFY} >/dev/null 2>/dev/null
+fi
+
+if [ -d ${KANAPI_GIT_MODIFY} ]; then
+  cd ${KANAPI_GIT_MODIFY}
+  git pull >/dev/null 2>/dev/null
+  cd ..
+else
+  git clone ../.. ${KANAPI_GIT_MODIFY} >/dev/null 2>/dev/null
+fi
+
+if [[ $# -gt 0 ]]; then
+  for pkg in $@; do
+    if [[ ${pkg:0:1} == "@" ]]; then # detect `@` layer tag
+      install_layer ${pkg:1}
+    else
+      if [[ $pkg == *"="* ]]; then
+        package="${pkg%%=*}"
+        version="${pkg#*=}"
+        install_package $package $version
+      else
+        install_package $pkg
+      fi
+    fi
+    cd ${sdir}
+  done
+else
+  echo "Usage:"
+  echo "./create_chroot <packages or layers>"
+  echo ""
+  echo "packages or layers are divided by spaces (for example 'foo bar')"
+  echo "to specify a layer use '@' (for example '@sbs')"
+  echo "to specify a package version use '=' (for example 'foo=1.2.3')"
+fi
+
+cd ${sdir}/chroot
+mkdir -p kanapi_build
+cd kanapi_build
+if [ -d kanapi ]; then
+  cd kanapi
+  git pull >/dev/null 2>/dev/null
+  cd ..
+else
+  git clone ../../../.. kanapi >/dev/null 2>/dev/null
+fi
+ln -sf ${KANAPI_BIN_GLOBAL} ${CHROOT_DIR}/bin
+ln -sf /kanapi_build/kanapi/kanapi_system/scripts/pkg_kanapi ${CHROOT_KANAPI_BIN}
+ln -sf /kanapi_build/kanapi/kanapi_system/scripts/pkg ${CHROOT_KANAPI_BIN}
+ln -sf /kanapi_build/kanapi/kanapi_system/scripts/pkg_dev ${CHROOT_KANAPI_BIN}
+mkdir -p ${CHROOT_DIR}/usr
+ln -sf ${KANAPI_BIN_GLOBAL} ${CHROOT_DIR}/usr/bin

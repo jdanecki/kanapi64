@@ -2,11 +2,11 @@
 
 ## Chroots/images - to test all new changes
 - [ ] Fully switch from dockers to chroots.
-- [ ] Allow creating chroots from host using selected packages
-  - [ ] Allow to specify version (or to omit it) ex: `foo bar-5.12 hello cmake cmake-3.smth` would fetch: newest foo, bar-5.12, newest hello, newest cmake and cmake-3.smth (with deps)
-  - [ ] Nice if it would be in file, not as arguments
-  - [ ] With deps (./create_chroot neovim => creates a chroot using host-built packages (or compiles them), with all deps (like lua for neovim))
-  - [ ] Allow using `#cli` tag (example) to fetch all packages from cli + deps
+- [x] Allow creating chroots from host using selected packages
+  - [x] Allow to specify version (or to omit it) ex: `foo bar=5.12 hello cmake cmake=3.smth` would fetch: newest foo, bar-5.12, newest hello, newest cmake and cmake-3.smth (with deps)
+  - [x] Nice if it would be in file, not as arguments
+  - [x] With deps (./create_chroot neovim => creates a chroot using host-built packages (or compiles them), with all deps (like lua for neovim))
+  - [x] Allow using `@cli` tag (example) to fetch all packages from cli + deps
   - [ ] Testsystem with chroots (pulls packages from a pre-defined file, tries to install package, display failures)
 
 ## Cross-directory dependencies (package from app will require another package from cli)
@@ -28,12 +28,30 @@
 
 # Actually building of kanapi 0.13, not prepwork
 
+## Remove
+- [ ] busybox
+
 ## Build
 - [ ] Add python packages directory with pip packages
 - [ ] java
 - [ ] wasi support in clang for firefox (???)
 - [ ] gtk+3 with gobject and introspection support.
-
+- [ ] iostat
+- [ ] lsof
+- [ ] fuser
+- [ ] man
+- [ ] mkfs.vfat
+- [ ] netcat
+- [ ] openvt
+- [ ] passwd
+- [ ] poweroff
+- [ ] reboot
+- [ ] telnet
+- [ ] time
+- [ ] traceroute
+- [ ] iputils
+- [ ] unzip
+- [ ] which
 
 # not as important, but still cool
 
@@ -42,6 +60,7 @@
   - [ ] + .iso image
 - [ ] ***Perhaps*** distribute gui chroot/image.
 - [ ] ~Obsolete `pkg` or~ host new binary packages.
+- [x] Switch to codeberg (github is getting worse and worse)
 
 ## Documentation - in case I get dementia
 

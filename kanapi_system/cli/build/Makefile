@@ -218,7 +218,7 @@ libunwind:
 gstreamer: libunwind
 	@$(RUN_TARGET)
 
-jack2: libsndfile libsamplerate
+jack2: libsamplerate # requires libsndfile from sound
 	@$(RUN_TARGET)
 
 XML-Parser:
@@ -232,15 +232,6 @@ intltool:
 	@$(RUN_TARGET)
 
 pulseaudio: speexdsp intltool speex
-	@$(RUN_TARGET)
-
-libvorbis: libogg
-	@$(RUN_TARGET)
-
-libogg:
-	@$(RUN_TARGET)
-
-libsndfile: libvorbis flac
 	@$(RUN_TARGET)
 
 speex:
@@ -259,9 +250,6 @@ fluidsynth:
 	@$(RUN_TARGET)
 
 libmodplug:
-	@$(RUN_TARGET)
-
-flac:
 	@$(RUN_TARGET)
 
 portaudio:
