@@ -12,7 +12,6 @@ CHROOT_KANAPI_DIR=${CHROOT_DIR}/kanapi_${KANAPI_VER}
 CHROOT_PACKAGES_DIR=${CHROOT_KANAPI_DIR}/packages
 CHROOT_KANAPI_BIN=${CHROOT_KANAPI_DIR}/bin
 
-KANAPI_GIT_NO_MODIFY=${sdir}/kanapi-nomodify
 KANAPI_GIT_MODIFY=${sdir}/kanapi-modify
 
 KANAPI_DIR_GLOBAL=/kanapi_${KANAPI_VER}
@@ -97,11 +96,11 @@ install_package() {
   else
     local pkg_ver=$1-$2
   fi
-  cd ${KANAPI_GIT_NO_MODIFY}/kanapi_system
-  local path=$(find -name "$pkg_ver")
+  cd ${sdir}/..
   echo -n "looking up path for $pkg_ver... "
-  cd ${KANAPI_GIT_MODIFY}/kanapi_system/"$(dirname $path)"/../build
+  local path=$(find . \( -path '*/build' -o -path '*/scripts' \) -prune -o -name "$pkg_ver" -print)
   echo "found $path"
+  cd ${KANAPI_GIT_MODIFY}/kanapi_system/"$(dirname $path)"/../build
 
   echo "dependency lookup for $pkg_ver"
   pushd . >/dev/null
@@ -184,7 +183,7 @@ install_layer() {
     if [ -d $d ]; then
       echo installing $d
       if [ "$d" == "rootfs-"* ]; then
-	echo "skipping rootfs $d"
+        echo "skipping rootfs $d"
         continue
       fi
       rsync -a --info=progress2 /kanapi_${KANAPI_VER}/packages/"$d" "${CHROOT_PACKAGES_DIR}/"
@@ -197,14 +196,6 @@ install_layer() {
 mkdir -p ${CHROOT_KANAPI_DIR}/packages/libs
 mkdir -p ${CHROOT_KANAPI_DIR}/packages/include
 mkdir -p ${CHROOT_KANAPI_DIR}/bin
-
-if [ -d ${KANAPI_GIT_NO_MODIFY} ]; then
-  cd ${KANAPI_GIT_NO_MODIFY}
-  git pull >/dev/null 2>/dev/null
-  cd ..
-else
-  git clone ../.. ${KANAPI_GIT_NO_MODIFY} >/dev/null 2>/dev/null
-fi
 
 if [ -d ${KANAPI_GIT_MODIFY} ]; then
   cd ${KANAPI_GIT_MODIFY}
