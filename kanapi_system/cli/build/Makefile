@@ -252,9 +252,6 @@ fluidsynth:
 libmodplug:
 	@$(RUN_TARGET)
 
-flac:
-	@$(RUN_TARGET)
-
 portaudio:
 	@$(RUN_TARGET)
 
