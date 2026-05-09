@@ -99,7 +99,9 @@ install_package() {
   fi
   cd ${KANAPI_GIT_NO_MODIFY}/kanapi_system
   local path=$(find -name "$pkg_ver")
+  echo -n "looking up path for $pkg_ver... "
   cd ${KANAPI_GIT_MODIFY}/kanapi_system/"$(dirname $path)"/../build
+  echo "found $path"
 
   echo "dependency lookup for $pkg_ver"
   pushd . >/dev/null

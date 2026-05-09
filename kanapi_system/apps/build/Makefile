@@ -245,10 +245,7 @@ csound:
 csoundqt: csound
 	@$(RUN_TARGET)
 
-lame:
-	@$(RUN_TARGET)
-
-musescore: lame 
+musescore: # requires lame from sound
 	@$(RUN_TARGET)
 
 test-sbs: hello
