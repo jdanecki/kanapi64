@@ -26,7 +26,7 @@ x11-all: x11-lib wm xapp
 
 x11-lib: graphics x-support imlib2
 
-x11-manual: wayland-protocols vtwm ratpoison oclock xcalc xclock xconsole xedit oneko xeyes \
+x11-manual: vtwm ratpoison oclock xcalc xclock xconsole xedit oneko xeyes \
 	xload xmag xman xlunch st x11perf xf86-video-s3 xf86-video-tseng
 
 x-support:  \
@@ -135,12 +135,6 @@ font-cursor-misc:
 libxshmfence:
 	@$(RUN_TARGET)
 
-wayland-protocols: wayland
-	@$(RUN_TARGET)
-
-wayland:
-	@$(RUN_TARGET)
-
 glslang:
 	@$(RUN_TARGET)
 
@@ -169,9 +163,6 @@ libXmu: libXt
 mtdev:
 	@$(RUN_TARGET)
 
-libdrm:
-	@$(RUN_TARGET)
-
 xorg-server: libxshmfence libdrm mesa libXfont2 libxcvt
 #libepoxy(gui)
 	@$(RUN_TARGET)
@@ -195,9 +186,6 @@ xf86-video-fbdev:
 	@$(RUN_TARGET)
 
 xf86-video-modesetting:
-	@$(RUN_TARGET)
-
-expat:
 	@$(RUN_TARGET)
 
 fontconfig: expat freetype
@@ -364,9 +352,6 @@ x11perf:
 	@$(RUN_TARGET)
 
 xbacklight:
-	@$(RUN_TARGET)
-
-xcalc:
 	@$(RUN_TARGET)
 
 xclock:

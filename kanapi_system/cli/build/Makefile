@@ -18,11 +18,11 @@ docker: docker-ce
 
 boot: syslinux mbr linux
 
-cli-lib: pci_ids libusb udev libdrm libev libevdev cacert libsigcpp sound popt llvm babl \
-	itstool gnutls lua yasm
+cli-lib: pci_ids libusb udev libdrm libev libevdev cacert libsigcpp sound llvm babl \
+	gnutls lua yasm
 
 disabled: ntfs-3g_ntfsprogs nfs llvm iotop wget enet Hermes libdrm \
-	sox  udev vala ctags db
+	sox udev vala ctags db
 
 linux:
 	@$(RUN_TARGET)
@@ -160,8 +160,8 @@ Hermes:
 
 devel1: patchelf cgdb strace ltrace universal-ctags chrpath lua makefile2graph 
 
-devel2: scons tcl swig yajl ruby database xml expect babl itstool \
-	libsigcpp yasm popt go
+devel2: scons tcl swig yajl ruby database xml expect babl \
+	libsigcpp yasm  go
 
 gdb:
 	@$(RUN_TARGET)
@@ -289,16 +289,10 @@ expect:
 babl:
 	@$(RUN_TARGET)
 
-itstool:
-	@$(RUN_TARGET)
-
 libsigcpp:
 	@$(RUN_TARGET)
 
 yasm:
-	@$(RUN_TARGET)
-
-popt:
 	@$(RUN_TARGET)
 
 ruby:
