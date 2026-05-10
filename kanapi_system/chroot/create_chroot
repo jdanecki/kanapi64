@@ -1,9 +1,5 @@
 #!/bin/bash
 
-set -e          # exit on error
-set -u          # use of unset variables as error
-set -o pipefail # if anything fails in a pipe chain, the full command errors out
-
 REPO_BASE=$(git rev-parse --show-toplevel)
 
 KANAPI_SYSTEM_DIR=${REPO_BASE}/kanapi_system
@@ -21,6 +17,14 @@ KANAPI_DIR_GLOBAL=/kanapi_${KANAPI_VER}
 PACKAGES_DIR_GLOBAL=${KANAPI_DIR_GLOBAL}/packages
 KANAPI_BIN_GLOBAL=${KANAPI_DIR_GLOBAL}/bin
 
+export KANAPI_DESTDIR=${CHROOT_DIR}
+
+. ${KANAPI_SCRIPTS_DIR}/settings
+
+set -e          # exit on error
+set -u          # use of unset variables as error
+set -o pipefail # if anything fails in a pipe chain, the full command errors out
+
 get_version() {
   pushd ${KANAPI_SCRIPTS_DIR} >/dev/null
   pkg_trimmed=$(echo $1 | tr "-" "_")
@@ -34,57 +38,14 @@ get_version() {
   popd >/dev/null
 }
 
-search_in_dir() {
-  if [ -d $2 ]; then
-    name=$(echo $2 | sed "s@$1\/@@")
-    #	echo "dir: $1 --- $2 -> $name"
-    if [ ! -d $name ]; then mkdir -p $name; fi
-    for f in $2/*; do
-      search_in_dir $1 $f
-    done
-  else
-    name=$(echo $2 | sed "s@$1\/@@")
-    #	echo "fil: $1 --- $2 -> $name"
-    ln -sf ${PACKAGES_DIR_GLOBAL}/$2 $name
-  fi
-}
-
 install_package_links() {
   pushd ${CHROOT_PACKAGES_DIR} >/dev/null
   p=$1
-  PREFIX=${CHROOT_PACKAGES_DIR}/$p
-  PREFIX_GLOBAL=${PACKAGES_DIR_GLOBAL}/$p
-  if [ ! -d ${CHROOT_KANAPI_BIN} ]; then mkdir ${CHROOT_KANAPI_BIN}; fi
-  if [ -d ${PREFIX}/bin ]; then
-    ln -sf ${PREFIX_GLOBAL}/bin/* ${CHROOT_KANAPI_BIN}
-  fi
-  if [ -d ${PREFIX}/sbin ]; then
-    ln -sf ${PREFIX_GLOBAL}/sbin/* ${CHROOT_KANAPI_BIN}
-  fi
-  if [ -d ${PREFIX}/usr/bin ]; then
-    ln -sf ${PREFIX_GLOBAL}/usr/bin/* ${CHROOT_KANAPI_BIN}
-  fi
-  if [ -d ${PREFIX}/usr/sbin ]; then
-    ln -sf ${PREFIX_GLOBAL}/usr/sbin/* ${CHROOT_KANAPI_BIN}
-  fi
-
-  for f in $p/lib/lib*.so* $p/lib/lib*.a $p/lib/lib*.la $p/lib64/lib*.so* $p/lib64/lib*.a $p/lib64/lib*.la; do
-    if [ -f $f ]; then
-      ln -sf ${PACKAGES_DIR_GLOBAL}/$f ${CHROOT_PACKAGES_DIR}/libs/$(basename $f)
-    fi
-  done
-  if [ -d $p/include ]; then
-    for fd in $p/include/*; do
-      dir=$(basename $p)
-      if [ "${dir:0:3}" = "gcc" -o "${dir:0:5}" = "glibc" ]; then
-        #echo "don't link compiler $dir"
-        continue
-      else
-        #echo "$p ($dir)-> $fd"
-        search_in_dir $p $fd
-      fi
-    done
-  fi
+  PREFIX=${PACKAGES_DIR_GLOBAL}/$p
+  export DESTDIR=${CHROOT_DIR}
+  export DONT_INSTALL_INCLUDE=""
+  export CI=""
+  pkg_install_all_common
   popd >/dev/null
 }
 
@@ -110,7 +71,7 @@ install_package() {
     done
 
     echo "creating kanapi_verify files for dependency lookup"
-    ./verify $1 2>&1 | grep -e aktu -e Veri
+    ./verify $1 2>&1 | grep Veri
 
     local deps=""
     for d in *; do
@@ -153,7 +114,6 @@ install_package() {
       pkg_kanapi ${pkg_kanapi} configure
       pkg_kanapi ${pkg_kanapi} build
       pkg_kanapi ${pkg_kanapi} install
-      rmdir /kanapi_${KANAPI_VER}/packages/${pkg_ver} # NOTE: gets rid of the line with `mkdir ${PREFIX}` that doesn't care about DESTDIR in `settings` script
     else
       echo "Package $pkg_ver is not avaible on host. Will not build without 'BUILD_MISSING_PACKAGES' set"
       return
@@ -181,7 +141,7 @@ install_layer() {
   done
 
   echo "creating kanapi_verify files for dependency lookup"
-  ./verify $1 2>&1 | grep -e aktu -e Veri
+  ./verify $1 2>&1 | grep Veri
 
   for d in *; do
     if [ -d $d ]; then

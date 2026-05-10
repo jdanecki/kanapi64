@@ -118,8 +118,6 @@ export PKG_CONFIG=${KANAPI_PKGCONFIG}
 if [ -n "${PKG_CONFIG}" ]
 then
     echo "PKG_CONFIG=$PKG_CONFIG"
-	export PKG_CONFIG_DIR=${KANAPI_BASE}/pkg-config-${pkg_config_ver}/share/pkgconfig
-    echo "PKG_CONFIG_DIR=$PKG_CONFIG_DIR"
 	if [ -n "${LIB_DEPENDS}" ]
 	then
         echo "LIB_DEPENDS=$LIB_DEPENDS"
@@ -145,17 +143,20 @@ export CMAKE=${KANAPI_CMAKE}
 if [ -n "${CMAKE}" ]
 then
 	echo "CMAKE=$CMAKE"
-	export CMAKE_DIR=${KANAPI_BASE}/cmake-${cmake_ver}/share/cmake
-	echo "CMAKE_DIR=$CMAKE_DIR"
 fi
 
 export ACLOCAL=${KANAPI_ACLOCAL}
 if [ -n "${ACLOCAL}" ]
 then
 	echo "ACLOCAL=$ACLOCAL"
-	export ACLOCAL_DIR=`${KANAPI_ACLOCAL} --print-ac-dir`
-	echo "ACLOCAL_DIR=$ACLOCAL_DIR"
 fi
+
+export PKG_CONFIG_DIR=${KANAPI_BASE}/pkg-config-${pkg_config_ver}/share/pkgconfig
+echo "PKG_CONFIG_DIR=$PKG_CONFIG_DIR"
+export ACLOCAL_DIR=${KANAPI_BASE}/automake-${automake_ver}/share/aclocal
+echo "ACLOCAL_DIR=$ACLOCAL_DIR"
+export CMAKE_DIR=${KANAPI_BASE}/cmake-${cmake_ver}/share/cmake
+echo "CMAKE_DIR=$CMAKE_DIR"
 
 if [ -d ${KANAPI_BASE}/libs ]
 then
@@ -598,7 +599,7 @@ pkg_update_include() {
 }
 
 pkg_install_make() {
-	mkdir -p ${PREFIX}
+	mkdir -p ${DESTDIR}/${PREFIX}
 	${MAKE} -j ${MAKE_JOBS} install MAKEINFO=true && pkg_update_include	
 }
 
@@ -668,11 +669,12 @@ pkg_install_pc_all() {
 }
 
 pkg_install_pc_all_only() {
+	mkdir -p ${DESTDIR}/${PKG_CONFIG_DIR}
 	for i in ${PREFIX}/lib/pkgconfig/* ${PREFIX}/lib64/pkgconfig/* ${PREFIX}/share/pkgconfig/*
 	do
 		if [ -f $i ]
 		then
-			${LN_SF} $i ${PKG_CONFIG_DIR}/`basename $i`
+			${LN_SF} $i ${DESTDIR}/${PKG_CONFIG_DIR}/`basename $i`
 		fi
 	done
 }
@@ -744,7 +746,7 @@ pkg_install_bin_all() {
 	if [ -d ${PREFIX}/bin ]	
 	then
 		if [ ! -d ${KANAPI_BIN} ] ; then mkdir ${KANAPI_BIN} ; fi
-		${LN_SF} ${PREFIX}/bin/* ${KANAPI_BIN}
+		${LN_SF} ${PREFIX}/bin/* ${DESTDIR}/${KANAPI_BIN}
 		pkg_strip_binaries
 	fi
 }
@@ -753,7 +755,7 @@ pkg_install_sbin_all() {
 	if [ -d ${PREFIX}/sbin ]	
 	then
 		if [ ! -d ${KANAPI_BIN} ] ; then mkdir ${KANAPI_BIN} ; fi
-		${LN_SF} ${PREFIX}/sbin/* ${KANAPI_BIN}
+		${LN_SF} ${PREFIX}/sbin/* ${DESTDIR}/${KANAPI_BIN}
 		pkg_strip_binaries
 	fi
 }
@@ -798,18 +800,21 @@ pkg_strip_libraries() {
 }
 
 pkg_install_libs() {
-	if [ ! -d ${KANAPI_BASE}/libs ] ; then mkdir ${KANAPI_BASE}/libs; fi
+	if [ ! -d ${DESTDIR}/${KANAPI_BASE}/libs ] ; then mkdir ${DESTDIR}/${KANAPI_BASE}/libs; fi
 	for f in ${PREFIX}/lib/lib*.so* ${PREFIX}/lib/lib*.a   ${PREFIX}/lib/lib*.la ${PREFIX}/lib64/lib*.so* ${PREFIX}/lib64/lib*.a  ${PREFIX}/lib64/lib*.la
 	do
 		if [ -f $f ] 
 		then
-			${LN_SF} $f ${KANAPI_BASE}/libs/`basename $f`
+			${LN_SF} $f ${DESTDIR}/${KANAPI_BASE}/libs/`basename $f`
 		fi
 	done
-	if [ "`id -u`" = "0" ]
+	if [ -z "${DESTDIR}" ]
 	then
-		export LD_LIBRARY_PATH=
-		ldconfig
+		if [ "`id -u`" = "0" ]
+		then
+			export LD_LIBRARY_PATH=
+			ldconfig
+		fi
 	fi
 	pkg_update_include
 	pkg_strip_libraries
@@ -817,22 +822,24 @@ pkg_install_libs() {
 
 pkg_install_cmake_scripts()
 {
+	mkdir -p ${DESTDIR}/${CMAKE_DIR}
 	for i in ${PREFIX}/lib/cmake/* ${PREFIX}/lib64/cmake/*
 	do
 		if [ -f $i ] || [ -d $i ]
 		then
-			${LN_SF} $i ${CMAKE_DIR}
+			${LN_SF} $i ${DESTDIR}/${CMAKE_DIR}
 		fi
 	done
 }
 
 pkg_install_aclocal()
 {
+	mkdir -p ${DESTDIR}/${ACLOCAL_DIR}
 	for i in ${PREFIX}/share/autoconf/* ${PREFIX}/share/aclocal/*
 	do
 		if [ -f $i ] || [ -d $i ]
 		then
-			${LN_SF} $i ${ACLOCAL_DIR}
+			${LN_SF} $i ${DESTDIR}/${ACLOCAL_DIR}
 		fi
 	done
 }

@@ -14,8 +14,8 @@
 - [x] fix chroot automation to work with dross-directory dependencies (should work, could be simplified significantly)
 
 ## Make settings pkg_install functions usable with binary packages
-- [ ] done
-- [ ] fix `create_chroot`
+- [x] done
+- [x] fix `create_chroot`
 - [ ] fix `pkg` ***if not deprecated***
 - [ ] deprecate rootfs package, add new script
 
