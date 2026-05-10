@@ -1,0 +1,15 @@
+#!/bin/bash
+
+REPO_BASE=$(git rev-parse --show-toplevel)
+KANAPI_VER=$(cat ${REPO_BASE}/kanapi_system/scripts/KANAPI_VER)
+
+for i in dev etc home lib/modules proc run/shm sys tmp var/empty var/lib/alsa var/run; do
+  mkdir -p ${KANAPI_ROOT}/$i
+done
+
+cp -a ${REPO_BASE}/kanapi_system/scripts/systemfiles/* ${KANAPI_ROOT}/etc
+cat ${REPO_BASE}/kanapi_system/scripts/systemfiles/passwd | sed "s/@KANAPI_VER@/${KANAPI_VER}/" >${KANAPI_ROOT}/etc/passwd
+cat ${REPO_BASE}/kanapi_system/scripts/init | sed "s/@KANAPI_VER@/${KANAPI_VER}/" >${KANAPI_ROOT}/init
+cat ${REPO_BASE}/kanapi_system/scripts/start | sed "s/@KANAPI_VER@/${KANAPI_VER}/" >${KANAPI_ROOT}/start
+chmod +x ${KANAPI_ROOT}/init
+chmod +x ${KANAPI_ROOT}/start

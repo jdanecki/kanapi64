@@ -9,9 +9,9 @@ else
 	KANAPI_ROOT="/kanapi_${KANAPI_VER}"
 fi
 KANAPI_BASE=${KANAPI_ROOT}/packages
-mkdir -p ${KANAPI_BASE}/include
+mkdir -p ${DESTDIR}/${KANAPI_BASE}/include
 
-pushd ${KANAPI_BASE}
+pushd ${DESTDIR}/${KANAPI_BASE}
 
 search_in_dir() {
 	if [ -d $2 ]

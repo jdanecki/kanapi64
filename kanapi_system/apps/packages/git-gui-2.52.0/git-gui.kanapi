@@ -18,10 +18,9 @@
 # You should have received a copy of the GNU General Public License
 # along with KaNaPi.  If not, see <http://www.gnu.org/licenses/>.
 
-PACKAGE_NAME=giflib
-VER=5.2.2
-URL="http://downloads.sourceforge.net/${PACKAGE_NAME}"
-SF_URL="$PACKAGE_NAME/${PACKAGE_NAME}-${VER}.${EXT}"
+PACKAGE_NAME=git-gui
+VER=2.52.0
+URL="https://www.kernel.org/pub/software/scm/git"
 EXT=tar.gz
 #build depends on
 #LIB_DEPENDS=""
@@ -31,16 +30,24 @@ EXT=tar.gz
 #export LDFLAGS="${LDFLAGS} "
 #export CFLAGS="${CFLAGS} "
 
+pkg_download() {
+  PACKAGE_PATH=git-${VER}.${EXT}
+  pkg_curl
+}
+
+pkg_postprepare() {
+  ${LN_SF} ${KANAPI_BUILD_SRC}/git-${VER} ${PACKAGE_SRCDIR}
+}
+
 pkg_configure() {
-  local_copy
+  pkg_configure_local
 }
 
 pkg_build() {
-  cd build
-  make PREFIX=${PREFIX}
+  pkg_build_local
 }
 
 pkg_install() {
   cd build
-  make PREFIX=${PREFIX} install && pkg_install_libs && pkg_install_bin_all
+  pkg_install_all
 }

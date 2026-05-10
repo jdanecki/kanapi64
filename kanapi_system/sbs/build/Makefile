@@ -1,4 +1,6 @@
 #targets to prepare SBS image
+ifeq (x$(KANAPI_SBS_INCLUDED),x)
+KANAPI_SBS_INCLUDED=1
 
 REPO_BASE=$(shell git rev-parse --show-toplevel)
 SCRIPTS_DIR:=$(REPO_BASE)/kanapi_system/scripts
@@ -40,16 +42,10 @@ glib: libffi zlib
 pkg-config: glib
 	@$(RUN_TARGET)
 
-rootfs: pkg-config
-	@$(RUN_TARGET)
-
 xz:
 	@$(RUN_TARGET)
 
 file: xz
-	@$(RUN_TARGET)
-
-libxml2:
 	@$(RUN_TARGET)
 
 busybox:
@@ -82,4 +78,4 @@ libpsl:
 curl: libssh2 libpsl
 	@$(RUN_TARGET)
 
-
+endif

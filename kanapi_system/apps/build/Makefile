@@ -1,3 +1,5 @@
+ifeq (x$(KANAPI_APP_INCLUDED),x)
+KANAPI_APP_INCLUDED=1
 REPO_BASE=$(shell git rev-parse --show-toplevel)
 SCRIPTS_DIR:=$(REPO_BASE)/kanapi_system/scripts
 
@@ -10,7 +12,7 @@ apps-libs: libmikmod libmad libva-intel-driver ffmpeg ogl sdl openal-soft fltk g
 
 apps-gtk: apps-libs apps-gtk-libs gimp gvim evince pavucontrol Blue qiv allegro dia patchage
 
-apps-gtk-libs: gtkmm libcanberra
+apps-gtk-libs: libcanberra
 
 apps-gtk1: apps-libs apps-gtk-libs gimp gvim evince
    
@@ -122,9 +124,6 @@ glibmm:
 	@$(RUN_TARGET)
 
 atkmm: glibmm
-	@$(RUN_TARGET)
-
-gtkmm: atkmm pangomm
 	@$(RUN_TARGET)
 
 libcanberra:
@@ -386,9 +385,6 @@ SDL3:
 SDL3_ttf:
 	@$(RUN_TARGET)
 
-xcalc:
-	@$(RUN_TARGET)
-
 raylib:
 	@$(RUN_TARGET)
 
@@ -398,10 +394,7 @@ icewm:
 fvwm3:
 	@$(RUN_TARGET)
 
-emacs: giflib # emacs-git requires texinfo
-	@$(RUN_TARGET)
-
-giflib:
+emacs: giflib # emacs-git additionally requires texinfo
 	@$(RUN_TARGET)
 
 irssi:
@@ -536,3 +529,8 @@ snowball:
 
 texinfo:
 	@$(RUN_TARGET)
+
+git-gui:
+	@$(RUN_TARGET)
+
+endif

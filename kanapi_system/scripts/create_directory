@@ -26,6 +26,8 @@ then
 	echo "${FULL_NAME}_ver=\$(${NAME}_ver)" >> ../../scripts/config-Makefile.kanapi
 fi
 
+sed -i '$d' ../build/Makefile
 echo "${NAME}_ver=$2" >> ../../scripts/config.kanapi
-echo -e "\n$1:\n\t@\$(RUN_TARGET)" >> ../build/Makefile
+echo -e "$1:\n\t@\$(RUN_TARGET)" >> ../build/Makefile
+echo -e "\nendif" >> ../build/Makefile
 

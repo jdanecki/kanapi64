@@ -1,3 +1,6 @@
+ifeq (x$(KANAPI_WAYLAND_INCLUDED),x)
+KANAPI_WAYLAND_INCLUDED=1
+
 REPO_BASE=$(shell git rev-parse --show-toplevel)
 SCRIPTS_DIR:=$(REPO_BASE)/kanapi_system/scripts
 
@@ -38,3 +41,5 @@ swaybg:
 
 mangowc: wlroots scenefx
 	@$(RUN_TARGET)
+
+endif

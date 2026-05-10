@@ -10,7 +10,14 @@
   - [ ] Testsystem with chroots (pulls packages from a pre-defined file, tries to install package, display failures)
 
 ## Cross-directory dependencies (package from app will require another package from cli)
-- [ ] fix chroot automation to work with dross-directory dependencies
+- [x] fix warnings (cleanup)
+- [x] fix chroot automation to work with dross-directory dependencies (should work, could be simplified significantly)
+
+## Make settings pkg_install functions usable with binary packages
+- [x] done
+- [x] fix `create_chroot`
+- [ ] fix `pkg` ***if not deprecated***
+- [x] deprecate rootfs package, add new script
 
 ## Movement
 - [ ] Move xapps from x11 to apps (or create a new directory with xapps).

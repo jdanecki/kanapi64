@@ -1,4 +1,6 @@
 # APPS image is required to compile these packages
+ifeq (x$(KANAPI_XFCE_INCLUDED),x)
+KANAPI_XFCE_INCLUDED=1
 
 REPO_BASE=$(shell git rev-parse --show-toplevel)
 SCRIPTS_DIR:=$(REPO_BASE)/kanapi_system/scripts
@@ -82,3 +84,5 @@ xfce4-pulseaudio-plugin:
 
 xfce4-battery-plugin:
 	@$(RUN_TARGET)
+
+endif
