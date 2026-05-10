@@ -13,6 +13,11 @@
 - [x] fix warnings (cleanup)
 - [ ] fix chroot automation to work with dross-directory dependencies (should work, could be simplified significantly)
 
+## Make settings pkg_install functions usable with binary packages
+- [ ] done
+- [ ] fix `create_chroot`
+- [ ] fix `pkg` ***if not deprecated***
+
 ## Movement
 - [ ] Move xapps from x11 to apps (or create a new directory with xapps).
 - [ ] Pull some apps out of cli. Create a cli-base and cli-apps. cli-base (with sbs and bbs) will be distributed as a minimal chroot (and release).
