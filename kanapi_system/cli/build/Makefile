@@ -477,4 +477,7 @@ doxygen:
 htop:
 	@$(RUN_TARGET)
 
+man-pages:
+	@$(RUN_TARGET)
+
 endif

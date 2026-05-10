@@ -157,6 +157,7 @@ export ACLOCAL_DIR=${KANAPI_BASE}/automake-${automake_ver}/share/aclocal
 echo "ACLOCAL_DIR=$ACLOCAL_DIR"
 export CMAKE_DIR=${KANAPI_BASE}/cmake-${cmake_ver}/share/cmake
 echo "CMAKE_DIR=$CMAKE_DIR"
+export MAN_DIR=${KANAPI_BASE}/man-db-${man_db_ver}/share/man
 
 if [ -d ${KANAPI_BASE}/libs ]
 then
@@ -844,8 +845,26 @@ pkg_install_aclocal()
 	done
 }
 
+pkg_install_man()
+{
+	if [ -d ${PREFIX}/share/man ]
+	then
+		cd ${PREFIX}/share/man
+		for d in *
+		do
+			if [ -d $d ]
+			then
+				for f in $d/*
+				do
+					${LN_SF} ${PREFIX}/share/man/$f ${DESTDIR}/${MAN_DIR}/$d
+				done
+			fi
+		done
+	fi
+}
+
 pkg_install_all_common() {
-	pkg_install_pc_all_only && pkg_install_libs && pkg_install_bin_all && pkg_install_sbin_all && pkg_install_cmake_scripts && pkg_install_aclocal
+	pkg_install_pc_all_only && pkg_install_libs && pkg_install_bin_all && pkg_install_sbin_all && pkg_install_cmake_scripts && pkg_install_aclocal && pkg_install_man
 }
 
 pkg_install_all() {

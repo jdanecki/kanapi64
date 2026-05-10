@@ -30,7 +30,8 @@
 - [x] Call verify on deps before compiling
 - [ ] ./configure ./prepare etc wouldn't deal with dependencies
 
-## Add pkg_install_manual (for manpages) (and ***perhaps*** figure out why xsltproc is acting up)
+## Add pkg_install_manual (for manpages)
+- [x] done
 
 
 # Actually building of kanapi 0.13, not prepwork
