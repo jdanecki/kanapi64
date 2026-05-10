@@ -3,7 +3,7 @@ check_dir= \
 	if [ ! -d  $(1) ]; \
 	then \
 		mkdir $(1); \
-		ln -svf ../`find ../../ \( -path '*/build' -o -path '*/scripts' \) -prune -o -name "$(1)" -print`/$(2).kanapi $(1); \
+		ln -svf ../`find ../../ \( -path '*/build' -o -path '*/scripts' -o -path '*/chroot' \) -prune -o -name "$(1)" -print`/$(2).kanapi $(1); \
 	fi
 DATE_RULE=/bin/date > $@
 

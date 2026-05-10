@@ -995,7 +995,7 @@ verify_file() {
 }
 
 pkg_verify() {
-	echo "Verifing ${PACKAGE_NAME} in ${PREFIX}"
+	echo "Verifying ${PACKAGE_NAME} in ${PREFIX}"
 	if [ ! -d ${PREFIX} ]
 	then
 		echo "directory ${PREFIX} missing"

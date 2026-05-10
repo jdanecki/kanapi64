@@ -4,22 +4,25 @@ set -e          # exit on error
 set -u          # use of unset variables as error
 set -o pipefail # if anything fails in a pipe chain, the full command errors out
 
-KANAPI_VER=$(cat KANAPI_VER)
-sdir=$(dirname "$(realpath "$0")")
-cd $sdir
-CHROOT_DIR=${sdir}/chroot
+REPO_BASE=$(git rev-parse --show-toplevel)
+
+KANAPI_SYSTEM_DIR=${REPO_BASE}/kanapi_system
+KANAPI_SCRIPTS_DIR=${KANAPI_SYSTEM_DIR}/scripts
+KANAPI_VER=$(cat ${KANAPI_SCRIPTS_DIR}/KANAPI_VER)
+
+THIS_DIR=${REPO_BASE}/kanapi_system/chroot
+CHROOT_DIR=${THIS_DIR}/chroot
+
 CHROOT_KANAPI_DIR=${CHROOT_DIR}/kanapi_${KANAPI_VER}
 CHROOT_PACKAGES_DIR=${CHROOT_KANAPI_DIR}/packages
 CHROOT_KANAPI_BIN=${CHROOT_KANAPI_DIR}/bin
-
-KANAPI_GIT_MODIFY=${sdir}/kanapi-modify
 
 KANAPI_DIR_GLOBAL=/kanapi_${KANAPI_VER}
 PACKAGES_DIR_GLOBAL=${KANAPI_DIR_GLOBAL}/packages
 KANAPI_BIN_GLOBAL=${KANAPI_DIR_GLOBAL}/bin
 
 get_version() {
-  pushd ${sdir} >/dev/null
+  pushd ${KANAPI_SCRIPTS_DIR} >/dev/null
   pkg_trimmed=$(echo $1 | tr "-" "_")
   if [[ -z "$(grep "^${pkg_trimmed}_ver=" config.kanapi)" ]]; then
     echo "Couldn't find version for ${pkg}"
@@ -31,7 +34,6 @@ get_version() {
   popd >/dev/null
 }
 
-# FIXME: do not copy from update_include (create "library" script)
 search_in_dir() {
   if [ -d $2 ]; then
     name=$(echo $2 | sed "s@$1\/@@")
@@ -47,8 +49,6 @@ search_in_dir() {
   fi
 }
 
-# FIXME: move to "library" script to use with `pkg` later on
-# TODO: also deal with cmake, pkgconfig, aclocal
 install_package_links() {
   pushd ${CHROOT_PACKAGES_DIR} >/dev/null
   p=$1
@@ -96,11 +96,7 @@ install_package() {
   else
     local pkg_ver=$1-$2
   fi
-  cd ${sdir}/..
-  echo -n "looking up path for $pkg_ver... "
-  local path=$(find . \( -path '*/build' -o -path '*/scripts' \) -prune -o -name "$pkg_ver" -print)
-  echo "found $path"
-  cd ${KANAPI_GIT_MODIFY}/kanapi_system/"$(dirname $path)"/../build
+  cd ${THIS_DIR}/build
 
   echo "dependency lookup for $pkg_ver"
   pushd . >/dev/null
@@ -112,7 +108,9 @@ install_package() {
         fi
       fi
     done
-    ./verify $1 >/dev/null
+
+    echo "creating kanapi_verify files for dependency lookup"
+    ./verify $1 2>&1 | grep -e aktu -e Veri
 
     local deps=""
     for d in *; do
@@ -135,10 +133,14 @@ install_package() {
   fi
   popd >/dev/null
 
-  mkdir -p $pkg_ver
-  cd $pkg_ver
-  local pkg_kanapi=${1}.kanapi
-  ln -sf ../../packages/${pkg_ver}/${pkg_kanapi}
+  pkg_kanapi=${1}.kanapi
+
+  mkdir -p ${pkg_ver}
+  echo "looking up directory for ${pkg_ver}"
+  package_directory=$(find ../../ \( -path '*/build' -o -path '*/scripts' -o -path '*/chroot' \) -prune -o -name "${pkg_ver}" -print)
+  echo "found ${package_directory}"
+  ln -sf ../${package_directory}/${pkg_kanapi} ${pkg_ver}
+  cd ${pkg_ver}
 
   pkg_kanapi ${pkg_kanapi} verify >/dev/null
   echo installing $pkg_ver
@@ -163,13 +165,13 @@ install_package() {
 }
 
 install_layer() {
-  cd ${sdir}/..
+  cd ${KANAPI_SYSTEM_DIR}
   if [ ! -d $1 ]; then
     echo "layer $1 doesn't exist"
     exit 1
   fi
   echo "installing $1"
-  cd ${KANAPI_GIT_MODIFY}/kanapi_system/$1/build
+  cd ${THIS_DIR}/build
   for d in *; do
     if [[ -d $d ]]; then
       if [[ "$(pwd)" == */build ]]; then
@@ -177,7 +179,9 @@ install_layer() {
       fi
     fi
   done
-  ./verify $1 >/dev/null
+
+  echo "creating kanapi_verify files for dependency lookup"
+  ./verify $1 2>&1 | grep -e aktu -e Veri
 
   for d in *; do
     if [ -d $d ]; then
@@ -189,21 +193,13 @@ install_layer() {
       rsync -a --info=progress2 /kanapi_${KANAPI_VER}/packages/"$d" "${CHROOT_PACKAGES_DIR}/"
       install_package_links $d
     fi
-    cd ${KANAPI_GIT_MODIFY}/kanapi_system/$1/build
+    cd ${THIS_DIR}/build
   done
 }
 
 mkdir -p ${CHROOT_KANAPI_DIR}/packages/libs
 mkdir -p ${CHROOT_KANAPI_DIR}/packages/include
 mkdir -p ${CHROOT_KANAPI_DIR}/bin
-
-if [ -d ${KANAPI_GIT_MODIFY} ]; then
-  cd ${KANAPI_GIT_MODIFY}
-  git pull >/dev/null 2>/dev/null
-  cd ..
-else
-  git clone ../.. ${KANAPI_GIT_MODIFY} >/dev/null 2>/dev/null
-fi
 
 if [[ $# -gt 0 ]]; then
   for pkg in $@; do
@@ -218,7 +214,6 @@ if [[ $# -gt 0 ]]; then
         install_package $pkg
       fi
     fi
-    cd ${sdir}
   done
 else
   echo "Usage:"
@@ -229,7 +224,7 @@ else
   echo "to specify a package version use '=' (for example 'foo=1.2.3')"
 fi
 
-cd ${sdir}/chroot
+cd ${CHROOT_DIR}
 mkdir -p kanapi_build
 cd kanapi_build
 if [ -d kanapi ]; then
