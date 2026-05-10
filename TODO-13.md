@@ -27,7 +27,7 @@
 ## Fix ./configure running ./configure on deps instead of ./install (fix weird build system behaviour)
 - [ ] ./install would run ./install-deps (a new script) and then install the package (if there's no flag specified like `--no-deps` as an example)
 - [ ] ./install-deps would install all dependencies, but it wouldn't install the package
-- [ ] Call verify on deps before compiling
+- [x] Call verify on deps before compiling
 - [ ] ./configure ./prepare etc wouldn't deal with dependencies
 
 ## Add pkg_install_manual (for manpages) (and ***perhaps*** figure out why xsltproc is acting up)
