@@ -7,4 +7,7 @@ include $(SCRIPTS_DIR)/Makefile.common
 
 xapp: xcalc
 
+xcalc:
+	@$(RUN_TARGET)
+
 endif
