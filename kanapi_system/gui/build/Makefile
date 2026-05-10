@@ -1,3 +1,6 @@
+ifeq (x$(KANAPI_GUI_INCLUDED),x)
+KANAPI_GUI_INCLUDED=1
+
 REPO_BASE=$(shell git rev-parse --show-toplevel)
 SCRIPTS_DIR:=$(REPO_BASE)/kanapi_system/scripts
 
@@ -73,3 +76,5 @@ gtk3-libs: gtkmm
 
 gtk4:
 	@$(RUN_TARGET)
+
+endif

@@ -10,5 +10,9 @@ include $(SCRIPTS_DIR)/config.kanapi
 include $(SCRIPTS_DIR)/config-Makefile.kanapi
 include $(SCRIPTS_DIR)/colors.kanapi
 include $(SCRIPTS_DIR)/rules.kanapi
+
+# include all makefiles (sbs,bbs,etc)
+-include $(wildcard $(SCRIPTS_DIR)/../*/build/Makefile)
+
 endif
 

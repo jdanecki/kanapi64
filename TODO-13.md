@@ -10,7 +10,8 @@
   - [ ] Testsystem with chroots (pulls packages from a pre-defined file, tries to install package, display failures)
 
 ## Cross-directory dependencies (package from app will require another package from cli)
-- [ ] fix chroot automation to work with dross-directory dependencies
+- [ ] fix warnings (cleanup)
+- [ ] fix chroot automation to work with dross-directory dependencies (should work, could be simplified significantly)
 
 ## Movement
 - [ ] Move xapps from x11 to apps (or create a new directory with xapps).

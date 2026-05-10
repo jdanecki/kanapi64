@@ -1,4 +1,6 @@
 #Basic Build System built with SBS
+ifeq (x$(KANAPI_BBS_INCLUDED),x)
+KANAPI_BBS_INCLUDED=1
 
 SCRIPTS_DIR=/kanapi_build/kanapi/kanapi_system/scripts
 include $(SCRIPTS_DIR)/Makefile.common
@@ -119,3 +121,5 @@ mtools:
 
 libxcrypt:
 	@$(RUN_TARGET)
+
+endif

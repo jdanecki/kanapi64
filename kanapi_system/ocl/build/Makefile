@@ -1,4 +1,7 @@
 #Packages to build OpenCL
+ifeq (x,y)
+ifeq (x$(KANAPI_OCL_INCLUDED),x)
+KANAPI_OCL_INCLUDED=1
 
 SCRIPTS_DIR=/kanapi_build/kanapi/kanapi_system/scripts
 include $(SCRIPTS_DIR)/Makefile.common
@@ -113,4 +116,5 @@ openssh:
 mtools:
 	@$(RUN_TARGET)
 
-
+endif
+endif

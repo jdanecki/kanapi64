@@ -1,5 +1,7 @@
 # X11 support 
 # CLI image is required to compile these packages
+ifeq (x$(KANAPI_X11_INCLUDED),x)
+KANAPI_X11_INCLUDED=1
 
 REPO_BASE=$(shell git rev-parse --show-toplevel)
 SCRIPTS_DIR:=$(REPO_BASE)/kanapi_system/scripts
@@ -630,3 +632,5 @@ xlibre-xserver:
 
 xlibre-xf86-input-libinput:
 	@$(RUN_TARGET)
+
+endif

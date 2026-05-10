@@ -1,6 +1,11 @@
 #container apps and libs
 #CLI is required to compile below targets
 
+# Note: cbs is deprecated
+ifeq (x,y)
+ifeq (x$(KANAPI_CBS_INCLUDED),x)
+KANAPI_CBS_INCLUDED=1
+
 REPO_BASE=$(shell git rev-parse --show-toplevel)
 SCRIPTS_DIR:=$(REPO_BASE)/kanapi_system/scripts
 
@@ -15,7 +20,7 @@ clean_cache:
 go:
 	@$(RUN_TARGET)
 
-cli: 	
+cli:
 	@$(RUN_TARGET)
 
 cgroupfs-mount:
@@ -41,3 +46,6 @@ libseccomp:
 
 moby:
 	@$(RUN_TARGET)
+
+endif
+endif

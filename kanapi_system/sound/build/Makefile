@@ -1,5 +1,7 @@
 #Text only sound apps, libs 
 #CLI is required to compile below targets
+ifeq (x$(KANAPI_SOUND_INCLUDED),x)
+KANAPI_SOUND_INCLUDED=1
 
 REPO_BASE=$(shell git rev-parse --show-toplevel)
 SCRIPTS_DIR:=$(REPO_BASE)/kanapi_system/scripts
@@ -134,3 +136,5 @@ pavucontrol:
 
 opusfile:
 	@$(RUN_TARGET)
+
+endif

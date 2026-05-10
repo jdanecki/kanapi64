@@ -1,5 +1,7 @@
 #Text only apps, libs 
 #BBS is required to compile below targets
+ifeq (x$(KANAPI_CLI_INCLUDED),x)
+KANAPI_CLI_INCLUDED=1
 
 REPO_BASE=$(shell git rev-parse --show-toplevel)
 SCRIPTS_DIR:=$(REPO_BASE)/kanapi_system/scripts
@@ -542,3 +544,5 @@ doxygen:
 
 htop:
 	@$(RUN_TARGET)
+
+endif
