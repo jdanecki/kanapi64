@@ -51,9 +51,6 @@ xz:
 file: xz
 	@$(RUN_TARGET)
 
-libxml2:
-	@$(RUN_TARGET)
-
 busybox:
 	@$(RUN_TARGET)
 

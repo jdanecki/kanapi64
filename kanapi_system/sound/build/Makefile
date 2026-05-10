@@ -8,8 +8,7 @@ SCRIPTS_DIR:=$(REPO_BASE)/kanapi_system/scripts
 
 include $(SCRIPTS_DIR)/Makefile.common
 
-sound: alsa  pulseaudio opusfile
-#	jack2 alsa-plugins alsa-oss
+sound: alsa pulseaudio opusfile jack2 alsa-plugins alsa-oss
 
 rplay:
 	@$(RUN_TARGET)
@@ -31,27 +30,14 @@ audiofile:
 esound: audiofile
 	@$(RUN_TARGET)
 
-libunwind:
-	@$(RUN_TARGET)
-
 gstreamer: libunwind
 	@$(RUN_TARGET)
 
 jack2: libsndfile libsamplerate
 	@$(RUN_TARGET)
 
-XML-Parser:
+pulseaudio: libsndfile pavucontrol intltool speex speexdsp
 	@$(RUN_TARGET)
-
-expat:
-	@$(RUN_TARGET)
-
-intltool: xml
-	@$(RUN_TARGET)
-
-pulseaudio: libsndfile pavucontrol
-	@$(RUN_TARGET)
-#speexdsp intltool speex
 
 libvorbis: libogg
 	@$(RUN_TARGET)
@@ -89,26 +75,6 @@ flac:
 portaudio:
 	@$(RUN_TARGET)
 
-xml: XML-Simple libxml2
-
-XML-NamespaceSupport:
-	@$(RUN_TARGET)
-
-XML-SAX-Base:
-	@$(RUN_TARGET)
-
-XML-SAX: XML-NamespaceSupport XML-SAX-Base
-	@$(RUN_TARGET)
-
-XML-SAX-Expat: XML-SAX
-	@$(RUN_TARGET)
-
-XML-Simple: expat XML-Parser XML-SAX-Expat
-	@$(RUN_TARGET)
-
-libxml2:
-	@$(RUN_TARGET)
-
 alsa-oss:
 	@$(RUN_TARGET)
 
@@ -128,10 +94,6 @@ libmpeg2:
 	@$(RUN_TARGET)
 
 mpg123:
-	@$(RUN_TARGET)
-
-pavucontrol:
-#gtkmm(gui) libcanberra-gtk2(apps) json-glib(apps)
 	@$(RUN_TARGET)
 
 opusfile:

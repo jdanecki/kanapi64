@@ -21,8 +21,8 @@ boot: syslinux mbr linux
 cli-lib: pci_ids libusb udev libdrm libev libevdev cacert libsigcpp sound popt llvm babl \
 	itstool gnutls lua yasm
 
-disabled: ntfs-3g_ntfsprogs nfs llvm iotop wget enet Hermes libdrm rplay esound gstreamer \
-	sndio portaudio fluidsynth libmodplug sox  udev vala ctags db
+disabled: ntfs-3g_ntfsprogs nfs llvm iotop wget enet Hermes libdrm \
+	sox  udev vala ctags db
 
 linux:
 	@$(RUN_TARGET)
@@ -42,9 +42,6 @@ vim:
 bc: ed
 	@$(RUN_TARGET)
 
-rplay:
-	@$(RUN_TARGET)
-
 t_compression: gzip unrar lzip
 #zip
 
@@ -55,9 +52,6 @@ unrar:
 	@$(RUN_TARGET)
 
 zip:
-	@$(RUN_TARGET)
-
-xz:
 	@$(RUN_TARGET)
 
 t_system: mc procps-ng pciutils screen sdparm strace \
@@ -197,30 +191,10 @@ lua:
 	@$(RUN_TARGET)
 
 
-apps_txt: gzip mc vim kmod procps-ng bc pciutils wireless_tools wpa_supplicant dhcp screen sdparm iotop wget usbutils rplay \
+apps_txt: gzip mc vim kmod procps-ng bc pciutils wireless_tools wpa_supplicant dhcp screen sdparm iotop wget usbutils \
 	ntfs-3g_ntfsprogs unrar
 
-sound: alsa-utils jack2 pulseaudio alsa-plugins alsa-oss
-
-alsa-lib:
-	@$(RUN_TARGET)
-
-alsa-utils: alsa-lib
-	@$(RUN_TARGET)
-
-audiofile:
-	@$(RUN_TARGET)
-
-esound: audiofile
-	@$(RUN_TARGET)
-
 libunwind:
-	@$(RUN_TARGET)
-
-gstreamer: libunwind
-	@$(RUN_TARGET)
-
-jack2: libsamplerate # requires libsndfile from sound
 	@$(RUN_TARGET)
 
 XML-Parser:
@@ -231,30 +205,6 @@ expat:
 
 intltool: 
 #	xml
-	@$(RUN_TARGET)
-
-pulseaudio: speexdsp intltool speex
-	@$(RUN_TARGET)
-
-speex:
-	@$(RUN_TARGET)
-
-speexdsp:
-	@$(RUN_TARGET)
-
-alsa-plugins:
-	@$(RUN_TARGET)
-
-sndio:
-	@$(RUN_TARGET)
-
-fluidsynth:
-	@$(RUN_TARGET)
-
-libmodplug:
-	@$(RUN_TARGET)
-
-portaudio:
 	@$(RUN_TARGET)
 
 database: gdbm
@@ -369,9 +319,6 @@ clpeak:
 
 ocl: ocl-icd beignet clinfo clpeak numactl
 
-alsa-oss:
-	@$(RUN_TARGET)
-
 cpio:
 	@$(RUN_TARGET)
 
@@ -421,9 +368,6 @@ tini:
 docker-machine:
 	@$(RUN_TARGET)
 
-sox:
-	@$(RUN_TARGET)
-
 dmidecode:
 	@$(RUN_TARGET)
 
@@ -434,12 +378,6 @@ libmnl:
 	@$(RUN_TARGET)
 
 ethtool: libmnl
-	@$(RUN_TARGET)
-
-libsamplerate: fftw
-	@$(RUN_TARGET)
-
-fftw:
 	@$(RUN_TARGET)
 
 numactl:
