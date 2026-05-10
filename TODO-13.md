@@ -10,7 +10,7 @@
   - [ ] Testsystem with chroots (pulls packages from a pre-defined file, tries to install package, display failures)
 
 ## Cross-directory dependencies (package from app will require another package from cli)
-- [ ] fix warnings (cleanup)
+- [x] fix warnings (cleanup)
 - [ ] fix chroot automation to work with dross-directory dependencies (should work, could be simplified significantly)
 
 ## Movement

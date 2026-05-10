@@ -1,0 +1,12 @@
+#!/bin/bash
+
+declare -A seen
+
+while IFS= read -r line; do
+  name="${line%%=*}"
+  if [[ -n "${seen[$name]}" ]]; then
+    echo "Found duplicate: $name"
+  else
+    seen[$name]=1
+  fi
+done <config.kanapi
