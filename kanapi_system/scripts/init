@@ -43,7 +43,7 @@ mkdir /dev/pts
 mount -t devpts devpts /dev/pts
 mount -t debugfs debugs /sys/kernel/debug
 
-/kanapi_${KANAPI_VER}/packages/udev-175/libexec/udevd --daemon
+udevd --daemon
 udevadm trigger
 udevadm settle
 

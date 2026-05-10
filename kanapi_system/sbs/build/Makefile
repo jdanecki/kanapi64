@@ -42,9 +42,6 @@ glib: libffi zlib
 pkg-config: glib
 	@$(RUN_TARGET)
 
-rootfs: pkg-config
-	@$(RUN_TARGET)
-
 xz:
 	@$(RUN_TARGET)
 

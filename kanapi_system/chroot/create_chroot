@@ -198,5 +198,5 @@ ln -sf ${KANAPI_BIN_GLOBAL} ${CHROOT_DIR}/bin
 ln -sf /kanapi_build/kanapi/kanapi_system/scripts/pkg_kanapi ${CHROOT_KANAPI_BIN}
 ln -sf /kanapi_build/kanapi/kanapi_system/scripts/pkg ${CHROOT_KANAPI_BIN}
 ln -sf /kanapi_build/kanapi/kanapi_system/scripts/pkg_dev ${CHROOT_KANAPI_BIN}
-mkdir -p ${CHROOT_DIR}/usr
-ln -sf ${KANAPI_BIN_GLOBAL} ${CHROOT_DIR}/usr/bin
+export KANAPI_ROOT=${CHROOT_DIR}
+${KANAPI_SCRIPTS_DIR}/create_rootfs

@@ -17,7 +17,7 @@
 - [x] done
 - [x] fix `create_chroot`
 - [ ] fix `pkg` ***if not deprecated***
-- [ ] deprecate rootfs package, add new script
+- [x] deprecate rootfs package, add new script
 
 ## Movement
 - [ ] Move xapps from x11 to apps (or create a new directory with xapps).
