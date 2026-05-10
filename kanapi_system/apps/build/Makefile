@@ -539,4 +539,7 @@ snowball:
 texinfo:
 	@$(RUN_TARGET)
 
+git-gui:
+	@$(RUN_TARGET)
+
 endif

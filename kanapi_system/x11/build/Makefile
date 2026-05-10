@@ -8,7 +8,7 @@ SCRIPTS_DIR:=$(REPO_BASE)/kanapi_system/scripts
 
 include $(SCRIPTS_DIR)/Makefile.common
 
-x11: x11-client x11-server git ImageMagick groff hicolor-icon-theme
+x11: x11-client x11-server ImageMagick groff hicolor-icon-theme
 
 x11-client: libXext libXdamage libxkbfile xterm xfd imlib2
 
@@ -43,13 +43,7 @@ xapp: xfd xterm bitmap showfont xbacklight xdriinfo \
 
 deprecated: freeimage exif
 
-tcl:
-	@$(RUN_TARGET)
-
 tk: tcl
-	@$(RUN_TARGET)
-
-git:	tk
 	@$(RUN_TARGET)
 
 tiff:
