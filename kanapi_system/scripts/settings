@@ -847,6 +847,7 @@ pkg_install_aclocal()
 
 pkg_install_man()
 {
+	mkdir -p ${DESTDIR}/${MAN_DIR}/share/man
 	if [ -d ${PREFIX}/share/man ]
 	then
 		cd ${PREFIX}/share/man
