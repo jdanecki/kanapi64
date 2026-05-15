@@ -533,4 +533,7 @@ texinfo:
 git-gui:
 	@$(RUN_TARGET)
 
+btop:
+	@$(RUN_TARGET)
+
 endif
