@@ -52,7 +52,7 @@ pkg_configure() {
     -DLLVM_ENABLE_ZLIB=OFF -DLLVM_INCLUDE_DOCS=OFF -DLLVM_INCLUDE_EXAMPLES=OFF \
     -DLLVM_INCLUDE_TESTS=OFF -DLLVM_INCLUDE_TOOLS=ON -DLLVM_INCLUDE_UTILS=ON \
     -DLLVM_TOOL_LIBCLC_BUILD=ON -DLIBCLC_TARGETS_TO_BUILD="spirv-mesa3d-;spirv64-mesa3d-" \
-    -DLLVM_ENABLE_PROJECTS="clang;libclc" \
+    -DLLVM_ENABLE_PROJECTS="clang;libclc;clang-tools-extra" \
     -DCMAKE_EXE_LINKER_FLAGS="-ldl -Wl,-rpath-link,${KANAPI_BASE}/gcc-${gcc_ver}/lib64"
 }
 
