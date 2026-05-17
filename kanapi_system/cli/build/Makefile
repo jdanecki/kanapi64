@@ -480,4 +480,7 @@ htop:
 man-pages:
 	@$(RUN_TARGET)
 
+jdk:
+	@$(RUN_TARGET)
+
 endif

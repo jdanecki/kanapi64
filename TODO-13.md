@@ -37,11 +37,11 @@
 # Actually building of kanapi 0.13, not prepwork
 
 ## Remove
-- [ ] busybox
+- [x] busybox
 
 ## Build
 - [ ] Add python packages directory with pip packages
-- [ ] java
+- [x] java
 - [ ] wasi support in clang for firefox (???)
 - [ ] gtk+3 with gobject and introspection support.
 - [ ] iostat

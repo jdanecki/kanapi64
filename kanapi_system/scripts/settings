@@ -59,7 +59,7 @@ then
 	CCACHE_PKG_DIR=$(dirname ${CCACHE_PKG_LINK})
 fi
 
-if [ "${USE_CCACHE}" = "1" ]
+if [[ "${USE_CCACHE}" = "1" && -z "${NO_CCACHE}" ]]
 then
 	export CC="${CCACHE_PKG_DIR}/../links/gcc"
 	export KANAPI_C_COMPILER=${CC}
