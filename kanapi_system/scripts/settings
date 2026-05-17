@@ -55,6 +55,12 @@ then
 	export KANAPI_ACLOCAL=${KANAPI_BIN}/aclocal
 fi
 
+if [ -f ${KANAPI_BIN}/python3 ]
+then
+	export KANAPI_PYTHON=${KANAPI_BIN}/python3
+	export PYTHON_DIR=${KANAPI_BASE}/Python-${Python_ver}
+fi
+
 #echo "settings: KANAPI_PKGCONFIG=${KANAPI_PKGCONFIG}"
 
 if [ -x ${KANAPI_BIN}/ccache -a -z "${CI}" ]
@@ -609,6 +615,16 @@ pkg_install_make() {
 	${MAKE} -j ${MAKE_JOBS} install MAKEINFO=true && pkg_update_include	
 }
 
+pkg_install_pip() {
+  ${KANAPI_PYTHON} -m pip install ${PACKAGE_NAME}==${VER}
+  for f in ${PYTHON_BINS}
+  do
+    if [ -f ${PYTHON_DIR}/bin/$f ]; then
+      ${LN_SF} ${PYTHON_DIR}/bin/$f /bin/$f
+    fi
+  done
+}
+
 pkg_install() {
 	pkg_install_make
 }	
@@ -1024,6 +1040,20 @@ verify_file() {
 		echo "file: $1"
 		false
 	fi
+}
+
+pkg_verify_pip() {
+	echo "Verifying ${PACKAGE_NAME} in ${PREFIX}"
+  	for f in ${PYTHON_BINS}
+  	do
+    		if [ -f ${KANAPI_BIN}/$f ]; then
+			verify_file ${KANAPI_BIN}/$f
+			if [ "$?" != "0" ]
+			then
+				exit 1
+			fi
+    		fi
+  	done
 }
 
 pkg_verify() {

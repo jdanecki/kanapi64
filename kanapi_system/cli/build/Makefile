@@ -62,10 +62,6 @@ t_system: mc procps-ng pciutils screen sdparm strace \
 mc: 
 	@$(RUN_TARGET)
 
-meson:
-	pip3 install meson
-	ln -sfv $(KANAPI_BASE)/Python-$(Python_ver)/bin/$@ /bin/$@
-
 kmod: meson zstd
 	@$(RUN_TARGET)
 

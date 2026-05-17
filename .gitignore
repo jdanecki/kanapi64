@@ -12,3 +12,4 @@ kanapi_system/cbs/build
 kanapi_system/sound/build
 kanapi_system/xfce/build
 kanapi_system/wayland/build
+kanapi_system/python/build

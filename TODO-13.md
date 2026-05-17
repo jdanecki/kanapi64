@@ -40,7 +40,7 @@
 - [x] busybox
 
 ## Build
-- [ ] Add python packages directory with pip packages
+- [x] Add python packages directory with pip packages
 - [x] java
 - [ ] wasi support in clang for firefox (???)
 - [ ] gtk+3 with gobject and introspection support.
