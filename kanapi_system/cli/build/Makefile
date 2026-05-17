@@ -483,4 +483,7 @@ man-pages:
 jdk:
 	@$(RUN_TARGET)
 
+apache-ant:
+	@$(RUN_TARGET)
+
 endif

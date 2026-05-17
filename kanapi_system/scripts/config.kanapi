@@ -656,3 +656,4 @@ man_pages_ver=6.18
 btop_ver=1.4.7
 which_ver=2.23
 jdk_ver=27-22
+apache_ant_ver=1.10.17

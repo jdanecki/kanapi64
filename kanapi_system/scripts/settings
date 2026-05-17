@@ -35,6 +35,11 @@ CHECK_CERT=1
 ##############################################################
 . ${REPO_BASE}/kanapi_system/scripts/config.kanapi
 
+if [ -f ${KANAPI_BIN}/java ]
+then
+	export JAVA_HOME=${KANAPI_BASE}/jdk-${jdk_ver}
+fi
+
 if [ -f ${KANAPI_BIN}/pkg-config ]
 then
 	export KANAPI_PKGCONFIG=${KANAPI_BIN}/pkg-config

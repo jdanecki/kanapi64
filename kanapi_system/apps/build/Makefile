@@ -430,8 +430,7 @@ valgrind:
 acpi:
 	@$(RUN_TARGET)
 
-libreoffice: krb5 nss xmlsec1 # TODO: java, right now using kanapi_external
-											# TODO: ant, requires java
+libreoffice: krb5 nss xmlsec1 jdk ant
 	@$(RUN_TARGET)
 
 krb5:
