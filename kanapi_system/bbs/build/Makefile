@@ -122,4 +122,7 @@ mtools:
 libxcrypt:
 	@$(RUN_TARGET)
 
+which:
+	@$(RUN_TARGET)
+
 endif

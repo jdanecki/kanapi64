@@ -47,7 +47,7 @@
 - [ ] iostat
 - [ ] lsof
 - [ ] fuser
-- [ ] man
+- [x] man
 - [ ] mkfs.vfat
 - [ ] netcat
 - [ ] openvt
@@ -59,7 +59,7 @@
 - [ ] traceroute
 - [ ] iputils
 - [ ] unzip
-- [ ] which
+- [x] which
 
 # not as important, but still cool
 
