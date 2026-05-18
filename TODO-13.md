@@ -55,9 +55,9 @@
 - [x] passwd
 - [x] poweroff
 - [x] reboot
-- [ ] telnet
+- [x] telnet
 - [x] time
-- [ ] traceroute
+- [x] traceroute
 - [ ] iputils
 - [ ] unzip
 - [x] which

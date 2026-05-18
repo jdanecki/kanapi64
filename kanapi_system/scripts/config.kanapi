@@ -670,3 +670,4 @@ shadow_ver=4.19.4
 libbsd_ver=0.12.2
 libmd_ver=1.2.0
 poweroff_ver=0.1
+inetutils_ver=2.8

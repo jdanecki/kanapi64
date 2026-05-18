@@ -27,4 +27,7 @@ time:
 netcat:
 	@$(RUN_TARGET)
 
+inetutils:
+	@$(RUN_TARGET)
+
 endif
