@@ -21,29 +21,6 @@
 PACKAGE_NAME=meson
 VER=1.11.1
 PYTHON_BINS="meson"
+BUILDTYPE=pip
 
 . ../settings
-
-pkg_download() {
-  echo "Nothing to do!\n"
-}
-
-pkg_prepare() {
-  echo "Nothing to do!\n"
-}
-
-pkg_configure() {
-  echo "Nothing to do!\n"
-}
-
-pkg_build() {
-  echo "Nothing to do!\n"
-}
-
-pkg_install() {
-  pkg_install_pip
-}
-
-pkg_verify() {
-  pkg_verify_pip
-}

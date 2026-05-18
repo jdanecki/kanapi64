@@ -1,3 +1,4 @@
+#!/bin/bash
 #set -x
 
 if [ -z "${NO_SET_LOCALE}" ]
@@ -557,6 +558,26 @@ pkg_url() {
 }
 
 pkg_configure() {
+	case "${BUILDTYPE}" in
+		"autoconf")
+			pkg_configure_autoconf
+			;;
+		"meson")
+			pkg_configure_meson
+			;;
+		"cmake")
+			pkg_configure_cmake
+			;;
+		"pip")
+			echo "Nothing to do!"
+			;;
+		*)
+			pkg_configure_configure
+			;;
+	esac
+}
+
+pkg_configure_configure() {
 	${PACKAGE_SRCDIR}/configure --prefix=$PREFIX ${CONFIG_FLAGS}
 }
 
@@ -582,12 +603,32 @@ pkg_configure_cmake() {
 }
 
 pkg_build() {
+	case "${BUILDTYPE}" in
+		"autoconf")
+			pkg_build_local
+			;;
+		"meson")
+			pkg_build_meson
+			;;
+		"cmake")
+			pkg_build_cmake
+			;;
+		"pip")
+			echo "Nothing to do!"
+			;;
+		*)
+			pkg_build_make
+			;;
+	esac
+}
+
+pkg_build_make() {
 	${MAKE} -j ${MAKE_JOBS} MAKEINFO=true
 }
 
 pkg_build_local() {
 	cd build
-	${MAKE} -j ${MAKE_JOBS} MAKEINFO=true
+	pkg_build_make
 }
 
 pkg_build_meson() {   
@@ -626,7 +667,23 @@ pkg_install_pip() {
 }
 
 pkg_install() {
-	pkg_install_make
+	case "${BUILDTYPE}" in
+		"autoconf")
+			pkg_install_all_local
+			;;
+		"meson")
+			pkg_install_all_meson
+			;;
+		"cmake")
+			pkg_install_all_cmake
+			;;
+		"pip")
+			pkg_install_pip
+			;;
+		*)
+			pkg_install_all
+			;;
+	esac
 }	
 
 pkg_install_local() {
@@ -889,6 +946,11 @@ pkg_install_all_common() {
 	pkg_install_pc_all_only && pkg_install_libs && pkg_install_bin_all && pkg_install_sbin_all && pkg_install_cmake_scripts && pkg_install_aclocal && pkg_install_man
 }
 
+pkg_install_all_local() {
+	cd build
+	pkg_install_all
+}
+
 pkg_install_all() {
 	pkg_install_make && pkg_install_all_common
 }
@@ -1057,6 +1119,15 @@ pkg_verify_pip() {
 }
 
 pkg_verify() {
+	if [ "${BUILDTYPE}" == "pip" ]
+	then
+		pkg_verify_pip
+	else
+		pkg_verify_verify
+	fi
+}
+
+pkg_verify_verify() {
 	echo "Verifying ${PACKAGE_NAME} in ${PREFIX}"
 	if [ ! -d ${PREFIX} ]
 	then
