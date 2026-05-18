@@ -46,8 +46,8 @@
 - [ ] wasi support in clang for firefox (???)
 - [ ] gtk+3 with gobject and introspection support.
 - [x] iostat
-- [ ] lsof
-- [ ] fuser
+- [x] lsof
+- [x] fuser
 - [x] man
 - [ ] mkfs.vfat
 - [ ] netcat

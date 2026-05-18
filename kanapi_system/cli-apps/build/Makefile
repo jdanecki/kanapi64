@@ -15,4 +15,7 @@ sysstat:
 lsof:
 	@$(RUN_TARGET)
 
+psmisc:
+	@$(RUN_TARGET)
+
 endif
