@@ -1116,6 +1116,7 @@ pkg_verify_pip() {
 			fi
     		fi
   	done
+	pkg_verify_create_files
 }
 
 pkg_verify() {
@@ -1157,6 +1158,10 @@ pkg_verify_verify() {
 			fi
 		fi
 	done
+	pkg_verify_create_files
+}
+
+pkg_verify_create_files() {
 	for f in download prepare configure build install verify
 	do
 		if [ ! -f kanapi_${f} ] ; then /bin/date > kanapi_${f} ; fi
