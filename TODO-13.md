@@ -51,7 +51,7 @@
 - [x] man
 - [x] mkfs.vfat
 - [x] netcat
-- [ ] openvt
+- [x] openvt
 - [ ] passwd
 - [ ] poweroff
 - [ ] reboot

@@ -664,3 +664,5 @@ psmisc_ver=v23.7
 dosfstools_ver=4.2
 time_ver=1.10
 netcat_ver=0.7.1
+kbd_ver=2.9.0
+Linux_PAM_ver=1.7.2

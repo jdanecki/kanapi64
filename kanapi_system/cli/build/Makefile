@@ -478,4 +478,10 @@ jdk:
 apache-ant:
 	@$(RUN_TARGET)
 
+kbd: Linux-PAM
+	@$(RUN_TARGET)
+
+Linux-PAM:
+	@$(RUN_TARGET)
+
 endif
