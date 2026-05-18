@@ -496,4 +496,7 @@ libmd:
 poweroff:
 	@$(RUN_TARGET)
 
+iputils:
+	@$(RUN_TARGET)
+
 endif

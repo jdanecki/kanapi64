@@ -58,7 +58,7 @@
 - [x] telnet
 - [x] time
 - [x] traceroute
-- [ ] iputils
+- [x] iputils
 - [ ] unzip
 - [x] which
 
