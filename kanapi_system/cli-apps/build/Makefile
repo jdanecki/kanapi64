@@ -18,4 +18,7 @@ lsof:
 psmisc:
 	@$(RUN_TARGET)
 
+dosfstools:
+	@$(RUN_TARGET)
+
 endif

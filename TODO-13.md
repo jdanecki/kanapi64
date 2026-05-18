@@ -49,7 +49,7 @@
 - [x] lsof
 - [x] fuser
 - [x] man
-- [ ] mkfs.vfat
+- [x] mkfs.vfat
 - [ ] netcat
 - [ ] openvt
 - [ ] passwd
