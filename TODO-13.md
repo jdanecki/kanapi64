@@ -21,8 +21,8 @@
 
 ## Movement
 - [ ] Move xapps from x11 to apps (or create a new directory with xapps).
-- [ ] Pull some apps out of cli. Create a cli-base and cli-apps. cli-base (with sbs and bbs) will be distributed as a minimal chroot (and release).
-- [ ] Fully migrate all packages related to sound to the sound directory.
+- [x] Pull some apps out of cli. Create a cli-base and cli-apps. cli-base (with sbs and bbs) will be distributed as a minimal chroot (and release).
+- [x] Fully migrate all packages related to sound to the sound directory.
 
 ## Fix ./configure running ./configure on deps instead of ./install (fix weird build system behaviour)
 - [ ] ./install would run ./install-deps (a new script) and then install the package (if there's no flag specified like `--no-deps` as an example)

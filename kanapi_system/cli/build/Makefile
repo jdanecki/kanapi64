@@ -436,10 +436,6 @@ lz4:
 zsh:
 	@$(RUN_TARGET)
 
-neovim: 
-#	libiconv luv
-	@$(RUN_TARGET)
-
 libiconv:
 	@$(RUN_TARGET)
 
