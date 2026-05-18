@@ -493,4 +493,7 @@ libbsd: libmd
 libmd:
 	@$(RUN_TARGET)
 
+poweroff:
+	@$(RUN_TARGET)
+
 endif

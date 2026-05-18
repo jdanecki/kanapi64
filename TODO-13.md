@@ -53,8 +53,8 @@
 - [x] netcat
 - [x] openvt
 - [x] passwd
-- [ ] poweroff
-- [ ] reboot
+- [x] poweroff
+- [x] reboot
 - [ ] telnet
 - [x] time
 - [ ] traceroute

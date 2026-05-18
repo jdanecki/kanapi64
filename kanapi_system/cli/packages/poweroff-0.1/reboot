@@ -1,0 +1,11 @@
+#!/bin/bash
+if [ $1 == "-h" ]; then
+	echo "Usage: run reboot to reboot the computer, use -h for this message, use -v for the version";
+	echo "NOTE: This won't unmount disks and will not trigger a sync, use with caution";
+	exit 0;
+fi
+if [ $1 == "-v" ]; then
+	echo "kanapi-poweroff 0.1"
+	exit 0;
+fi
+echo b >/proc/sysrq-trigger
