@@ -21,4 +21,7 @@ psmisc:
 dosfstools:
 	@$(RUN_TARGET)
 
+time:
+	@$(RUN_TARGET)
+
 endif

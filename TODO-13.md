@@ -56,7 +56,7 @@
 - [ ] poweroff
 - [ ] reboot
 - [ ] telnet
-- [ ] time
+- [x] time
 - [ ] traceroute
 - [ ] iputils
 - [ ] unzip
