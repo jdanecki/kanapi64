@@ -59,15 +59,19 @@ kanapi_rebuild_install:
 	@PKG_COLOR=$(colorBoldBlue)	pkg_kanapi $(PKG).kanapi install $(VERBOSE)
 	@pkg_kanapi $(PKG).kanapi update_meta $(VERBOSE)
 
-.ONESHELL:
 kanapi_install: kanapi_verify kanapi_build
-	@if [ -f kanapi_install ] ; then echo -e "\n$(PKG): already installed\n" ; exit 0 ; fi
-	@if [ "$${TRAVIS}" = "true" ] ; then echo "travis_fold:start:$(PKG)_install" ; fi
-	@PKG_COLOR=$(colorBoldBlue) pkg_kanapi $(PKG).kanapi install $(VERBOSE) 
-	@pkg_kanapi $(PKG).kanapi verify $(VERBOSE)
-	@if [ "$${TRAVIS}" = "true" ] ; then echo "travis_fold:end:$(PKG)_install" ; fi
-	@pkg_kanapi $(PKG).kanapi update_meta $(VERBOSE)
-	@if [ "$${CI}" = "true" ] ; then df -h / ; fi
+	@{ \
+		if [ -f kanapi_install ]; then \
+			echo -e "\n$(PKG): already installed\n"; \
+			exit 0; \
+		fi; \
+		if [ "$${TRAVIS}" = "true" ]; then echo "travis_fold:start:$(PKG)_install"; fi; \
+		PKG_COLOR=$(colorBoldBlue) pkg_kanapi $(PKG).kanapi install $(VERBOSE); \
+		pkg_kanapi $(PKG).kanapi verify $(VERBOSE); \
+		if [ "$${TRAVIS}" = "true" ]; then echo "travis_fold:end:$(PKG)_install"; fi; \
+		pkg_kanapi $(PKG).kanapi update_meta $(VERBOSE); \
+		if [ "$${CI}" = "true" ]; then df -h /; fi; \
+	}
 
 kanapi_reinstall:
 	@PKG_COLOR=$(colorBoldBlue) pkg_kanapi $(PKG).kanapi install $(VERBOSE) 
