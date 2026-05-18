@@ -33,6 +33,7 @@
 ## Add pkg_install_manual (for manpages)
 - [x] done
 
+## Create guidelines for how to divide packages into layers (should something go to bbs/cli/cli-apps)
 
 # Actually building of kanapi 0.13, not prepwork
 

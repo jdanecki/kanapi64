@@ -12,4 +12,7 @@ neovim: libiconv luv
 sysstat:
 	@$(RUN_TARGET)
 
+lsof:
+	@$(RUN_TARGET)
+
 endif

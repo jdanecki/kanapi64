@@ -659,3 +659,4 @@ jdk_ver=27-22
 apache_ant_ver=1.10.17
 meson_ver=1.11.1
 sysstat_ver=12.7.9
+lsof_ver=4.99.6
