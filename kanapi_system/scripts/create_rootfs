@@ -3,7 +3,19 @@
 REPO_BASE=$(git rev-parse --show-toplevel)
 KANAPI_VER=$(cat ${REPO_BASE}/kanapi_system/scripts/KANAPI_VER)
 
-for i in dev etc home lib/modules proc run/shm sys tmp var/empty var/lib/alsa var/run; do
+if [ -z "${KANAPI_ROOT}" ];
+then
+  echo "Set KANAPI_ROOT to the destination"
+  exit 1
+fi
+
+if [ -d "${KANAPI_ROOT}" ];
+then
+  echo "${KANAPI_ROOT} already exists!"
+  exit 1
+fi
+
+for i in dev etc lib/modules proc run/shm sys tmp var/empty var/lib/alsa var/run; do
   mkdir -p ${KANAPI_ROOT}/$i
 done
 
@@ -13,3 +25,5 @@ cat ${REPO_BASE}/kanapi_system/scripts/init | sed "s/@KANAPI_VER@/${KANAPI_VER}/
 cat ${REPO_BASE}/kanapi_system/scripts/start | sed "s/@KANAPI_VER@/${KANAPI_VER}/" >${KANAPI_ROOT}/start
 chmod +x ${KANAPI_ROOT}/init
 chmod +x ${KANAPI_ROOT}/start
+mkdir -p ${KANAPI_ROOT}/kanapi_${KANAPI_VER}/home
+ln -sf /kanapi_${KANAPI_VER}/home ${KANAPI_ROOT}
