@@ -44,7 +44,7 @@
 - [x] java
 - [ ] wasi support in clang for firefox (???)
 - [ ] gtk+3 with gobject and introspection support.
-- [ ] iostat
+- [x] iostat
 - [ ] lsof
 - [ ] fuser
 - [x] man

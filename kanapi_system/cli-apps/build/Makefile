@@ -9,4 +9,7 @@ include $(SCRIPTS_DIR)/Makefile.common
 neovim: libiconv luv
 	@$(RUN_TARGET)
 
+sysstat:
+	@$(RUN_TARGET)
+
 endif
