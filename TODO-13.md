@@ -50,7 +50,7 @@
 - [x] fuser
 - [x] man
 - [x] mkfs.vfat
-- [ ] netcat
+- [x] netcat
 - [ ] openvt
 - [ ] passwd
 - [ ] poweroff

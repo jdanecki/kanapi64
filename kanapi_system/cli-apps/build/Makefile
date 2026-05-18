@@ -24,4 +24,7 @@ dosfstools:
 time:
 	@$(RUN_TARGET)
 
+netcat:
+	@$(RUN_TARGET)
+
 endif
