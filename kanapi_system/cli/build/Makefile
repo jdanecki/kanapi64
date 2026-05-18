@@ -484,4 +484,13 @@ kbd: Linux-PAM
 Linux-PAM:
 	@$(RUN_TARGET)
 
+shadow: libbsd
+	@$(RUN_TARGET)
+
+libbsd: libmd
+	@$(RUN_TARGET)
+
+libmd:
+	@$(RUN_TARGET)
+
 endif

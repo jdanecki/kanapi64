@@ -52,7 +52,7 @@
 - [x] mkfs.vfat
 - [x] netcat
 - [x] openvt
-- [ ] passwd
+- [x] passwd
 - [ ] poweroff
 - [ ] reboot
 - [ ] telnet
