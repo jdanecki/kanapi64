@@ -1,0 +1,52 @@
+#!/bin/bash
+#
+# Copyright (c) 2012-2026 Jacek Danecki <jacek.m.danecki@gmail.com>
+# Copyright (c) 2022-2026 Piotr Danecki <piotr.a.danecki@gmail.com>
+#
+# This file is part of KaNaPi project
+#
+# KaNaPi is free software: you can redistribute it and/or modify
+# it under the terms of the GNU General Public License as published by
+# the Free Software Foundation, either version 3 of the License, or
+# (at your option) any later version.
+#
+# KaNaPi is distributed in the hope that it will be useful,
+# but WITHOUT ANY WARRANTY; without even the implied warranty of
+# MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+# GNU General Public License for more details.
+#
+# You should have received a copy of the GNU General Public License
+# along with KaNaPi.  If not, see <http://www.gnu.org/licenses/>.
+
+PACKAGE_NAME=unzip
+VER=60
+URL="SF"
+EXT=tar.gz
+SF_URL="../infozip/${PACKAGE_NAME}${VER}.${EXT}"
+#build depends on
+#LIB_DEPENDS=""
+
+. ../settings
+pkg_postprepare() {
+	${LN_SF} ${KANAPI_BUILD_SRC}/${PACKAGE_NAME}${VER} ${PACKAGE_SRCDIR}
+}
+
+pkg_configure() {
+	local_copy
+	sed -i 's/struct tm \*gmtime(), \*localtime();//g' unix/unxcfg.h 
+
+}
+
+pkg_build() {
+	cd build
+	${MAKE} -j ${MAKE_JOBS} -f unix/Makefile unzips
+}
+
+pkg_install_make() {
+	cd build
+	mkdir -p ${PREFIX}
+	${MAKE} -j ${MAKE_JOBS} -f unix/Makefile install prefix=${PREFIX} MAKEINFO=true && pkg_install_all_common
+}
+
+#export LDFLAGS="${LDFLAGS} "
+#export CFLAGS="${CFLAGS} "

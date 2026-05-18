@@ -59,7 +59,7 @@
 - [x] time
 - [x] traceroute
 - [x] iputils
-- [ ] unzip
+- [x] unzip
 - [x] which
 
 # not as important, but still cool

@@ -125,4 +125,7 @@ libxcrypt:
 which:
 	@$(RUN_TARGET)
 
+unzip:
+	@$(RUN_TARGET)
+
 endif
