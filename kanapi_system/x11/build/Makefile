@@ -612,4 +612,7 @@ xlibre-xserver:
 xlibre-xf86-input-libinput:
 	@$(RUN_TARGET)
 
+xrdb:
+	@$(RUN_TARGET)
+
 endif
