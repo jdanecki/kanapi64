@@ -29,5 +29,14 @@ MESON_FLAGS="-Ddocs=disabled"
 
 . ../settings
 
+pkg_install() {
+	mkdir -p ${PREFIX}/etc/pam.d
+	for f in ../../packages/${PACKAGE_VER}/system-*
+	do
+		cp $f ${PREFIX}/etc/pam.d
+	done
+	pkg_install_all_meson
+}
+
 #export LDFLAGS="${LDFLAGS} "
 #export CFLAGS="${CFLAGS} "

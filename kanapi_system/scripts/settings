@@ -942,8 +942,19 @@ pkg_install_man()
 	fi
 }
 
+pkg_install_pam() {
+	mkdir -p ${DESTDIR}/etc/pam.d
+	for i in ${PREFIX}/etc/pam.d/*
+	do
+		if [ -f $i ] 
+		then
+			${LN_SF} $i ${DESTDIR}/etc/pam.d
+		fi
+	done
+}
+
 pkg_install_all_common() {
-	pkg_install_pc_all_only && pkg_install_libs && pkg_install_bin_all && pkg_install_sbin_all && pkg_install_cmake_scripts && pkg_install_aclocal && pkg_install_man
+	pkg_install_pc_all_only && pkg_install_libs && pkg_install_bin_all && pkg_install_sbin_all && pkg_install_cmake_scripts && pkg_install_aclocal && pkg_install_man && pkg_install_pam
 }
 
 pkg_install_all_local() {

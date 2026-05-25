@@ -674,3 +674,5 @@ inetutils_ver=2.8
 iputils_ver=20250605
 unzip_ver=60
 xrdb_ver=1.2.2
+sixel_ver=1.8.7-r2
+i3lock_ver=2.16

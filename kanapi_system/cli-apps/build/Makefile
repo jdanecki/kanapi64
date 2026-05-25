@@ -30,4 +30,7 @@ netcat:
 inetutils:
 	@$(RUN_TARGET)
 
+sixel:
+	@$(RUN_TARGET)
+
 endif

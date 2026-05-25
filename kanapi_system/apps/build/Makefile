@@ -535,4 +535,7 @@ git-gui:
 btop:
 	@$(RUN_TARGET)
 
+i3lock: Linux-PAM
+	@$(RUN_TARGET)
+
 endif
