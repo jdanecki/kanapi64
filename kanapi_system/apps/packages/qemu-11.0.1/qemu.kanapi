@@ -26,6 +26,8 @@ BUILDTYPE=
 #build depends on
 #LIB_DEPENDS=""
 
+CONFIG_FLAGS="--enable-slirp"
+
 . ../settings
 
 #export LDFLAGS="${LDFLAGS} "
