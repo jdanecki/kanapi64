@@ -217,7 +217,7 @@ apps_qt: qt-creator vym qjackctl csoundqt musescore qsynth vmpk hydrogen
 dtc:
 	@$(RUN_TARGET)
 
-qemu: dtc
+qemu:
 	@$(RUN_TARGET)
 
 xflame: SDL

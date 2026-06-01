@@ -33,4 +33,7 @@ inetutils:
 sixel:
 	@$(RUN_TARGET)
 
+igt-gpu-tools:
+	@$(RUN_TARGET)
+
 endif
