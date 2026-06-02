@@ -117,7 +117,7 @@ libxslt:
 xkeyboard-config: libxslt
 	@$(RUN_TARGET)
 
-xkbcomp:
+xkbcomp: xkeyboard-config
 	@$(RUN_TARGET)
 
 mkfontscale:
@@ -164,6 +164,7 @@ mtdev:
 	@$(RUN_TARGET)
 
 xorg-server: libxshmfence libdrm mesa libXfont2 libxcvt
+# When updating xorg-server must reinstall xf86-input-libinput xkeyboard-config and xkbcomp in order to make the keyboard work
 #libepoxy(gui)
 	@$(RUN_TARGET)
 

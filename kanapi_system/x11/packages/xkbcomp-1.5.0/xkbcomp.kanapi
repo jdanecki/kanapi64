@@ -63,5 +63,7 @@ pkg_check() {
 pkg_install() {
 	meson install -C build && pkg_install_pc_lib_all_only && pkg_install_bin
 	ln -svf ${PREFIX}/bin/${PACKAGE_NAME} ${KANAPI_BASE}/xorg-server-${xorg_server_ver}/bin
+	mkdir -p ${PREFIX}/share/X11/xkb
+	${LN_SF} ${KANAPI_BASE}/xkeyboard-config-${xkeyboard_config_ver}/share/xkeyboard-config-2/* ${PREFIX}/share/X11/xkb
 }	
 
