@@ -20,6 +20,7 @@ gdk-pixbuf:
 	@$(RUN_TARGET)
 
 librsvg: libcroco
+# needs cargo-c
 	@$(RUN_TARGET)
 
 libcroco:

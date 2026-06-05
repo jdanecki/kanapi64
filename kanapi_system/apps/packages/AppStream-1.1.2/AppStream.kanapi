@@ -30,7 +30,7 @@ EXT=tar.xz
 #export LDFLAGS="${LDFLAGS} "
 #export CFLAGS="${CFLAGS} "
 
-MESON_FLAGS="-Dsystemd=false -Dgir=false"
+MESON_FLAGS="-Dsystemd=false -Dgir=false -Dcompose=true"
 
 pkg_configure() {
   local_copy

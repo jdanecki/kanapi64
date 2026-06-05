@@ -457,7 +457,7 @@ flatpak: libcap fuse libostree gpgme AppStream
 libostree:
 	@$(RUN_TARGET)
 
-AppStream: itstool libfyaml snowball
+AppStream: itstool libfyaml snowball librsvg
 	@$(RUN_TARGET)
 
 itstool:
@@ -536,6 +536,12 @@ btop:
 	@$(RUN_TARGET)
 
 i3lock: Linux-PAM
+	@$(RUN_TARGET)
+
+flatpak-builder: libyaml
+	@$(RUN_TARGET)
+
+libyaml:
 	@$(RUN_TARGET)
 
 endif
