@@ -682,3 +682,4 @@ libyaml_ver=0.2.5
 tcpdump_ver=4.99.6
 libpcap_ver=1.10.6
 git_lfs_ver=3.7.1
+mold_ver=2.41.0

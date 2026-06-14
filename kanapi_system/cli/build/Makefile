@@ -502,4 +502,7 @@ iputils:
 git-lfs: go
 	@$(RUN_TARGET)
 
+mold:
+	@$(RUN_TARGET)
+
 endif
