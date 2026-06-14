@@ -679,3 +679,6 @@ i3lock_ver=2.16
 igt_gpu_tools_ver=v2.4
 flatpak_builder_ver=1.4.9
 libyaml_ver=0.2.5
+tcpdump_ver=4.99.6
+libpcap_ver=1.10.6
+git_lfs_ver=3.7.1

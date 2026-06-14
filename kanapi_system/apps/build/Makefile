@@ -544,4 +544,10 @@ flatpak-builder: libyaml
 libyaml:
 	@$(RUN_TARGET)
 
+tcpdump: libpcap
+	@$(RUN_TARGET)
+
+libpcap:
+	@$(RUN_TARGET)
+
 endif

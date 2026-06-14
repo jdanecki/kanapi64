@@ -499,4 +499,7 @@ poweroff:
 iputils:
 	@$(RUN_TARGET)
 
+git-lfs: go
+	@$(RUN_TARGET)
+
 endif
