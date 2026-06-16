@@ -379,7 +379,7 @@ pocl:
 lm-sensors:
 	@$(RUN_TARGET)
 
-bluez:
+bluez: sbc
 	@$(RUN_TARGET)
 
 libical:
@@ -503,6 +503,9 @@ git-lfs: go
 	@$(RUN_TARGET)
 
 mold:
+	@$(RUN_TARGET)
+
+sbc:
 	@$(RUN_TARGET)
 
 endif

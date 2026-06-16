@@ -36,7 +36,7 @@ gstreamer: libunwind
 jack2: libsndfile libsamplerate
 	@$(RUN_TARGET)
 
-pulseaudio: libsndfile pavucontrol intltool speex speexdsp
+pulseaudio: libsndfile pavucontrol intltool
 	@$(RUN_TARGET)
 
 libvorbis: libogg
