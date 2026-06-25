@@ -688,3 +688,4 @@ wireshark_ver=4.6.6
 pipewire_ver=1.6.7
 xdg_desktop_portal_ver=1.22.1
 bubblewrap_ver=0.11.2
+xdg_desktop_portal_gtk_ver=1.15.3

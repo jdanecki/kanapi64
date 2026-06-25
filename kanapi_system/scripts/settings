@@ -172,7 +172,7 @@ echo "CMAKE_DIR=$CMAKE_DIR"
 export DBUS_DIR=${KANAPI_BASE}/dbus-${dbus_ver}/share/dbus-1
 echo "DBUS_DIR=$DBUS_DIR"
 export MAN_DIR=${KANAPI_BASE}/man-db-${man_db_ver}/share/man
-echo "MAX_DIR=$MANDIR"
+echo "MAX_DIR=$MAN_DIR"
 
 if [ -d ${KANAPI_BASE}/libs ]
 then

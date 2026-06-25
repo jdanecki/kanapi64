@@ -78,4 +78,7 @@ gtk3-libs: gtkmm
 gtk4:
 	@$(RUN_TARGET)
 
+xdg-desktop-portal-gtk:
+	@$(RUN_TARGET)
+
 endif
