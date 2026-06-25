@@ -608,9 +608,10 @@ giflib:
 	@$(RUN_TARGET)
 
 xlibre-xserver:
+# when updating, reinstall xlibre-xf86-input-libinput
 	@$(RUN_TARGET)
 
-xlibre-xf86-input-libinput:
+xlibre-xf86-input-libinput: xlibre-xserver
 	@$(RUN_TARGET)
 
 xrdb:

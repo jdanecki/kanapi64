@@ -550,4 +550,7 @@ tcpdump: libpcap
 libpcap:
 	@$(RUN_TARGET)
 
+wireshark:
+	@$(RUN_TARGET)
+
 endif
