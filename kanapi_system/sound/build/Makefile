@@ -99,4 +99,7 @@ mpg123:
 opusfile:
 	@$(RUN_TARGET)
 
+pipewire:
+	@$(RUN_TARGET)
+
 endif

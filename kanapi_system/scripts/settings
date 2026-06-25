@@ -169,7 +169,10 @@ export ACLOCAL_DIR=${KANAPI_BASE}/automake-${automake_ver}/share/aclocal
 echo "ACLOCAL_DIR=$ACLOCAL_DIR"
 export CMAKE_DIR=${KANAPI_BASE}/cmake-${cmake_ver}/share/cmake
 echo "CMAKE_DIR=$CMAKE_DIR"
+export DBUS_DIR=${KANAPI_BASE}/dbus-${dbus_ver}/share/dbus-1
+echo "DBUS_DIR=$DBUS_DIR"
 export MAN_DIR=${KANAPI_BASE}/man-db-${man_db_ver}/share/man
+echo "MAX_DIR=$MANDIR"
 
 if [ -d ${KANAPI_BASE}/libs ]
 then
@@ -953,8 +956,30 @@ pkg_install_pam() {
 	done
 }
 
+pkg_install_dbus() {
+	mkdir -p ${DESTDIR}/${DBUS_DIR}/services
+	mkdir -p ${DESTDIR}/${DBUS_DIR}/interfaces
+
+	for i in ${PREFIX}/share/dbus-1/services/*
+	do
+		if [ -f $i ]
+		then
+			${LN_SF} $i $DBUS_DIR/services/
+		fi
+	done
+
+	for i in ${PREFIX}/share/dbus-1/interfaces/*
+	do
+		if [ -f $i ]
+		then
+			${LN_SF} $i $DBUS_DIR/interfaces/
+		fi
+
+	done
+}
+
 pkg_install_all_common() {
-	pkg_install_pc_all_only && pkg_install_libs && pkg_install_bin_all && pkg_install_sbin_all && pkg_install_cmake_scripts && pkg_install_aclocal && pkg_install_man && pkg_install_pam
+	pkg_install_pc_all_only && pkg_install_libs && pkg_install_bin_all && pkg_install_sbin_all && pkg_install_cmake_scripts && pkg_install_aclocal && pkg_install_man && pkg_install_pam && pkg_install_dbus
 }
 
 pkg_install_all_local() {

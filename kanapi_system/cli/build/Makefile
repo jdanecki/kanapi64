@@ -508,4 +508,10 @@ mold:
 sbc:
 	@$(RUN_TARGET)
 
+xdg-desktop-portal: pipewire bubblewrap
+	@$(RUN_TARGET)
+
+bubblewrap:
+	@$(RUN_TARGET)
+
 endif
