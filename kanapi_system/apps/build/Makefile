@@ -553,4 +553,7 @@ libpcap:
 wireshark:
 	@$(RUN_TARGET)
 
+sshfs:
+	@$(RUN_TARGET)
+
 endif
