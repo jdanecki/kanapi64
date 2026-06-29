@@ -67,7 +67,7 @@ yaml:
 # May be moved to libs/apps in the future.
 	@$(RUN_TARGET)
 
-xfce4-screenshooter:
+xfce4-screenshooter: xfwm4 xfce4-panel
 	@$(RUN_TARGET)
 
 xfce4-taskmanager:
