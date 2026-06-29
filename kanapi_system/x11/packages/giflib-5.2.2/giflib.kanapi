@@ -20,7 +20,7 @@
 
 PACKAGE_NAME=giflib
 VER=5.2.2
-URL=" https://downloads.sourceforge.net/project/${PACKAGE_NAME}"
+URL="https://downloads.sourceforge.net/project/${PACKAGE_NAME}/${PACKAGE_NAME}-5.x"
 EXT=tar.gz
 #build depends on
 #LIB_DEPENDS=""
@@ -31,15 +31,14 @@ EXT=tar.gz
 #export CFLAGS="${CFLAGS} "
 
 pkg_configure() {
-    local_copy
+  local_copy
 }
 
 pkg_build() {
-    make -C build PREFIX=${PREFIX} all
+  make -C build PREFIX=${PREFIX} all
 }
 
 pkg_install() {
-    make -C build PREFIX=${PREFIX} install
-	pkg_install_bin_all && pkg_install_libs
+  make -C build PREFIX=${PREFIX} install
+  pkg_install_bin_all && pkg_install_libs
 }
-
