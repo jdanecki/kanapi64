@@ -36,4 +36,7 @@ sixel:
 igt-gpu-tools:
 	@$(RUN_TARGET)
 
+vifm:
+	@$(RUN_TARGET)
+
 endif
