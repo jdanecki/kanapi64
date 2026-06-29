@@ -514,4 +514,7 @@ xdg-desktop-portal: pipewire bubblewrap
 bubblewrap:
 	@$(RUN_TARGET)
 
+libgccjit:
+	@$(RUN_TARGET)
+
 endif

@@ -394,7 +394,7 @@ icewm:
 fvwm3:
 	@$(RUN_TARGET)
 
-emacs: giflib # emacs-git additionally requires texinfo
+emacs: giflib libgccjit # emacs-git additionally requires texinfo
 	@$(RUN_TARGET)
 
 irssi:
