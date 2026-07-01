@@ -940,7 +940,7 @@ pkg_install_man()
 					if [ -f $f ]
 					then
 						${LN_SF} ${PREFIX}/share/man/$f ${DESTDIR}/${MAN_DIR}/$d
-					do
+					fi
 				done
 			fi
 		done
