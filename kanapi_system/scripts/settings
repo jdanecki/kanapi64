@@ -59,7 +59,6 @@ fi
 if [ -f ${KANAPI_BIN}/python3 ]
 then
 	export KANAPI_PYTHON=${KANAPI_BIN}/python3
-	export PYTHON_DIR=${KANAPI_BASE}/Python-${Python_ver}
 fi
 
 #echo "settings: KANAPI_PKGCONFIG=${KANAPI_PKGCONFIG}"
@@ -173,6 +172,9 @@ export DBUS_DIR=${KANAPI_BASE}/dbus-${dbus_ver}/share/dbus-1
 echo "DBUS_DIR=$DBUS_DIR"
 export MAN_DIR=${KANAPI_BASE}/man-db-${man_db_ver}/share/man
 echo "MAX_DIR=$MAN_DIR"
+export PYTHON_DIR=${KANAPI_BASE}/Python-${Python_ver}
+echo "PYTHON_DIR=$PYTHON_DIR"
+export PYTHON_SITE_PACKAGES_DIR=${PYTHON_DIR}/lib/python${Python_ver%.*}/site-packages
 
 if [ -d ${KANAPI_BASE}/libs ]
 then
@@ -660,13 +662,9 @@ pkg_install_make() {
 }
 
 pkg_install_pip() {
-  ${KANAPI_PYTHON} -m pip install ${PACKAGE_NAME}==${VER}
-  for f in ${PYTHON_BINS}
-  do
-    if [ -f ${PYTHON_DIR}/bin/$f ]; then
-      ${LN_SF} ${PYTHON_DIR}/bin/$f /bin/$f
-    fi
-  done
+	mkdir -p ${PYTHON_SITE_PACKAGES_DIR}
+	${KANAPI_PYTHON} -m pip install --force --prefix ${PREFIX} ${PACKAGE_NAME}==${VER} &&
+	pkg_install_all_common
 }
 
 pkg_install() {
@@ -976,6 +974,14 @@ pkg_install_dbus() {
 		fi
 
 	done
+}
+
+pkg_install_pip_sitepacks()
+{
+	for i in ${PREFIX}/lib/python${Python_ver%.*}/site-packages/*
+	do
+		${LN_SF} $i ${PYTHON_SITE_PACKAGES_DIR}
+  	done;
 }
 
 pkg_install_all_common() {
