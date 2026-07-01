@@ -9,7 +9,7 @@ then
   exit 1
 fi
 
-for i in dev etc lib/modules proc run/shm sys tmp var/empty var/lib/alsa var/run; do
+for i in dev etc lib/modules proc run/shm sys tmp var/empty var/lib/alsa var/run lib64; do
   mkdir -p ${KANAPI_ROOT}/$i
 done
 
