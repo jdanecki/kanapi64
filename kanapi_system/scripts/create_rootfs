@@ -9,11 +9,13 @@ then
   exit 1
 fi
 
-for i in dev etc lib/modules proc run/shm sys tmp var/empty var/lib/alsa var/run lib64 usr; do
+for i in dev etc lib/modules proc run/shm sys tmp var/empty var/lib/alsa var/run usr usr/local; do
   mkdir -p ${KANAPI_ROOT}/$i
 done
 
 ln -sf /bin ${KANAPI_ROOT}/usr/bin
+ln -sf /kanapi_${KANAPI_VER}/packages/include ${KANAPI_ROOT}/usr/local/include
+ln -sf /kanapi_${KANAPI_VER}/packages/libs ${KANAPI_ROOT}/lib64
 
 cp -a ${REPO_BASE}/kanapi_system/scripts/systemfiles/* ${KANAPI_ROOT}/etc
 cat ${REPO_BASE}/kanapi_system/scripts/systemfiles/passwd | sed "s/@KANAPI_VER@/${KANAPI_VER}/" >${KANAPI_ROOT}/etc/passwd
