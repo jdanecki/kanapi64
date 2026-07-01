@@ -935,7 +935,7 @@ pkg_install_man()
 		do
 			if [ -d $d ]
 			then
-				mkdir ${DESTDIR}/${MAN_DIR}/$d
+				mkdir -p ${DESTDIR}/${MAN_DIR}/$d
 				for f in $d/*
 				do
 					if [ -f $f ]
