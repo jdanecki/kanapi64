@@ -926,7 +926,7 @@ pkg_install_aclocal()
 
 pkg_install_man()
 {
-	mkdir -p ${DESTDIR}/${MAN_DIR}/share/man
+	mkdir -p ${DESTDIR}/${MAN_DIR}
 	if [ -d ${PREFIX}/share/man ]
 	then
 		cd ${PREFIX}/share/man
@@ -934,9 +934,13 @@ pkg_install_man()
 		do
 			if [ -d $d ]
 			then
+				mkdir ${DESTDIR}/${MAN_DIR}/$d
 				for f in $d/*
 				do
-					${LN_SF} ${PREFIX}/share/man/$f ${DESTDIR}/${MAN_DIR}/$d
+					if [ -f $f ]
+					then
+						${LN_SF} ${PREFIX}/share/man/$f ${DESTDIR}/${MAN_DIR}/$d
+					do
 				done
 			fi
 		done
