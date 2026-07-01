@@ -645,6 +645,7 @@ pkg_build_cmake() {
 }
 
 pkg_update_include() {
+	mkdir -p ${KANAPI_BASE}/include
 	if [ -z "$DONT_INSTALL_INCLUDE" ]
 	then
 		if [ "${CI}" = "true" ]
