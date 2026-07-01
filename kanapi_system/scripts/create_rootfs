@@ -9,12 +9,6 @@ then
   exit 1
 fi
 
-if [ -d "${KANAPI_ROOT}" ];
-then
-  echo "${KANAPI_ROOT} already exists!"
-  exit 1
-fi
-
 for i in dev etc lib/modules proc run/shm sys tmp var/empty var/lib/alsa var/run; do
   mkdir -p ${KANAPI_ROOT}/$i
 done

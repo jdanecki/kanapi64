@@ -7,7 +7,7 @@ SCRIPTS_DIR:=$(REPO_BASE)/kanapi_system/scripts
 
 include $(SCRIPTS_DIR)/Makefile.common
 
-sbs: gcc file bash make openssl curl
+sbs: gcc file bash make openssl curl pkg-config
 
 linux-headers:
 	@$(RUN_TARGET)
