@@ -1,7 +1,7 @@
 #!/bin/bash
 #
 # Copyright (c) 2012-2024 Jacek Danecki <jacek.m.danecki@gmail.com>
-# Copyright (c) 2022-2024 Piotr Danecki <piotr.a.danecki@gmail.com>
+# Copyright (c) 2022-2026 Piotr Danecki <piotr.a.danecki@gmail.com>
 #
 # This file is part of KaNaPi project
 #
@@ -25,12 +25,6 @@ EXT=tar.xz
 
 . ../settings
 
-
-pkg_configure() {
-	${PACKAGE_SRCDIR}/configure --prefix=$PREFIX --disable-assembly
-}
-
-pkg_install() {
-	pkg_install_make && pkg_install_libs
-}
+CFLAGS=-std=gnu17
+CONFIG_FLAGS="--disable-assembly"
 
