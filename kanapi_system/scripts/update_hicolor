@@ -1,6 +1,7 @@
 #!/bin/bash
 
-KANAPI_VER=0.12
+REPO_BASE=/kanapi_build/kanapi
+KANAPI_VER=`cat ${REPO_BASE}/kanapi_system/scripts/KANAPI_VER`
 
 if [ "$(id -u)" != "0" ]; then
   KANAPI_ROOT="${HOME}/kanapi_${KANAPI_VER}"

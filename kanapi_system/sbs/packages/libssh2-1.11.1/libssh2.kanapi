@@ -22,14 +22,14 @@ PACKAGE_NAME=libssh2
 VER=1.11.1
 URL="https://www.libssh2.org/download"
 EXT=tar.gz
-LIB_DEPENDS="openssl"
+LIB_DEPENDS="openssl libgcrypt"
 
 . ../settings
 
 #export LDFLAGS="${LDFLAGS} -L${LD_LIBRARY_PATH}"
 
 pkg_configure() {
-	${PACKAGE_SRCDIR}/configure --prefix=$PREFIX --disable-rpath 
+	${PACKAGE_SRCDIR}/configure --prefix=$PREFIX --disable-rpath
 }
 
 pkg_build() {
