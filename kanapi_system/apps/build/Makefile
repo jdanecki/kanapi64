@@ -556,4 +556,7 @@ wireshark:
 sshfs:
 	@$(RUN_TARGET)
 
+SDL3_mixer:
+	@$(RUN_TARGET)
+
 endif

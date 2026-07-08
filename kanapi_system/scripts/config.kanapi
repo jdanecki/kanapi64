@@ -692,3 +692,4 @@ xdg_desktop_portal_gtk_ver=1.15.3
 libgccjit_ver=15.2.0
 vifm_ver=0.14.4
 sshfs_ver=3.7.6
+SDL3_mixer_ver=3.2.4
