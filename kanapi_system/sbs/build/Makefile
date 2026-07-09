@@ -36,7 +36,7 @@ zlib:
 libffi:
 	@$(RUN_TARGET)
 
-glib: libffi zlib
+glib: libffi zlib pcre2 zstd
 	@$(RUN_TARGET)
 
 pkg-config: glib
@@ -72,10 +72,16 @@ libgcrypt: libgpg-error
 libssh2: libgcrypt
 	@$(RUN_TARGET)
 
-libpsl:
+libpsl: pkg-config # unused in sbs?
 	@$(RUN_TARGET)
 
-curl: libssh2 libpsl
+curl: libssh2 zlib # libpsl disabled with --without-libpsl
+	@$(RUN_TARGET)
+
+pcre2:
+	@$(RUN_TARGET)
+
+zstd:
 	@$(RUN_TARGET)
 
 endif

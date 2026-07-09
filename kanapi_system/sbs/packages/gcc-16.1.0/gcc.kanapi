@@ -22,6 +22,7 @@ PACKAGE_NAME=gcc
 VER=16.1.0
 URL="http://ftp.gnu.org/pub/gnu/gcc/gcc-${VER}"
 EXT=tar.xz
+#USE_CCACHE=0
 
 . ../settings
 
@@ -37,7 +38,7 @@ pkg_prepare() {
 
 pkg_configure() {
 	${PACKAGE_SRCDIR}/configure --disable-bootstrap --disable-multilib \
-	--disable-libada  --enable-languages="c c++" \
+	--disable-libada  --enable-languages='c c++' \
 	--with-mpc=${KANAPI_BASE}/mpc-${mpc_ver} --with-mpfr=${KANAPI_BASE}/mpfr-${mpfr_ver} --with-gmp=${KANAPI_BASE}/gmp-${gmp_ver} \
 	--prefix=${PREFIX} --disable-nls --enable-decimal-float \
 	--disable-libmudflap --disable-libquadmath --disable-target-libiberty \
@@ -48,7 +49,7 @@ pkg_configure() {
 }
 
 pkg_build() {
-	${MAKE} -j ${MAKE_JOBS} MAKEINFO=true 
+	${MAKE} -j ${MAKE_JOBS} MAKEINFO=true V=1
 }
 
 pkg_install() {
@@ -94,6 +95,9 @@ pkg_check() {
 	echo "CXX=${CXX}"
 	echo "CC=${CC}"
 	echo "CFLAGS=${CFLAGS}"
+	echo "CC_FOR_TARGET=${CC_FOR_TARGET}"
+	echo "HOST_SUBDIR=${HOST_SUBDIR}"
+	echo "DESTDIR=${DESTDIR}"
 	echo --with-native-system-header-dir=${KANAPI_BASE}/glibc-${glibc_ver}/include
 }
 
