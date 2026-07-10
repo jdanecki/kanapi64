@@ -6,7 +6,7 @@ SCRIPTS_DIR=/kanapi_build/kanapi/kanapi_system/scripts
 include $(SCRIPTS_DIR)/Makefile.common
 
 bbs: bash-completion m4 perl autoconf automake libtool bison sed gettext ncurses readline gawk cmake ccache \
-	flex attr acl libarchive e2fsprogs git coreutils diffutils Python ninja tar findutils patch slang util-linux less openssh mtools which
+	flex attr acl libarchive e2fsprogs git coreutils diffutils Python ninja tar findutils patch slang util-linux less openssh mtools which unzip meson
 
 ccache:
 	@$(RUN_TARGET)
@@ -68,7 +68,10 @@ libarchive:
 e2fsprogs:
 	@$(RUN_TARGET)
 
-git: 
+rust: # Is a binary package
+	@$(RUN_TARGET)
+
+git: rust
 	@$(RUN_TARGET)
 
 coreutils:
@@ -81,6 +84,9 @@ sqlite-autoconf:
 	@$(RUN_TARGET)
 
 bzip2:
+	@$(RUN_TARGET)
+
+libxcrypt:
 	@$(RUN_TARGET)
 
 Python: sqlite-autoconf bzip2 libxcrypt
@@ -117,9 +123,6 @@ openssh:
 	@$(RUN_TARGET)
 
 mtools:
-	@$(RUN_TARGET)
-
-libxcrypt:
 	@$(RUN_TARGET)
 
 which:

@@ -1,6 +1,7 @@
 #!/bin/bash
 #
 # Copyright (c) 2012-2022 Jacek Danecki <jacek.m.danecki@gmail.com>
+# Copyright (c) 2026 Piotr Danecki <piotr.a.danecki@proton.me>
 #
 # This file is part of KaNaPi project
 #
@@ -24,16 +25,4 @@ EXT=tar.gz
 #build depends on
 . ../settings
 
-pkg_configure() {
-		${PACKAGE_SRCDIR}/configure --prefix=$PREFIX --disable-nls
-}
-
-pkg_build() {
-	${MAKE} -j ${MAKE_JOBS} MAKEINFO=true
-}
-
-pkg_install() {
-		pkg_install_make && pkg_install_bin_all && pkg_install_libs && \
-		rm -rf ${PREFIX}/share/{man,doc,info}
-}
-
+CONFIG_FLAGS="--disable-nls"
