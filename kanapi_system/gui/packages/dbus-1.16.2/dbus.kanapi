@@ -31,10 +31,11 @@ EXT=tar.xz
 #export LIBS="${LDFLAGS}"
 
 pkg_configure() {	
-    if [ -d build ] ; then rm -r build; fi
-    mkdir -p build
-    meson setup --prefix $PREFIX build ${PACKAGE_SRCDIR} -Dapparmor=disabled -Dlibaudit=disabled \
-    -Dselinux=disabled -Dsystemd=disabled -Duser_session=false
+	local_copy
+	patch < ../../../packages/${PACKAGE_NAME}-${VER}/meson.build.patch
+	patch < ../../../packages/${PACKAGE_NAME}-${VER}/meson_options.patch
+	meson setup --prefix $PREFIX build -Dapparmor=disabled -Dlibaudit=disabled \
+	-Dselinux=disabled -Dsystemd=disabled -Duser_session=false -Dservices_dir=${DBUS_DIR}/services -Dinterfaces_dir=${DBUS_DIR}/interfaces
 	
 #	--disable-selinux --disable-systemd --with-session-socket-dir=${PREFIX}/var \
 #	--with-test-socket-dir=${PREFIX}/var --with-system-pid-file=${PREFIX}/var/pid \
@@ -43,12 +44,13 @@ pkg_configure() {
 }
 
 pkg_build() {
-    meson compile -C build
+	cd build
+	pkg_build_meson
 }
 
 pkg_install() {
-    meson install -C build && pkg_install_pc_all_only && pkg_install_bin_all \
-    && pkg_install_libs && dbus-uuidgen --ensure
+	cd build
+	pkg_install_all_meson
 }
 
 pkg_check() {

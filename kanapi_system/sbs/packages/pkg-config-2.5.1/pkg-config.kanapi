@@ -68,7 +68,7 @@ pkg_install() {
 pkg_configure() {
     ${PACKAGE_SRCDIR}/autogen.sh
     ${PACKAGE_SRCDIR}/autogen.sh
-    ${PACKAGE_SRCDIR}/configure --prefix=$PREFIX
+    ${PACKAGE_SRCDIR}/configure --prefix=$PREFIX --with-pkg-config-dir=${PKG_CONFIG_DIR}
 }
 
 pkg_check() {

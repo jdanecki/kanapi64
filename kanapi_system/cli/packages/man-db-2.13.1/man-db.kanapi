@@ -33,5 +33,5 @@ pkg_configure() {
 pkg_install() {
 	ln -svf ${REPO_BASE}/kanapi_system/scripts/update_man /bin
 	pkg_install_make && pkg_install_bin_all
-	echo "MANDATORY_MANPATH                       /kanapi_0.12/packages/man-db-${VER}/share/man" >>${PREFIX}/etc/man_db.conf
+	echo "MANDATORY_MANPATH                       ${MAN_DIR}" >>${PREFIX}/etc/man_db.conf
 }

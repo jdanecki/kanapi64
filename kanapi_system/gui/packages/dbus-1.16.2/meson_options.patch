@@ -1,0 +1,16 @@
+--- meson_options.txt	2025-02-27 16:29:06.000000000 +0000
++++ meson_options.txt.new	2026-07-14 18:55:02.105154663 +0000
+@@ -305,3 +305,13 @@
+   value: false,
+   description: 'use OutputDebugString() to log messages to Windows debug port'
+ )
++
++option(
++  'services_dir',
++  type: 'string',
++)
++
++option(
++  'interfaces_dir',
++  type: 'string',
++)

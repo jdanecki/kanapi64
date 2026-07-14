@@ -49,5 +49,6 @@ pkg_check() {
 
 pkg_install() {
 	export MAKE_JOBS=1
-	pkg_install_all
+	pkg_install_all &&
+	echo ${PYTHON_SITE_PACKAGES_DIR} > ${PREFIX}/lib/python${Python_ver%.*}/site-packages/kanapi-paths.pth
 }

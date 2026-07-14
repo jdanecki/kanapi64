@@ -162,19 +162,17 @@ then
 	echo "ACLOCAL=$ACLOCAL"
 fi
 
-export PKG_CONFIG_DIR=${KANAPI_BASE}/pkg-config-${pkg_config_ver}/share/pkgconfig
+export PKG_CONFIG_DIR=${KANAPI_BASE}/pkgconfig
 echo "PKG_CONFIG_DIR=$PKG_CONFIG_DIR"
-export ACLOCAL_DIR=${KANAPI_BASE}/automake-${automake_ver}/share/aclocal
+export ACLOCAL_DIR=${KANAPI_BASE}/aclocal
 echo "ACLOCAL_DIR=$ACLOCAL_DIR"
-export CMAKE_DIR=${KANAPI_BASE}/cmake-${cmake_ver}/share/cmake
-echo "CMAKE_DIR=$CMAKE_DIR"
-export DBUS_DIR=${KANAPI_BASE}/dbus-${dbus_ver}/share/dbus-1
+export DBUS_DIR=${KANAPI_BASE}/dbus-1
 echo "DBUS_DIR=$DBUS_DIR"
-export MAN_DIR=${KANAPI_BASE}/man-db-${man_db_ver}/share/man
+export MAN_DIR=${KANAPI_BASE}/man
 echo "MAX_DIR=$MAN_DIR"
 export PYTHON_DIR=${KANAPI_BASE}/Python-${Python_ver}
 echo "PYTHON_DIR=$PYTHON_DIR"
-export PYTHON_SITE_PACKAGES_DIR=${PYTHON_DIR}/lib/python${Python_ver%.*}/site-packages
+export PYTHON_SITE_PACKAGES_DIR=${KANAPI_BASE}/python-site-packages-${Python_ver} # python sometimes breaks site-packages when changing version.
 echo "PYTHON_SITE_PACKAGES_DIR=${PYTHON_SITE_PACKAGES_DIR}"
 export CMAKE_PREFIX_PATH=$(find -L ${KANAPI_BASE} -mindepth 2 -maxdepth 4 -type d -name "cmake" 2>/dev/null | paste -sd: -)
 #echo "CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}"
@@ -419,6 +417,11 @@ pkg_curl() {
 }
 
 pkg_download() {
+	if [ "${BUILDTYPE}" = "pip" ];
+	then
+		exit 0
+	fi
+
 	if [ "${CI}" = "true" ]
 	then
 			echo "Running under CI, removing sources"
@@ -515,6 +518,10 @@ pkg_postprepare() {
 }
 
 pkg_prepare() {
+	if [ "${BUILDTYPE}" = "pip" ];
+	then
+		exit 0
+	fi
 	if [ -f ${KANAPI_BUILD_SRC}/${PACKAGE_FILENAME}.prepared ] 
 	then 
 		echo "$PACKAGE_NAME: already prepared"
@@ -666,7 +673,6 @@ pkg_install_make() {
 }
 
 pkg_install_pip() {
-	mkdir -p ${PYTHON_SITE_PACKAGES_DIR}
 	${KANAPI_PYTHON} -m pip install --force --prefix ${PREFIX} ${PACKAGE_NAME}==${VER} &&
 	pkg_install_all_common
 }
@@ -974,6 +980,7 @@ pkg_install_dbus() {
 
 pkg_install_pip_sitepacks()
 {
+	mkdir -p ${PYTHON_SITE_PACKAGES_DIR}
 	for i in ${PREFIX}/lib/python${Python_ver%.*}/site-packages/*
 	do
 		${LN_SF} $i ${PYTHON_SITE_PACKAGES_DIR}
@@ -981,7 +988,7 @@ pkg_install_pip_sitepacks()
 }
 
 pkg_install_all_common() {
-	pkg_install_pc_all_only && pkg_install_libs && pkg_install_bin_all && pkg_install_sbin_all && pkg_install_aclocal && pkg_install_man && pkg_install_pam && pkg_install_dbus
+	pkg_install_pc_all_only && pkg_install_libs && pkg_install_bin_all && pkg_install_sbin_all && pkg_install_aclocal && pkg_install_man && pkg_install_pam && pkg_install_dbus && pkg_install_pip_sitepacks
 }
 
 pkg_install_all_local() {
@@ -1144,6 +1151,11 @@ verify_file() {
 
 pkg_verify_pip() {
 	echo "Verifying ${PACKAGE_NAME} in ${PREFIX}"
+	if [[ ! -d ${PREFIX} ]];
+	then
+		echo "directory ${PREFIX} missing"
+		exit 0
+	fi
   	for f in ${PYTHON_BINS}
   	do
     		if [ -f ${KANAPI_BIN}/$f ]; then

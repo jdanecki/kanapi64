@@ -1,0 +1,14 @@
+--- meson.build	2025-02-27 16:29:06.000000000 +0000
++++ meson.build.new	2026-07-14 18:51:18.147153006 +0000
+@@ -1270,9 +1270,9 @@
+ 
+          'daemondir': '${bindir}',
+          'system_bus_default_address': system_bus_default_address,
+-         'session_bus_services_dir': '${datadir}/dbus-1/services',
++         'session_bus_services_dir': get_option('services_dir'),
+          'system_bus_services_dir': '${datadir}/dbus-1/system-services',
+-         'interfaces_dir': '${datadir}/dbus-1/interfaces',
++         'interfaces_dir': get_option('interfaces_dir'),
+     }
+ )
+ 
