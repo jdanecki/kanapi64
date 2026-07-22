@@ -1,6 +1,7 @@
 #!/bin/bash
 #
 # Copyright (c) 2012-2025 Jacek Danecki <jacek.m.danecki@gmail.com>
+# Copyright (c) 2026 Piotr Danecki <piotr.a.danecki@proton.me>
 #
 # This file is part of KaNaPi project
 #
@@ -21,6 +22,7 @@ PACKAGE_NAME=kmod
 VER=34
 URL="https://www.kernel.org/pub/linux/utils/kernel/kmod"
 EXT=tar.xz
+BUILDTYPE=meson
 #build depends on
 
 LIB_DEPENDS="liblzma zlib"
@@ -28,21 +30,4 @@ DONT_TAIL=1
 . ../settings
 
 export LDFLAGS="${LDFLAGS} -lpthread"
-
-pkg_configure() {
-    mkdir -p build
-    meson setup --prefix $PREFIX build ${PACKAGE_SRCDIR} -Dmanpages=false
-}
-
-pkg_build() {   
-    meson compile -C build
-}
-
-pkg_install() { 
-    meson install -C build &&  pkg_install_libs && pkg_install_pc_all_only && \
-    pkg_install_bin_all && pkg_install_sbin_all
-}
-
-pkg_check() {
-	echo "${CFLAGS}"
-}
+MESON_FLAGS="-Dmanpages=false"

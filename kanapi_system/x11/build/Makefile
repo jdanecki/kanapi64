@@ -8,7 +8,7 @@ SCRIPTS_DIR:=$(REPO_BASE)/kanapi_system/scripts
 
 include $(SCRIPTS_DIR)/Makefile.common
 
-x11: x11-client x11-server ImageMagick groff hicolor-icon-theme
+x11: x11-client x11-server ImageMagick hicolor-icon-theme
 
 x11-client: libXext libXdamage libxkbfile xterm xfd imlib2
 
@@ -39,7 +39,7 @@ graphics: jpegsrc tiff  pango
 
 xapp: xfd xterm bitmap showfont xbacklight xdriinfo \
    xdpyinfo xev xhost xkill xfontsel xmodmap xrandr xset xsetroot \
-   xsetpointer xvinfo xauth tk graphviz groff netpbm xwd xwininfo
+   xsetpointer xvinfo xauth tk graphviz netpbm xwd xwininfo
 
 deprecated: freeimage exif
 
@@ -432,9 +432,6 @@ xauth:
 	@$(RUN_TARGET)
 
 graphviz: 
-	@$(RUN_TARGET)
-
-groff:
 	@$(RUN_TARGET)
 
 libpng14:

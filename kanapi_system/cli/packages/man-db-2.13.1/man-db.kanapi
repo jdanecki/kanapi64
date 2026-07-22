@@ -26,12 +26,9 @@ EXT=tar.xz
 
 . ../settings
 
-pkg_configure() {
-	${PACKAGE_SRCDIR}/configure --prefix=$PREFIX --enable-cache-owner=kanapi
-}
-
+CONFIG_FLAGS="--enable-cache-owner=kanapi"
 pkg_install() {
 	ln -svf ${REPO_BASE}/kanapi_system/scripts/update_man /bin
-	pkg_install_make && pkg_install_bin_all
+	pkg_install_all
 	echo "MANDATORY_MANPATH                       ${MAN_DIR}" >>${PREFIX}/etc/man_db.conf
 }

@@ -8,9 +8,13 @@ SCRIPTS_DIR:=$(REPO_BASE)/kanapi_system/scripts
 
 include $(SCRIPTS_DIR)/Makefile.common
 
-cli: cli-base cli-devel XML-Parser nasm
-	
-cli-base: t_compression t_system vim bc neovim
+cli: cli-base cli-devel XML-Parser nasm cli-lib boot bluetooth
+
+cli-sec: kbd shadow
+
+cli-base: t_compression t_system
+
+man: man-db man-pages
 
 cli-devel: devel1
 
@@ -18,11 +22,11 @@ docker: docker-ce
 
 boot: syslinux mbr linux
 
-cli-lib: pci_ids libusb udev libdrm libev libevdev cacert libsigcpp sound llvm babl \
-	gnutls lua yasm
+cli-lib: pci_ids libusb libdrm libev libevdev cacert sound llvm babl \
+	gnutls lua
 
-disabled: ntfs-3g_ntfsprogs nfs llvm iotop wget enet Hermes libdrm \
-	sox udev vala ctags db
+disabled: ntfs-3g_ntfsprogs nfs iotop wget enet Hermes libdrm \
+	sox udev vala ctags db mdadm
 
 linux:
 	@$(RUN_TARGET)
@@ -42,8 +46,7 @@ vim:
 bc: ed
 	@$(RUN_TARGET)
 
-t_compression: gzip unrar lzip
-#zip
+t_compression: gzip unrar lzip zip
 
 gzip:
 	@$(RUN_TARGET)
@@ -56,13 +59,15 @@ zip:
 
 t_system: mc procps-ng pciutils screen sdparm strace \
 	 network pci_ids eudev usbutils cpio hdparm \
-	 iptables dmidecode tmux lm-sensors zsh libev
+	 iptables dmidecode tmux lm-sensors zsh libev \
+	 vim bc man poweroff iputils
+
 #	 libevdev cacert  p11-kit
 
 mc: 
 	@$(RUN_TARGET)
 
-kmod: meson zstd
+kmod: meson
 	@$(RUN_TARGET)
 
 procps-ng:
@@ -312,7 +317,7 @@ ocl: ocl-icd beignet clinfo clpeak numactl
 cpio:
 	@$(RUN_TARGET)
 
-rsync: xxHash lz4 zstd
+rsync: xxHash lz4
 	@$(RUN_TARGET)
 
 lynx: gnutls
@@ -448,10 +453,13 @@ LuaJIT:
 luarocks:
 	@$(RUN_TARGET)
 
-man-db: libpipeline gdbm
+man-db: libpipeline gdbm groff
 	@$(RUN_TARGET)
 
 libpipeline:
+	@$(RUN_TARGET)
+
+groff:
 	@$(RUN_TARGET)
 
 SPIRV-Tools:
@@ -460,19 +468,7 @@ SPIRV-Tools:
 mdadm:
 	@$(RUN_TARGET)
 
-doxygen:
-	@$(RUN_TARGET)
-
-htop:
-	@$(RUN_TARGET)
-
-man-pages:
-	@$(RUN_TARGET)
-
-jdk:
-	@$(RUN_TARGET)
-
-apache-ant:
+man-pages: man-db
 	@$(RUN_TARGET)
 
 kbd: Linux-PAM
@@ -493,25 +489,28 @@ libmd:
 poweroff:
 	@$(RUN_TARGET)
 
-iputils:
+libcap:
+	@$(RUN_TARGET)
+
+iputils: libcap
 	@$(RUN_TARGET)
 
 git-lfs: go
 	@$(RUN_TARGET)
 
-mold:
+efivar:
 	@$(RUN_TARGET)
 
-sbc:
+popt:
 	@$(RUN_TARGET)
 
-xdg-desktop-portal: pipewire bubblewrap
+efibootmgr: efivar popt
 	@$(RUN_TARGET)
 
-bubblewrap:
+dosfstools:
 	@$(RUN_TARGET)
 
-libgccjit:
+grub: efibootmgr dosfstools
 	@$(RUN_TARGET)
 
 endif

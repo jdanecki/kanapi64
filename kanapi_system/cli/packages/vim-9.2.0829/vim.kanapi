@@ -1,0 +1,63 @@
+#!/bin/bash
+#
+# Copyright (c) 2012-2025 Jacek Danecki <jacek.m.danecki@gmail.com>
+# Copyright (c) 2022-2024 Piotr Danecki <piotr.a.danecki@gmail.com>
+#
+# This file is part of KaNaPi project
+#
+# KaNaPi is free software: you can redistribute it and/or modify
+# it under the terms of the GNU General Public License as published by
+# the Free Software Foundation, either version 3 of the License, or
+# (at your option) any later version.
+#
+# KaNaPi is distributed in the hope that it will be useful,
+# but WITHOUT ANY WARRANTY; without even the implied warranty of
+# MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+# GNU General Public License for more details.
+#
+# You should have received a copy of the GNU General Public License
+# along with KaNaPi.  If not, see <http://www.gnu.org/licenses/>.
+
+PACKAGE_NAME=vim
+VER=9.2.0829
+URL="https://github.com/vim/vim/archive/refs/tags"
+
+EXT=tar.gz
+#build depends on
+LIB_DEPENDS="ncursesw"
+. ../settings
+
+export CFLAGS="${NCURSES_CFLAGS} -O2"
+export CPPFLAGS=${CFLAGS}
+# export LDFLAGS="${NCURSES_LDFLAGS}"
+
+pkg_download() {
+    PACKAGE_PATH=v${VER}.${EXT}
+    pkg_curl
+} 
+
+CONFIG_FLAGS="--without-x --enable-gui=no --disable-selinux"
+pkg_configure() {
+	pkg_configure_local
+}
+
+pkg_build() {
+	pkg_build_local
+}
+
+pkg_install() {
+	pkg_install_all_local
+}
+
+pkg_check() {
+	echo "PACKAGE_SRCDIR=${PACKAGE_SRCDIR}"
+	echo "CFLAGS=${CFLAGS}"
+	echo "LDFLAGS=${LDFLAGS}"
+	echo "KANAPI_VER=${KANAPI_VER}"
+}
+
+pkg_repo() {
+    DONT_TAIL=1
+    URL="https://github.com/vim/vim/tags"
+    pkg_repo_url ${URL}
+}

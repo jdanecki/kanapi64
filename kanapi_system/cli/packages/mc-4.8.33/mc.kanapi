@@ -1,6 +1,7 @@
 #!/bin/bash
 #
 # Copyright (c) 2012-2025 Jacek Danecki <jacek.m.danecki@gmail.com>
+# Copyright (c) 2026 Piotr Danecki <piotr.a.danecki@proton.me>
 #
 # This file is part of KaNaPi project
 #
@@ -29,25 +30,4 @@ export LIBS="-lm -lpthread"
 export CFLAGS="${CFLAGS} ${LIBGCRYPT_CFLAGS}"
 export LDFLAGS="${LDFLAGS} ${LIBGCRYPT_LDFLAGS}"
 
-pkg_configure() {
-	${PACKAGE_SRCDIR}/configure --prefix=$PREFIX --without-x
-}
-
-pkg_install() {
-	pkg_install_make_bin_all
-}
-
-pkg_check() {
-	${PKG_CONFIG} --cflags libssh2
-	${PKG_CONFIG} --libs libssh2
-	${PKG_CONFIG} --cflags slang
-	${PKG_CONFIG} --libs slang
-	${PKG_CONFIG} --cflags glib-2.0
-	${PKG_CONFIG} --libs glib-2.0
-	echo "CFLAGS=${CFLAGS}"
-	echo "LDFLAGS=${LDFLAGS}"
-	echo "PKG_CONFIG=${PKG_CONFIG}"
-	ldd ${PKG_CONFIG}
-	echo ${LD_LIBRARY_PATH}
-	echo ${PATH}
-}
+CONFIG_FLAGS="--without-x"

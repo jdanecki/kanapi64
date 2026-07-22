@@ -338,10 +338,6 @@ dosbox:
 fuse:
 	@$(RUN_TARGET)
 
-libcap:
-	@$(RUN_TARGET)
-
-
 pi-sswd-mngr:
 	@$(RUN_TARGET)
 
@@ -500,18 +496,6 @@ uthash:
 	@$(RUN_TARGET)
 
 cups:
-	@$(RUN_TARGET)
-
-grub:
-	@$(RUN_TARGET)
-
-efibootmgr: efivar popt
-	@$(RUN_TARGET)
-
-efivar:
-	@$(RUN_TARGET)
-
-popt:
 	@$(RUN_TARGET)
 
 xmessage:

@@ -78,7 +78,13 @@ gtk3-libs: gtkmm
 gtk4:
 	@$(RUN_TARGET)
 
-xdg-desktop-portal-gtk:
+xdg-desktop-portal: pipewire bubblewrap
+	@$(RUN_TARGET)
+
+bubblewrap:
+	@$(RUN_TARGET)
+
+xdg-desktop-portal-gtk: xdg-desktop-portal
 	@$(RUN_TARGET)
 
 endif

@@ -18,9 +18,6 @@ lsof:
 psmisc:
 	@$(RUN_TARGET)
 
-dosfstools:
-	@$(RUN_TARGET)
-
 time:
 	@$(RUN_TARGET)
 
@@ -37,6 +34,24 @@ igt-gpu-tools:
 	@$(RUN_TARGET)
 
 vifm:
+	@$(RUN_TARGET)
+
+jdk:
+	@$(RUN_TARGET)
+
+apache-ant:
+	@$(RUN_TARGET)
+
+mold:
+	@$(RUN_TARGET)
+
+libgccjit:
+	@$(RUN_TARGET)
+
+doxygen:
+	@$(RUN_TARGET)
+
+htop:
 	@$(RUN_TARGET)
 
 endif

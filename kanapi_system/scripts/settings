@@ -638,7 +638,7 @@ pkg_build() {
 }
 
 pkg_build_make() {
-	${MAKE} -j ${MAKE_JOBS} MAKEINFO=true
+	${MAKE} -j ${MAKE_JOBS} MAKEINFO=true PREFIX=${PREFIX} DESTDIR=${DESTDIR}
 }
 
 pkg_build_local() {
@@ -669,7 +669,7 @@ pkg_update_include() {
 
 pkg_install_make() {
 	mkdir -p ${DESTDIR}/${PREFIX}
-	${MAKE} -j ${MAKE_JOBS} install MAKEINFO=true && pkg_update_include	
+	${MAKE} -j ${MAKE_JOBS} install MAKEINFO=true prefix=${PREFIX} PREFIX=${PREFIX} DESTDIR=${DESTDIR}
 }
 
 pkg_install_pip() {
@@ -983,7 +983,9 @@ pkg_install_pip_sitepacks()
 	mkdir -p ${PYTHON_SITE_PACKAGES_DIR}
 	for i in ${PREFIX}/lib/python${Python_ver%.*}/site-packages/*
 	do
-		${LN_SF} $i ${PYTHON_SITE_PACKAGES_DIR}
+		if [[ -d $i || -f $i ]]; then
+			${LN_SF} $i ${PYTHON_SITE_PACKAGES_DIR}
+		fi
   	done;
 }
 

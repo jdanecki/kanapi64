@@ -21,24 +21,10 @@ PACKAGE_NAME=usbutils
 VER=019
 URL="https://www.kernel.org/pub/linux/utils/usb/usbutils"
 EXT=tar.xz
+BUILDTYPE=meson
 #build depends on libusb, zlib
 #LIB_DEPENDS="zlib "
 
 . ../settings
 
 #export LDFLAGS="${LDFLAGS} -lpthread -lrt"
-
-pkg_configure() {
-    mkdir build
-    meson setup --prefix $PREFIX build ${PACKAGE_SRCDIR}
-}
-
-pkg_build() {   
-    meson compile -C build
-}
-
-pkg_install() { 
-    meson install -C build && pkg_install_bin_all 
-}
-
-

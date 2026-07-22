@@ -1,6 +1,7 @@
 #!/bin/bash
 #
 # Copyright (c) 2012-2022 Jacek Danecki <jacek.m.danecki@gmail.com>
+# Copyright (c) 2026 Piotr Danecki <piotr.a.danecki@proton.me>
 #
 # This file is part of KaNaPi project
 #
@@ -24,8 +25,3 @@ EXT=tar.gz
 #build depends on
 DONT_TAIL=1
 . ../settings
-
-pkg_install() {
-	pkg_install_make && pkg_install_libs
-}
-
