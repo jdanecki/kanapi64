@@ -1,6 +1,7 @@
 #!/bin/bash
 #
 # Copyright (c) 2012-2022 Jacek Danecki <jacek.m.danecki@gmail.com>
+# Copyright (c) 2026 Piotr Danecki <piotr.a.danecki@proton.me>
 #
 # This file is part of KaNaPi project
 #
@@ -28,13 +29,3 @@ LIB_DEPENDS="libelf"
 
 LDFLAGS="${LDFLAGS} -lm -lstdc++"
 CFLAGS="${CFLAGS} -Wno-error=deprecated-declarations -Wno-bool-compare -Wno-error=logical-not-parentheses -Wno-error=unused-local-typedefs"
-
-
-pkg_install() {
-	pkg_install_make_bin_all
-}
-
-pkg_check() {
-	echo "CFLAGS=${CFLAGS}"
-}
-

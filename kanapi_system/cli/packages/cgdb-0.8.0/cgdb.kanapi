@@ -1,6 +1,7 @@
 #!/bin/bash
 #
 # Copyright (c) 2012-2025 Jacek Danecki <jacek.m.danecki@gmail.com>
+# Copyright (c) 2026 Piotr Danecki <piotr.a.danecki@proton.me>
 #
 # This file is part of KaNaPi project
 #
@@ -33,20 +34,4 @@ export LDFLAGS="${LDFLAGS} -L${READLINE_BASE}/lib"
 export CPP="gcc -E ${CFLAGS}"
 export CXXFLAGS=${CFLAGS}
 
-pkg_configure() {
-	${PACKAGE_SRCDIR}/configure --prefix=$PREFIX \
-		ac_cv_prog_HAS_MAKEINFO=yes ac_cv_prog_HAS_HELP2MAN=yes ac_cv_file__dev_ptmx=yes ac_cv_func_setpgrp_void=yes \
-		ac_cv_rl_version=${readline_ver}
-}
-
-pkg_install() {
-	pkg_install_make && pkg_install_bin
-}
-
-pkg_check() {
-	echo "LD_LIBRARY_PATH=${LD_LIBRARY_PATH}"
-	gawk --version
-	LD_LIBRARY_PATH=/kanapi_0.6/i686/packages/readline-6.3/lib  ;  ldd `which gawk `
-	echo "PATH=${PATH}"
-	echo "ncurses6-config=`${NCURSES_CONFIG} --cflags`"
-}
+CONFIG_FLAGS="ac_cv_prog_HAS_MAKEINFO=yes ac_cv_prog_HAS_HELP2MAN=yes ac_cv_file__dev_ptmx=yes ac_cv_func_setpgrp_void=yes ac_cv_rl_version=${readline_ver}"

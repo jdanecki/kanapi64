@@ -159,7 +159,7 @@ enet:
 Hermes:
 	@$(RUN_TARGET)
 
-devel1: patchelf cgdb strace ltrace universal-ctags chrpath lua makefile2graph 
+devel1: patchelf cgdb ltrace universal-ctags chrpath lua makefile2graph 
 
 devel2: scons tcl swig yajl ruby database xml expect babl \
 	libsigcpp yasm  go

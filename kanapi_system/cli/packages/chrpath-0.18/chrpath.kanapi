@@ -1,6 +1,7 @@
 #!/bin/bash
 #
 # Copyright (c) 2012-2025 Jacek Danecki <jacek.m.danecki@gmail.com>
+# Copyright (c) 2026 Piotr Danecki <piotr.a.danecki@proton.me>
 #
 # This file is part of KaNaPi project
 #
@@ -29,14 +30,7 @@ pkg_download() {
      pkg_curl
 }
 
-pkg_prepare() {
-	if [ -f ${KANAPI_BUILD_SRC}/${PACKAGE_FILENAME}.prepared ] 
-	then 
-		echo "$PACKAGE_NAME: already prepared"
-	else
-		pkg_tgz
-		/bin/date > ${KANAPI_BUILD_SRC}/${PACKAGE_FILENAME}.prepared
-	fi
+pkg_postprepare() {
 	${LN_SNF} ${KANAPI_BUILD_SRC}/chrpath ${PACKAGE_SRCDIR}
 }
 
@@ -51,7 +45,6 @@ pkg_build() {
 }
 
 pkg_install() {
-	cd build
-	pkg_install_make_bin_all
+	pkg_install_all_local
 }
 
