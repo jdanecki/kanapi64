@@ -198,7 +198,7 @@ apps_txt: gzip mc vim kmod procps-ng bc pciutils wireless_tools wpa_supplicant d
 libunwind:
 	@$(RUN_TARGET)
 
-XML-Parser:
+XML-Parser: expat
 	@$(RUN_TARGET)
 
 expat:
