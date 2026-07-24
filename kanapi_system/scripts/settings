@@ -1230,11 +1230,16 @@ pkg_rm_docker_wa() {
 pkg_repo_url() {
     echo "checking $1"
     curl -L -o tmp.html $1
-    if [ "${DONT_TAIL}" = "1" ]
+    if [ "${TAIL}" = "1" ]
     then
-        lynx -dump -force_html -listonly tmp.html
+        lynx -dump -force_html -listonly tmp.html | tail
     else
-        lynx -dump -force_html -listonly tmp.html  | tail
+	if [ "${NOLESS}" = "1" ]
+	then
+		lynx -dump -force_html -listonly tmp.html
+	else
+		lynx -dump -force_html -listonly tmp.html | less
+	fi
     fi
     rm tmp.html
 }

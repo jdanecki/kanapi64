@@ -8,7 +8,7 @@ SCRIPTS_DIR:=$(REPO_BASE)/kanapi_system/scripts
 
 include $(SCRIPTS_DIR)/Makefile.common
 
-sound: alsa pulseaudio opusfile jack2 alsa-plugins alsa-oss
+sound: alsa pulseaudio opusfile libsamplerate alsa-plugins alsa-oss
 
 rplay:
 	@$(RUN_TARGET)
@@ -33,10 +33,10 @@ esound: audiofile
 gstreamer: libunwind
 	@$(RUN_TARGET)
 
-jack2: libsndfile libsamplerate
+jack2: libsndfile libsamplerate # Does not compile due to a dependence of long-deprecated python modules
 	@$(RUN_TARGET)
 
-pulseaudio: libsndfile pavucontrol intltool
+pulseaudio: libsndfile intltool
 	@$(RUN_TARGET)
 
 libvorbis: libogg
@@ -48,7 +48,7 @@ libogg:
 lame:
 	@$(RUN_TARGET)
 
-libsndfile: libvorbis flac opus libmpeg2 lame mpg123
+libsndfile: libvorbis flac opus libmpeg2 mpg123 lame
 	@$(RUN_TARGET)
 
 speex: speexdsp

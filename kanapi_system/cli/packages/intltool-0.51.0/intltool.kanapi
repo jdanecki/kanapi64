@@ -1,6 +1,7 @@
 #!/bin/bash
 #
 # Copyright (c) 2012-2018 Jacek Danecki <jacek.m.danecki@gmail.com>
+# Copyright (c) 2026 Piotr Danecki <piotr.a.danecki@proton.me>
 #
 # This file is part of KaNaPi project
 #
@@ -31,10 +32,10 @@ EXT=tar.gz
 
 export PERL5LIB="${KANAPI_BASE}/XML-Parser-${XML_Parser_ver}/lib/site_perl/${perl_ver}"
 
-pkg_install() {
-	pkg_install_make_bin_all
+pkg_configure() {
+	cpan File::ShareDir
+	pkg_configure_configure
 }
-
 pkg_check() {
 	echo "perl -> `perl --version`"
 	echo "PATH=${PATH}"
