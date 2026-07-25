@@ -556,4 +556,10 @@ wireshark:
 sshfs:
 	@$(RUN_TARGET)
 
+profanity: libstrophe
+	@$(RUN_TARGET)
+
+libstrophe:
+	@$(RUN_TARGET)
+
 endif
