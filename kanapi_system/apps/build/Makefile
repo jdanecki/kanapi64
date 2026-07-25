@@ -562,4 +562,7 @@ profanity: libstrophe
 libstrophe:
 	@$(RUN_TARGET)
 
+weechat:
+	@$(RUN_TARGET)
+
 endif
