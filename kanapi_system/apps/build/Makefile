@@ -565,4 +565,13 @@ libstrophe:
 weechat:
 	@$(RUN_TARGET)
 
+subversion: apr apr-util
+	@$(RUN_TARGET)
+
+apr-util: apr
+	@$(RUN_TARGET)
+
+apr:
+	@$(RUN_TARGET)
+
 endif
