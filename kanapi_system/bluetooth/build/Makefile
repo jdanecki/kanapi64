@@ -6,8 +6,12 @@ SCRIPTS_DIR:=$(REPO_BASE)/kanapi_system/scripts
 
 include $(SCRIPTS_DIR)/Makefile.common
 
-bluetooth: sbc
+bluetooth: bluez
 
 sbc:
 	@$(RUN_TARGET)
+
+bluez: sbc
+	@$(RUN_TARGET)
+
 endif

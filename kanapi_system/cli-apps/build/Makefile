@@ -6,6 +6,21 @@ SCRIPTS_DIR:=$(REPO_BASE)/kanapi_system/scripts
 
 include $(SCRIPTS_DIR)/Makefile.common
 
+luarocks:
+	@$(RUN_TARGET)
+
+libiconv:
+	@$(RUN_TARGET)
+
+libuv:
+	@$(RUN_TARGET)
+
+LuaJIT:
+	@$(RUN_TARGET)
+
+luv: libuv LuaJIT
+	@$(RUN_TARGET)
+
 neovim: libiconv luv
 	@$(RUN_TARGET)
 

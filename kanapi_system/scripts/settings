@@ -614,7 +614,7 @@ pkg_configure_meson() {
 }
 
 pkg_configure_cmake() {
-  cmake -G Ninja ${PACKAGE_SRCDIR} -DCMAKE_INSTALL_PREFIX=${PREFIX} ${CMAKE_FLAGS}
+  cmake -G Ninja ${PACKAGE_SRCDIR} -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=${PREFIX} ${CMAKE_FLAGS}
 }
 
 pkg_build() {

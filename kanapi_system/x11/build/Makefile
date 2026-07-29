@@ -138,8 +138,8 @@ libxshmfence:
 glslang:
 	@$(RUN_TARGET)
 
-mesa: glslang libXxf86vm libXrandr xcb-util-keysyms libdisplay-info
-#sensors libepoxy(gui)  llvm(cli) libunwind(cli)
+mesa: glslang libXxf86vm libXrandr xcb-util-keysyms libdisplay-info llvm
+	#sensors libepoxy(gui)  libunwind(cli)
 	@$(RUN_TARGET)
 
 xcb-util-keysyms:
@@ -612,6 +612,15 @@ xlibre-xf86-input-libinput: xlibre-xserver
 	@$(RUN_TARGET)
 
 xrdb:
+	@$(RUN_TARGET)
+
+SPIRV-Tools:
+	@$(RUN_TARGET)
+
+SPIRV-LLVM-Translator:
+	@$(RUN_TARGET)
+
+llvm: SPIRV-Tools SPIRV-LLVM-Translator
 	@$(RUN_TARGET)
 
 endif

@@ -1,4 +1,4 @@
-#Packages to build OpenCL
+#Packages to build OpenCL (deprecated)
 ifeq (x,y)
 ifeq (x$(KANAPI_OCL_INCLUDED),x)
 KANAPI_OCL_INCLUDED=1
@@ -6,7 +6,7 @@ KANAPI_OCL_INCLUDED=1
 SCRIPTS_DIR=/kanapi_build/kanapi/kanapi_system/scripts
 include $(SCRIPTS_DIR)/Makefile.common
 
-ocl: perl grep gettext ncurses readline cmake git Python ninja ncurses5
+ocl: perl grep gettext ncurses readline cmake git Python ninja ncurses5 ocl-icd beignet clinfo clpeak numactl
 
 bbs: m4 perl autoconf automake libtool bison sed gettext ncurses readline gawk cmake \
 	flex attr acl libarchive e2fsprogs git coreutils diffutils Python ninja tar findutils patch slang util-linux less openssh mtools
@@ -116,5 +116,31 @@ openssh:
 mtools:
 	@$(RUN_TARGET)
 
-endif
+gmmlib:
+	@$(RUN_TARGET)
+
+compute-runtime: gmmlib intel-graphics-compiler
+	@$(RUN_TARGET)
+
+intel-graphics-compiler: opencl-clang
+	@$(RUN_TARGET)
+
+opencl-clang: llvm SPIRV-LLVM-Translator 
+	@$(RUN_TARGET)
+
+ocl-icd:
+	@$(RUN_TARGET)
+
+beignet:
+	@$(RUN_TARGET)
+
+clinfo:
+	@$(RUN_TARGET)
+
+clpeak:
+	@$(RUN_TARGET)
+
+numactl:
+	@$(RUN_TARGET)
+
 endif

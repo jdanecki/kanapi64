@@ -8,7 +8,7 @@ SCRIPTS_DIR:=$(REPO_BASE)/kanapi_system/scripts
 
 include $(SCRIPTS_DIR)/Makefile.common
 
-cli: cli-base cli-devel XML-Parser nasm cli-lib boot bluetooth
+cli: cli-base cli-devel XML-Parser nasm cli-lib boot
 
 cli-sec: kbd shadow
 
@@ -20,9 +20,9 @@ cli-devel: devel1
 
 docker: docker-ce
 
-boot: syslinux mbr linux
+boot: mbr grub linux
 
-cli-lib: pci_ids libusb libdrm libev libevdev cacert sound llvm babl \
+cli-lib: pci_ids libusb libdrm libev libevdev cacert sound babl \
 	gnutls lua
 
 disabled: ntfs-3g_ntfsprogs nfs iotop wget enet Hermes libdrm \
@@ -275,9 +275,6 @@ libev:
 libevdev:
 	@$(RUN_TARGET)
 
-llvm: SPIRV-Tools SPIRV-LLVM-Translator
-	@$(RUN_TARGET)
-
 cacert:
 	@$(RUN_TARGET)
 
@@ -299,20 +296,6 @@ yasm:
 ruby:
 	#yaml
 	@$(RUN_TARGET)
-
-ocl-icd:
-	@$(RUN_TARGET)
-
-beignet:
-	@$(RUN_TARGET)
-
-clinfo:
-	@$(RUN_TARGET)
-
-clpeak:
-	@$(RUN_TARGET)
-
-ocl: ocl-icd beignet clinfo clpeak numactl
 
 cpio:
 	@$(RUN_TARGET)
@@ -338,20 +321,7 @@ p11-kit: libtasn1
 libtasn1:
 	@$(RUN_TARGET)
 
-#go moby-extras docker-machine tini
-docker-ce: cgroupfs-mount containerd runc
-	@$(RUN_TARGET)
-
-cgroupfs-mount:
-	@$(RUN_TARGET)
-
-containerd:
-	@$(RUN_TARGET)
-
 iptables:
-	@$(RUN_TARGET)
-
-runc:
 	@$(RUN_TARGET)
 
 moby-extras:
@@ -375,37 +345,16 @@ libmnl:
 ethtool: libmnl
 	@$(RUN_TARGET)
 
-numactl:
-	@$(RUN_TARGET)
-
 pocl:
 	@$(RUN_TARGET)
 
 lm-sensors:
 	@$(RUN_TARGET)
 
-bluez: sbc
-	@$(RUN_TARGET)
-
 libical:
 	@$(RUN_TARGET)
 
 libclc:
-	@$(RUN_TARGET)
-
-SPIRV-LLVM-Translator:
-	@$(RUN_TARGET)
-
-opencl-clang: llvm SPIRV-LLVM-Translator 
-	@$(RUN_TARGET)
-
-intel-graphics-compiler: opencl-clang
-	@$(RUN_TARGET)
-
-gmmlib:
-	@$(RUN_TARGET)
-
-compute-runtime: gmmlib intel-graphics-compiler
 	@$(RUN_TARGET)
 
 gperf:
@@ -438,21 +387,6 @@ lz4:
 zsh:
 	@$(RUN_TARGET)
 
-libiconv:
-	@$(RUN_TARGET)
-
-libuv:
-	@$(RUN_TARGET)
-
-luv: libuv LuaJIT
-	@$(RUN_TARGET)
-
-LuaJIT:
-	@$(RUN_TARGET)
-
-luarocks:
-	@$(RUN_TARGET)
-
 man-db: libpipeline gdbm groff
 	@$(RUN_TARGET)
 
@@ -460,9 +394,6 @@ libpipeline:
 	@$(RUN_TARGET)
 
 groff:
-	@$(RUN_TARGET)
-
-SPIRV-Tools:
 	@$(RUN_TARGET)
 
 mdadm:
