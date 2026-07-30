@@ -42,9 +42,9 @@ pkg_configure() {
 
 pkg_build() {
   pkg_build_local
+  echo "ignore mandoc error"
 }
 
 pkg_install() {
-  cd build
-  pkg_install_all
+  pkg_install_all_local
 }

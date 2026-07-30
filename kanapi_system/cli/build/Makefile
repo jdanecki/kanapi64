@@ -20,7 +20,7 @@ cli-devel: devel1
 
 docker: docker-ce
 
-boot: mbr grub linux
+boot: grub linux linux-firmware
 
 cli-lib: pci_ids libusb libdrm libev libevdev cacert sound babl \
 	gnutls lua
