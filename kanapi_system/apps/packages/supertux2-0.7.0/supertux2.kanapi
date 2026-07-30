@@ -39,13 +39,19 @@ pkg_postprepare() {
 }
 
 pkg_configure() {
-  sed -i '57d' ${PACKAGE_SRCDIR}/mk/cmake/GetGitRevisionDescription.cmake # Get rid of bug
-  cmake ${PACKAGE_SRCDIR} -DCMAKE_INSTALL_PREFIX=${PREFIX} -DCMAKE_BUILD_TYPE=Release \
+  local_copy
+  sed -i '57d' mk/cmake/GetGitRevisionDescription.cmake # Get rid of bug
+  cmake -DCMAKE_INSTALL_PREFIX=${PREFIX} -DCMAKE_BUILD_TYPE=Release \
     -DCMAKE_PREFIX_PATH=${KANAPI_BASE}/glm-${glm_ver}/share/glm \
     -DENABLE_OPENGL=OFF # glew is broken
 }
 
+pkg_build() {
+  pkg_build_local
+}
+
 pkg_install() {
+  cd build
   pkg_install_make && pkg_install_bin_all && pkg_install_libs &&
     ${LN_SF} ${PREFIX}/games/supertux2 ${KANAPI_BIN}/supertux2
 }
