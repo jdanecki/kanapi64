@@ -638,7 +638,7 @@ pkg_build() {
 }
 
 pkg_build_make() {
-	${MAKE} -j ${MAKE_JOBS} MAKEINFO=true PREFIX=${PREFIX} DESTDIR=${DESTDIR}
+	${MAKE} -j ${MAKE_JOBS} MAKEINFO=true
 }
 
 pkg_build_local() {
@@ -669,7 +669,7 @@ pkg_update_include() {
 
 pkg_install_make() {
 	mkdir -p ${DESTDIR}/${PREFIX}
-	${MAKE} -j ${MAKE_JOBS} install MAKEINFO=true prefix=${PREFIX} PREFIX=${PREFIX} DESTDIR=${DESTDIR}
+	${MAKE} -j ${MAKE_JOBS} install MAKEINFO=true 
 }
 
 pkg_install_pip() {
