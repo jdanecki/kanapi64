@@ -699,3 +699,4 @@ subversion_ver=1.14.5
 apr_ver=1.7.6
 apr_util_ver=1.6.3
 chrony_ver=4.8
+nginx_ver=1.31.3

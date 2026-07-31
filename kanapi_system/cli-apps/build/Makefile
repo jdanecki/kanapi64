@@ -42,4 +42,7 @@ vifm:
 chrony:
 	@$(RUN_TARGET)
 
+nginx:
+	@$(RUN_TARGET)
+
 endif
