@@ -543,4 +543,22 @@ sshfs:
 SDL3_mixer:
 	@$(RUN_TARGET)
 
+profanity: libstrophe
+	@$(RUN_TARGET)
+
+libstrophe:
+	@$(RUN_TARGET)
+
+weechat:
+	@$(RUN_TARGET)
+
+subversion: apr apr-util
+	@$(RUN_TARGET)
+
+apr-util: apr
+	@$(RUN_TARGET)
+
+apr:
+	@$(RUN_TARGET)
+
 endif

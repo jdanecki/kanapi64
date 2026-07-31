@@ -69,4 +69,10 @@ doxygen:
 htop:
 	@$(RUN_TARGET)
 
+chrony:
+	@$(RUN_TARGET)
+
+nginx:
+	@$(RUN_TARGET)
+
 endif
