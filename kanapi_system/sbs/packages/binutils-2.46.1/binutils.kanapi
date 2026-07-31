@@ -35,7 +35,8 @@ pkg_configure() {
 	fi
 	${PACKAGE_SRCDIR}/configure --prefix=$PREFIX --without-docdir \
 	--disable-multilib \
-	--enable-threads 
+	--enable-threads \
+	--disable-gprofng
 	if [ -n "${ORIG_FLEX}" ]
 	then
 		mv /bin/flex.tmp ${ORIG_FLEX}
