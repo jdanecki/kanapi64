@@ -1,28 +1,41 @@
 # KaNaPi project for x86_64 architecture
 
-Main goal of this project is to create educational operating system based on Linux kernel
+Main goal of this project is to create functioning operating system based on Linux kernel
 and free software for use at home.
 
 Current phase: Beta
 
 Versions: 
 
-* development - v0.12
+* development - v0.13
 
 License: GPL v.3
 
 ## KaNaPi components
 
-* Sbs - small build system: kanapi\_system/sbs
-* Bbs - base build system, built on top of Sbs: kanapi\_system/kanapi-bbs
-* Cli - command line tools built on top of Bbs: kanapi\_system/kanapi-cli
-* Cbs - container build system, built on top of Cli: kanapi\_system/kanapi-cbs
-* Sound - sound support for cli built on top of Cli: kanapi\_system/kanapi-sound
-* X11 - X11 support, libs, apps, built on top of Cli: kanapi\_system/kanapi-x11
-* Gui - Gtk2/3 and Qt support, libs built on top of X11: kanapi\_system/kanapi-gui
-* Apps - Applications and libs built on top Gui: kanapi\_system/kanapi-apps
+* Sbs - small build system.
+* Bbs - base build system, built on top of Sbs.
+* Cli - command line tools built on top of Bbs.
+* Sound - sound support for cli built on top of Cli.
+### These components are released and versioned and released.
+---
+* Cbs - container build system, built on top of Cli. (deprecated)
+* X11 - X11 support, libs, apps, built on top of Cli.
+* Gui - Gtk2/3 and Qt support, libs built on top of X11.
+* Apps - Applications and libs built on top of Gui.
+* X Apps - (wip) Simple applications with no dependency on GTK/Qt. 
+* Bluetooth - (wip) packages related to bluetooth.
+### These components are rolling-release.
+
+### You can mix the order of these components.
+### Dependencies are not yet fully set up for all packages, therefore there may be errors of missing dependencies.
+### This can be fixed by building and installing the required packages (usually listed in the errors of the build process).
+
+## Chroot rootfs tarball
+A chroot rootfs tarball with CLI will be published soon.
 
 ## Docker images
+#### This section is deprecated and only goes up to version 0.12!
 
 The simplest way to try KaNaPi is to use docker images from docker hub.
 
@@ -41,8 +54,6 @@ Docker images versions are described [here](docker-images.md)
 - Kamil Danecki
 - Piotr Danecki
 
-More details about KaNaPi on https://jdanecki.github.io/kanapi
-
 [Changelog](doc/changelog)
 
 ## Adding new package to KaNaPi (for example to apps component)
@@ -58,6 +69,13 @@ More details about KaNaPi on https://jdanecki.github.io/kanapi
 kanapi\_system/apps/packages/<package\_name>-<package\_version> directory
 
 * Update EXT variable if needed in <package_name>.kanapi file. 
+
+* Set BUILDTYPE variable to:
+    * "autoconf" - package doesn't contain `./configure` but has autoconf files
+    * "meson" - package has `meson.build`
+    * "cmake" - package has `CMakeLists.txt`
+    * "pip" - package is a pip package downloadable by `pip3`
+    * "" (leave empty) - packages contains `./configure`
 
 * Download package by calling command
 ```
@@ -107,4 +125,11 @@ cd kanapi_system/apps/build
 ./help
 ```
 
+* You can also build and install a package by only calling the commands below. The order of downloading, preparing, configuring, building, installing and verifying will be taken care of for you.
+```
+cd kanapi_system/apps/build
+./install <package_name>
+```
 
+
+### Note: this can be done in different components than `apps`.

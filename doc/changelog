@@ -1,7 +1,22 @@
 Beta - current phase
 ====================
 
-v0.12 - wip
+v0.13
+====
+
+- Update settings, simplifying packaging for other buildsystems than
+`./configure` scripts
+- Update supported packages
+- Switch to chroots
+- Add cross-directory dependency checking (already introduced with intltool in
+sound)
+- Split cli into cli and cli-apps
+- Add many install helpers and add additional compatibility directories (like
+for manuals)
+- Switch to rolling release for post-cli layers (sbs+bbs+cli combo is still
+versioned)
+
+v0.12
 ====
 
 - Update supported packages
