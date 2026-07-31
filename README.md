@@ -1,6 +1,6 @@
 # KaNaPi project for x86_64 architecture
 
-Main goal of this project is to create functioning operating system based on Linux kernel
+The main goal of this project is to create a functioning operating system based on Linux kernel
 and free software for use at home.
 
 Current phase: Beta
@@ -17,7 +17,7 @@ License: GPL v.3
 * Bbs - base build system, built on top of Sbs.
 * Cli - command line tools built on top of Bbs.
 * Sound - sound support for cli built on top of Cli.
-### These components are released and versioned and released.
+### These components are released and versioned.
 ---
 * Cbs - container build system, built on top of Cli. (deprecated)
 * X11 - X11 support, libs, apps, built on top of Cli.
@@ -28,7 +28,7 @@ License: GPL v.3
 ### These components are rolling-release.
 
 ### You can mix the order of these components.
-### Dependencies are not yet fully set up for all packages, therefore there may be errors of missing dependencies.
+### Dependencies are not yet fully set up for all packages. Therefore there may be errors of missing dependencies.
 ### This can be fixed by building and installing the required packages (usually listed in the errors of the build process).
 
 ## Chroot rootfs tarball
@@ -46,9 +46,9 @@ The simplest way to try KaNaPi is to use docker images from docker hub.
 * GUI image  - https://hub.docker.com/r/kanapi/kanapi-gui
 * APPS image - https://hub.docker.com/r/kanapi/kanapi-apps
 
-Docker images versions are described [here](docker-images.md)
+Docker image versions are described [here](docker-images.md)
 
-# Authors 
+## Authors 
 
 - Jacek Danecki
 - Kamil Danecki
@@ -56,9 +56,9 @@ Docker images versions are described [here](docker-images.md)
 
 [Changelog](doc/changelog)
 
-## Adding new package to KaNaPi (for example to apps component)
+## Adding a new package to KaNaPi (for example to the apps component)
 
-* In git repository goto kanapi\_system/apps/packages
+* In the git repository go to kanapi\_system/apps/packages
 * Create directory for new package by running command
 
 ```
@@ -118,7 +118,7 @@ cd kanapi_system/apps/build
 ./verify <package_name>
 ```
 
-* To get more info about others commands run
+* To get more info about other commands run
 
 ```
 cd kanapi_system/apps/build
