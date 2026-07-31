@@ -39,4 +39,7 @@ igt-gpu-tools:
 vifm:
 	@$(RUN_TARGET)
 
+chrony:
+	@$(RUN_TARGET)
+
 endif
