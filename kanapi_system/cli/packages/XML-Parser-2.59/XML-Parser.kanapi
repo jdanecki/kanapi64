@@ -26,7 +26,8 @@ EXT=tar.gz
 . ../settings
 
 pkg_configure() {
-	local_copy
+	PERL_MM_USE_DEFAULT=1 cpan -i -T File::ShareDir::Install &&
+	local_copy &&
 	perl Makefile.PL PREFIX=${PREFIX} EXPATLIBPATH=`${PKG_CONFIG} --variable=libdir  expat` \
 		EXPATINCPATH=`${PKG_CONFIG} --variable=includedir  expat`
 }

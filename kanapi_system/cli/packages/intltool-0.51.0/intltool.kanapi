@@ -20,7 +20,7 @@
 
 PACKAGE_NAME=intltool
 VER=0.51.0
-URL="https://launchpad.net/intltool/trunk/0.51.0/+download"
+URL="https://deb.debian.org/debian/pool/main/i/intltool"
 EXT=tar.gz
 #build depends on
 #LIB_DEPENDS=""
@@ -32,8 +32,13 @@ EXT=tar.gz
 
 export PERL5LIB="${KANAPI_BASE}/XML-Parser-${XML_Parser_ver}/lib/site_perl/${perl_ver}"
 
+pkg_download() {
+	PACKAGE_PATH=${PACKAGE_NAME}_${VER}.orig.${EXT}
+	pkg_curl
+}
+
 pkg_configure() {
-	cpan File::ShareDir
+	PERL_MM_USE_DEFAULT=1 cpan -i -T File::ShareDir &&
 	pkg_configure_configure
 }
 pkg_check() {

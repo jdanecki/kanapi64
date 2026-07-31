@@ -38,6 +38,7 @@ pkg_configure() {
 	local_copy
 }
 
+MAKE_FLAGS="PREFIX=${PREFIX}"
 pkg_build() {
 	pkg_build_local
 }
