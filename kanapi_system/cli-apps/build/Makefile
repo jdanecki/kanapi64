@@ -75,4 +75,7 @@ chrony:
 nginx:
 	@$(RUN_TARGET)
 
+pinentry:
+	@$(RUN_TARGET)
+
 endif
