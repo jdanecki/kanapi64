@@ -40,3 +40,8 @@ pkg_configure() {
     -Dgallium-d3d12-graphics=disabled -Dgallium-d3d12-video=disabled \
     -Dmicrosoft-clc=disabled -Db_ndebug=true -Ddebug=false -Dbuildtype=release
 }
+
+pkg_install() {
+    pkg_install_all_meson
+    ${LN_SF} ${PREFIX}/share ${KANAPI_BASE}/libglvnd-${libglvnd_ver}/share
+}
