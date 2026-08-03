@@ -1,0 +1,61 @@
+#!/bin/bash
+#
+# Copyright (c) 2025 Jacek Danecki <jacek.m.danecki@gmail.com>
+# Copyright (c) 2026 Piotr Danecki <piotr.a.danecki@proton.me>
+#
+# This file is part of KaNaPi project
+#
+# KaNaPi is free software: you can redistribute it and/or modify
+# it under the terms of the GNU General Public License as published by
+# the Free Software Foundation, either version 3 of the License, or
+# (at your option) any later version.
+#
+# KaNaPi is distributed in the hope that it will be useful,
+# but WITHOUT ANY WARRANTY; without even the implied warranty of
+# MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+# GNU General Public License for more details.
+#
+# You should have received a copy of the GNU General Public License
+# along with KaNaPi.  If not, see <http://www.gnu.org/licenses/>.
+
+PACKAGE_NAME=SPIRV-Tools
+VER=1.4.357.0
+URL="https://github.com/KhronosGroup/${PACKAGE_NAME}/archive/refs/tags"
+EXT=tar.gz
+BUILDTYPE=cmake
+#build depends on
+#LIB_DEPENDS=""
+
+. ../settings
+
+pkg_download() {
+	PACKAGE_PATH=vulkan-sdk-${VER}.${EXT} &&
+	pkg_curl &&
+    echo "downloading using curl SPIRV-HEADERS" &&
+	curl --retry 3 -L -o ${KANAPI_BUILD_SRC}/SPIRV-HEADERS-${VER}.tar.gz https://github.com/KhronosGroup/SPIRV-Headers/archive/refs/tags/vulkan-sdk-${VER}.tar.gz
+}
+
+pkg_prepare() {
+    pkg_tar_gz &&
+    ln -svf SPIRV-Tools-vulkan-sdk-${VER} ${PACKAGE_SRCDIR}
+    tar -xzf ${KANAPI_BUILD_SRC}/SPIRV-HEADERS-${VER}.tar.gz -C ${KANAPI_BUILD_SRC}/${PACKAGE_NAME}-${VER}/external &&
+    ln -svf ${KANAPI_BUILD_SRC}/${PACKAGE_NAME}-${VER}/external/SPIRV-Headers-vulkan-sdk-${VER} ${KANAPI_BUILD_SRC}/${PACKAGE_NAME}-${VER}/external/spirv-headers
+}
+
+pkg_configure() {
+    local_copy &&
+    pwd &&
+    cmake -G Ninja . -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=${PREFIX}
+}
+
+pkg_build() {
+    cd build &&
+    pwd &&
+    pkg_build_cmake
+}
+
+pkg_install() {
+    cd build &&
+    pkg_install_all_cmake
+}
+

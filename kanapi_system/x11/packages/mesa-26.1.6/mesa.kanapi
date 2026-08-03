@@ -1,0 +1,42 @@
+#!/bin/bash
+#
+# Copyright (c) 2012-2025 Jacek Danecki <jacek.m.danecki@gmail.com>
+# Copyright (c) 2026 Piotr Danecki <piotr.a.danecki@gmail.com>
+#
+# This file is part of KaNaPi project
+#
+# KaNaPi is free software: you can redistribute it and/or modify
+# it under the terms of the GNU General Public License as published by
+# the Free Software Foundation, either version 3 of the License, or
+# (at your option) any later version.
+#
+# KaNaPi is distributed in the hope that it will be useful,
+# but WITHOUT ANY WARRANTY; without even the implied warranty of
+# MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+# GNU General Public License for more details.
+#
+# You should have received a copy of the GNU General Public License
+# along with KaNaPi.  If not, see <http://www.gnu.org/licenses/>.
+
+PACKAGE_NAME=mesa
+VER=26.1.6
+URL="https://archive.mesa3d.org"
+EXT=tar.xz
+BUILDTYPE=meson
+. ../settings
+
+pkg_postprepare() {
+    pip3 install mako &&
+    pip3 install packaging &&
+    pip3 install PyYAML
+}
+pkg_configure() {
+    if [ -d build ] ; then rm -r build; fi &&
+    mkdir -p build &&
+    meson setup --prefix $PREFIX build ${PACKAGE_SRCDIR}  \
+    -Dplatforms=x11 -Dgallium-drivers=crocus,i915,iris,zink -Dvulkan-drivers=intel \
+    -Dgallium-rusticl=false -Dcpp_rtti=false -Damd-use-llvm=false \
+    -Dandroid-libbacktrace=disabled -Dandroid-libperfetto=disabled -Dandroid-strict=false \
+    -Dgallium-d3d12-graphics=disabled -Dgallium-d3d12-video=disabled \
+    -Dmicrosoft-clc=disabled -Db_ndebug=true -Ddebug=false -Dbuildtype=release
+}

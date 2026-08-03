@@ -1,6 +1,7 @@
 #!/bin/bash
 #
 # Copyright (c) 2012-2025 Jacek Danecki <jacek.m.danecki@gmail.com>
+# Copyright (c) 2026 Piotr Danecki <piotr.a.danecki@proton.me>
 #
 # This file is part of KaNaPi project
 #
@@ -17,37 +18,13 @@
 # You should have received a copy of the GNU General Public License
 # along with KaNaPi.  If not, see <http://www.gnu.org/licenses/>.
 
-PACKAGE_NAME=libepoxy
-VER=1.5.10
-#URL="https://github.com/anholt/libepoxy/releases/download/${VER}"
-URL="https://github.com/anholt/libepoxy/archive/refs/tags"
-EXT=tar.gz
-#build depends on
+PACKAGE_NAME=libxml2
+VER=v2.15.3
+URL="https://gitlab.gnome.org/GNOME/${PACKAGE_NAME}/-/archive/${VER}"
+EXT=tar.bz2
+BUILDTYPE=meson
+
 . ../settings
 
-export LDFLAGS="-Wl,-rpath-link,${KANAPI_BASE}/gcc-${gcc_ver}/lib64"
-
-pkg_download() {
-        PACKAGE_PATH=${VER}.${EXT}
-        pkg_curl
-}
-
-pkg_configure() {
-    if [ -d build ] ; then rm -r build ; fi
-    mkdir -p build
-    meson setup --prefix $PREFIX build ${PACKAGE_SRCDIR} 
-#-Dtests=false
-}
-
-pkg_check() {
-    meson configure build
-}
-
-pkg_build() {
-    meson compile -C build
-}
-
-pkg_install() {
-	meson install -C build  && pkg_install_pc_all_only && pkg_install_libs
-}
-
+export LDFLAGS="${LDFLAGS} -lpthread"
+MESON_FLAGS="-Dpython=enabled"

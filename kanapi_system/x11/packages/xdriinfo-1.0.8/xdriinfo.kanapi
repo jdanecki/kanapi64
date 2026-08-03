@@ -1,6 +1,7 @@
 #!/bin/bash
 #
 # Copyright (c) 2012-2025 Jacek Danecki <jacek.m.danecki@gmail.com>
+# Copyright (c) 2026 Piotr Danecki <piotr.a.danecki@proton.me>
 #
 # This file is part of KaNaPi project
 #
@@ -21,10 +22,8 @@ PACKAGE_NAME=xdriinfo
 VER=1.0.8
 URL="https://www.x.org/releases/individual/app"
 EXT=tar.xz
-#build depends on
 
 LIB_DEPENDS="gl x11"
-# expat xext xdamage xfixes x11-xcb x11 xcb-glx xcb-dri2 xcb-dri3 xcb-present xcb-randr xcb-xfixes xcb-render xcb-shape xcb-sync xcb xau xshmfence libdrm"
 
 . ../settings
 
@@ -32,10 +31,5 @@ export GCC_PREFIX=${KANAPI_BASE}/gcc-${gcc_ver}
 export LDFLAGS="${LDFLAGS} -lstdc++"
 
 pkg_install() {
-	pkg_install_make && pkg_install_bin_all
+	pkg_install_all
 }
-
-pkg_check() {
-	${PKG_CONFIG} --libs ${LIB_DEPENDS}
-}
-

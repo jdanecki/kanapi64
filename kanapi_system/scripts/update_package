@@ -12,7 +12,7 @@ then
 	exit
 fi
 
-old_ver=$(grep ${1//-/_}_ver= config.kanapi)
+old_ver=$(grep "^${1//-/_}_ver=" config.kanapi)
 old_ver=${old_ver#*=}
 
 old_pkg=$(find $REPO_BASE  \( -path '*/build' -o -path '*/scripts' -o -path '*/chroot' \) -prune -o -name "${1}-${old_ver}" -print)

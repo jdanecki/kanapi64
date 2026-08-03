@@ -1,6 +1,7 @@
 #!/bin/bash
 #
 # Copyright (c) 2012-2025 Jacek Danecki <jacek.m.danecki@gmail.com>
+# Copyright (c) 2026 Piotr Danecki <piotr.a.danecki@proton.me>
 #
 # This file is part of KaNaPi project
 #
@@ -21,13 +22,5 @@ PACKAGE_NAME=xinit
 VER=1.4.4
 URL="https://xorg.freedesktop.org/releases/individual/app"
 EXT=tar.xz
-#build depends on libxcb libXau
-
-#LIB_DEPENDS="xcb xau"
 
 . ../settings
-
-pkg_install() {
-	pkg_install_make && pkg_install_bin_all
-}
-

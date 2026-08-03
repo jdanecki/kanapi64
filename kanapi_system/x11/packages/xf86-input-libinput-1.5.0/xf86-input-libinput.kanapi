@@ -1,6 +1,7 @@
 #!/bin/bash
 #
 # Copyright (c) 2025 Jacek Danecki <jacek.m.danecki@gmail.com>
+# Copyright (c) 2026 Piotr Danecki <piotr.a.danecki@proton.me>
 #
 # This file is part of KaNaPi project
 #
@@ -21,17 +22,12 @@ PACKAGE_NAME=xf86-input-libinput
 VER=1.5.0
 URL="https://www.x.org/releases/individual/driver"
 EXT=tar.xz
-#build depends on
-#LIB_DEPENDS=""
 
 . ../settings
 
-#export LDFLAGS="${LDFLAGS} "
-#export CFLAGS="${CFLAGS} "
-
 pkg_install() {
-	pkg_install_pc_all
-	ln -svf ${PREFIX}/lib/xorg/modules/input/libinput_drv.so ${KANAPI_BASE}/xorg-server-${xorg_server_ver}/lib/xorg/modules/input
+	pkg_install_pc_all &&
+	ln -svf ${PREFIX}/lib/xorg/modules/input/libinput_drv.so ${KANAPI_BASE}/xorg-server-${xorg_server_ver}/lib/xorg/modules/input &&
 	ln -svf ${PREFIX}/share/X11/xorg.conf.d/40-libinput.conf ${KANAPI_BASE}/xorg-server-${xorg_server_ver}/share/X11/xorg.conf.d
 }
 

@@ -36,9 +36,6 @@ gtk+: atk gdk-pixbuf adwaita-icon-theme
 dconf:
 	@$(RUN_TARGET)
 
-libepoxy:
-	@$(RUN_TARGET)
-
 gsettings-desktop-schemas:
 	@$(RUN_TARGET)
 

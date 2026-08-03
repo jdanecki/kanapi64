@@ -1,6 +1,7 @@
 #!/bin/bash
 #
 # Copyright (c) 2012-2025 Jacek Danecki <jacek.m.danecki@gmail.com>
+# Copyright (c) 2026 Piotr Danecki <piotr.a.danecki@proton.me>
 #
 # This file is part of KaNaPi project
 #
@@ -18,16 +19,8 @@
 # along with KaNaPi.  If not, see <http://www.gnu.org/licenses/>.
 
 PACKAGE_NAME=xev
-VER=1.2.6
+VER=1.2.7
 URL="https://www.x.org/releases/individual/app"
 EXT=tar.xz
-#build depends on
-
-#LIB_DEPENDS="xrandr xext xrender xcb xau"
 
 . ../settings
-
-pkg_install() {
-	pkg_install_make && pkg_install_bin_all
-}
-

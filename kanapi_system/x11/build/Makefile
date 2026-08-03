@@ -110,8 +110,7 @@ libXfont: libfontenc
 libXfont2: libfontenc
 	@$(RUN_TARGET)
 
-libxslt:
-# libxml2(cli)
+libxslt: libxml2
 	@$(RUN_TARGET)
 
 xkeyboard-config: libxslt
@@ -138,8 +137,7 @@ libxshmfence:
 glslang:
 	@$(RUN_TARGET)
 
-mesa: glslang libXxf86vm libXrandr xcb-util-keysyms libdisplay-info llvm
-	#sensors libepoxy(gui)  libunwind(cli)
+mesa: glslang libXxf86vm libXrandr xcb-util-keysyms libdisplay-info llvm SPIRV-Tools SPIRV-LLVM-Translator libglvnd
 	@$(RUN_TARGET)
 
 xcb-util-keysyms:
@@ -163,9 +161,8 @@ libXmu: libXt
 mtdev:
 	@$(RUN_TARGET)
 
-xorg-server: libxshmfence libdrm mesa libXfont2 libxcvt
+xorg-server: libxshmfence libdrm mesa libXfont2 libxcvt pixman libepoxy
 # When updating xorg-server must reinstall xf86-input-libinput xkeyboard-config and xkbcomp in order to make the keyboard work
-#libepoxy(gui)
 	@$(RUN_TARGET)
 
 xf86-input-keyboard:
@@ -598,7 +595,6 @@ xf86-input-libinput: libinput libXi
 	@$(RUN_TARGET)
 
 libinput: mtdev 
-#libevdev(cli)
 	@$(RUN_TARGET)
 
 giflib:
@@ -620,7 +616,13 @@ SPIRV-Tools:
 SPIRV-LLVM-Translator:
 	@$(RUN_TARGET)
 
-llvm: SPIRV-Tools SPIRV-LLVM-Translator
+llvm:
+	@$(RUN_TARGET)
+
+libglvnd:
+	@$(RUN_TARGET)
+
+libepoxy:
 	@$(RUN_TARGET)
 
 endif
