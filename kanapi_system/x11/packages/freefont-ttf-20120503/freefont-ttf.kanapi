@@ -1,6 +1,7 @@
 #!/bin/bash
 #
 # Copyright (c) 2012-2018 Jacek Danecki <jacek.m.danecki@gmail.com>
+# Copyright (c) 2026 Piotr Danecki <piotr.a.danecki@proton.me>
 #
 # This file is part of KaNaPi project
 #
@@ -21,24 +22,14 @@ PACKAGE_NAME=freefont-ttf
 VER=20120503
 URL="https://ftp.gnu.org/gnu/freefont"
 EXT=zip
-#build depends on
 . ../settings
 
-pkg_prepare() {
-	if [ -f ${KANAPI_BUILD_SRC}/${PACKAGE_FILENAME}.prepared ] 
-	then 
-		echo "$PACKAGE_NAME: already prepared"
-	else
-		pkg_zip
-		/bin/date > ${KANAPI_BUILD_SRC}/${PACKAGE_FILENAME}.prepared
-	fi
-	${LN_SNF} freefont-${VER} ${PACKAGE_SRCDIR} 
+pkg_postprepare() {
+	${LN_SNF} ${KANAPI_BUILD_SRC}/freefont-${VER} ${PACKAGE_SRCDIR} 
 }
 
 pkg_configure() {
-	rm -rf build
-	mkdir build
-	cp -ar ${PACKAGE_SRCDIR}/*.ttf build
+	echo "nothing todo"
 }
 
 pkg_build() {
@@ -46,13 +37,10 @@ pkg_build() {
 }
 
 pkg_install() {
-	mkdir -p ${PREFIX}
-	cp -v build/* ${PREFIX}
-	cd ${PREFIX}
-#	mkfontscale
-#	mkfontdir
-	ln -svf ${PREFIX} ${KANAPI_BASE}/fontconfig-${fontconfig_ver}/share/fonts
-#	export XDG_DATA_HOME=${KANAPI_HOME}/.local
+	mkdir -p ${PREFIX} &&
+	cp -v ${PACKAGE_SRCDIR}/*.ttf ${PREFIX} &&
+	cd ${PREFIX} &&
+	ln -svf ${PREFIX} ${KANAPI_BASE}/fontconfig-${fontconfig_ver}/share/fonts &&
 	fc-cache -v
 }
 

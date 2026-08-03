@@ -1,6 +1,7 @@
 #!/bin/bash
 #
 # Copyright (c) 2012-2025 Jacek Danecki <jacek.m.danecki@gmail.com>
+# Copyright (c) 2026 Piotr Danecki <piotr.a.danecki@proton.me>
 #
 # This file is part of KaNaPi project
 #
@@ -21,12 +22,10 @@ PACKAGE_NAME=font-bh-ttf
 VER=1.0.4
 URL="https://www.x.org/releases/individual/font"
 EXT=tar.xz
-#build depends on
-export DONT_INSTALL_INCLUDE=1
 . ../settings
 
 pkg_configure() {
-    echo "nothing to do"
+	echo "nothing to do"
 }
 
 pkg_build() {

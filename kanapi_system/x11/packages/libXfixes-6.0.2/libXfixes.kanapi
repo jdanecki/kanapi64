@@ -1,6 +1,7 @@
 #!/bin/bash
 #
 # Copyright (c) 2012-2025 Jacek Danecki <jacek.m.danecki@gmail.com>
+# Copyright (c) 2026 Piotr Danecki <piotr.a.danecki@proton.me>
 #
 # This file is part of KaNaPi project
 #
@@ -25,10 +26,3 @@ EXT=tar.xz
 #LIB_DEPENDS="xcb x11 xau"
 
 . ../settings
-
-pkg_install() {
-	pkg_install_make
-	ln -svf ${PREFIX}/lib/pkgconfig/xfixes.pc ${PKG_CONFIG_DIR}/xfixes.pc
-	pkg_install_libs
-}
-

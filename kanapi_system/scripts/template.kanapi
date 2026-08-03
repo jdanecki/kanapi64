@@ -23,7 +23,6 @@ VER=@VER@
 URL=""
 EXT=tar.gz
 BUILDTYPE=
-#build depends on
 #LIB_DEPENDS=""
 
 . ../settings

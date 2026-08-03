@@ -1,6 +1,7 @@
 #!/bin/bash
 #
 # Copyright (c) 2012-2025 Jacek Danecki <jacek.m.danecki@gmail.com>
+# Copyright (c) 2026 Piotr Danecki <piotr.a.danecki@proton.me>
 #
 # This file is part of KaNaPi project
 #
@@ -23,9 +24,3 @@ URL="http://xorg.freedesktop.org/releases/individual/xcb"
 EXT=tar.xz
 
 . ../settings
-
-pkg_install() {
-	pkg_install_pc_all
-	pkg_install_libs
-}
-

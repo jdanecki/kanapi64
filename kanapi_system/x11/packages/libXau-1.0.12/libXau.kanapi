@@ -1,6 +1,7 @@
 #!/bin/bash
 #
 # Copyright (c) 2012-2025 Jacek Danecki <jacek.m.danecki@gmail.com>
+# Copyright (c) 2026 Piotr Danecki <piotr.a.danecki@proton.me>
 #
 # This file is part of KaNaPi project
 #
@@ -23,13 +24,3 @@ URL="http://xorg.freedesktop.org/releases/individual/lib"
 EXT=tar.xz
 
 . ../settings
-
-pkg_install() {
-	pkg_install_make
-	ln -svf ${PREFIX}/lib/pkgconfig/xau.pc ${PKG_CONFIG_DIR}/xau.pc
-	pkg_install_libs
-}
-
-pkg_check() {
-	echo "PKG_CONFIG=${PKG_CONFIG}"
-}
