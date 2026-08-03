@@ -1,6 +1,7 @@
 #!/bin/bash
 #
 # Copyright (c) 2012-2025 Jacek Danecki <jacek.m.danecki@gmail.com>
+# Copyright (c) 2026 Piotr Danecki <piotr.a.danecki@proton.me>
 #
 # This file is part of KaNaPi project
 #
@@ -21,19 +22,12 @@ PACKAGE_NAME=hicolor-icon-theme
 VER=0.18
 URL="https://icon-theme.freedesktop.org/releases"
 EXT=tar.xz
+BUILDTYPE=meson
 #build depends on
 . ../settings
 
-pkg_configure() {
-    pkg_configure_meson
-}
-
-pkg_build() {
-    pkg_build_meson
-}
-
 pkg_install() {
-	meson install -C build  && \
+	pkg_install_all_meson  && \
 	if [ ! -d ${KANAPI_HOME}/.icons ]; then mkdir ${KANAPI_HOME}/.icons; fi && \
 	${LN_SF} ${PREFIX}/share/icons/hicolor ${KANAPI_HOME}/.icons/hicolor
 }
