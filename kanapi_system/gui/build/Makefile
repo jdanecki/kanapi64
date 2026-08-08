@@ -16,7 +16,7 @@ qt: qt-everywhere-src
 atk:
 	@$(RUN_TARGET)
 
-gdk-pixbuf: 
+gdk-pixbuf: shared-mime-info gobject-introspection
 	@$(RUN_TARGET)
 
 librsvg: libcroco
@@ -82,6 +82,12 @@ bubblewrap:
 	@$(RUN_TARGET)
 
 xdg-desktop-portal-gtk: xdg-desktop-portal
+	@$(RUN_TARGET)
+
+shared-mime-info:
+	@$(RUN_TARGET)
+
+gobject-introspection:
 	@$(RUN_TARGET)
 
 endif

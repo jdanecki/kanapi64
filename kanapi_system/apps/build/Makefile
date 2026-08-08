@@ -5,7 +5,7 @@ SCRIPTS_DIR:=$(REPO_BASE)/kanapi_system/scripts
 
 include $(SCRIPTS_DIR)/Makefile.common
 
-apps: shared-mime-info gvim vlc libva-utils feh
+apps: gvim vlc libva-utils feh
 #	apps-gtk apps-qt apps-x11 apps-gui
 
 apps-libs: libmikmod libmad libva-intel-driver ffmpeg ogl sdl openal-soft fltk glew
@@ -106,9 +106,6 @@ gvim:
 	@$(RUN_TARGET)
 
 poppler:
-	@$(RUN_TARGET)
-
-shared-mime-info:
 	@$(RUN_TARGET)
 
 evince: libhandy poppler desktop-file-utils
