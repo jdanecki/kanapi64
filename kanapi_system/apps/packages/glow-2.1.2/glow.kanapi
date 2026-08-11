@@ -1,0 +1,53 @@
+#!/bin/bash
+#
+# Copyright (c) 2012-2026 Jacek Danecki <jacek.m.danecki@gmail.com>
+# Copyright (c) 2022-2026 Piotr Danecki <piotr.a.danecki@gmail.com>
+#
+# This file is part of KaNaPi project
+#
+# KaNaPi is free software: you can redistribute it and/or modify
+# it under the terms of the GNU General Public License as published by
+# the Free Software Foundation, either version 3 of the License, or
+# (at your option) any later version.
+#
+# KaNaPi is distributed in the hope that it will be useful,
+# but WITHOUT ANY WARRANTY; without even the implied warranty of
+# MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+# GNU General Public License for more details.
+#
+# You should have received a copy of the GNU General Public License
+# along with KaNaPi.  If not, see <http://www.gnu.org/licenses/>.
+
+PACKAGE_NAME=glow
+VER=2.1.2
+URL="https://github.com/charmbracelet/glow/archive/refs/tags"
+EXT=tar.gz
+BUILDTYPE=
+#LIB_DEPENDS=""
+
+. ../settings
+
+pkg_download() {
+	PACKAGE_PATH=v${VER}.${EXT}
+	pkg_curl
+}
+
+pkg_configure() {
+	local_copy
+	sed 's|h1:MtZvfwsYCx8jEPFJm3rIBFIMZUfUJ765oX8V6kXldcY=|h1:41/IYxsmIpaBjkMXjrjLwsHDBlucd5at6tY5n2r/qn4=|g' -i go.sum
+	sed 's|h1:rL3Koar5XvX0pHGfovN03f5cxLbCF2YvLeyz7D2jVDQ=|h1:LT77A3bpevRD0yZ5NDR5nonS7N83mxzzGwuZcTGezLE=|g' -i go.sum
+}
+
+pkg_build() {
+	cd build
+	go build
+}
+
+pkg_install() {
+	mkdir -p ${PREFIX}/bin
+	cp build/glow ${PREFIX}/bin
+	pkg_install_bin
+}
+
+#export LDFLAGS="${LDFLAGS} "
+#export CFLAGS="${CFLAGS} "

@@ -564,4 +564,10 @@ apr:
 libdeflate:
 	@$(RUN_TARGET)
 
+tig:
+	@$(RUN_TARGET)
+
+glow: go
+	@$(RUN_TARGET)
+
 endif
