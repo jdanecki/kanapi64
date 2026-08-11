@@ -558,4 +558,7 @@ apr-util: apr
 apr:
 	@$(RUN_TARGET)
 
+libdeflate:
+	@$(RUN_TARGET)
+
 endif
