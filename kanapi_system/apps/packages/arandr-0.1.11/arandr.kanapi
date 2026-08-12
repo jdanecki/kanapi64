@@ -26,5 +26,20 @@ EXT=tar.gz
 
 . ../settings
 
+pkg_configure() {
+	echo "Nothing to do!"
+}
+
+pkg_build() {
+	echo "Nothing to do!"
+}
+
+pkg_install() {
+	mkdir -p ${PREFIX} &&
+	cp -v ${PACKAGE_SRCDIR}/arandr ${PREFIX} &&
+	cp -v ${PACKAGE_SRCDIR}/unxrandr ${PREFIX} &&
+	cp -r -v ${PACKAGE_SRCDIR}/screenlayout ${PREFIX} &&
+	${LN_SF} ${PREFIX}/arandr ${KANAPI_BIN}
+}
 #export LDFLAGS="${LDFLAGS} "
 #export CFLAGS="${CFLAGS} "
