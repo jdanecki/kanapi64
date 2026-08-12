@@ -26,7 +26,7 @@ BUILDTYPE=meson
 
 . ../settings
 
-MESON_FLAGS="-Dandroid=disabled -Dglycin=disabled -Dinstalled_tests=false -Dman=false -Dtests=false -Dbuiltin_loaders=none -Djpeg=enabled -Dgif=enabled -Dpng=enabled -Dtiff=enabled -Dintrospection=enabled"
+MESON_FLAGS="-Dandroid=disabled -Dglycin=disabled -Dinstalled_tests=false -Dman=false -Dtests=false -Dbuiltin_loaders=none -Djpeg=enabled -Dgif=enabled -Dpng=enabled -Dtiff=enabled"
 # pkg_configure() {
 #     if [ -d build ] ; then rm -r build; fi
 #     mkdir -p build

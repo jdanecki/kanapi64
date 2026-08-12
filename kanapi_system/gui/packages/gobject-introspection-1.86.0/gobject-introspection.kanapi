@@ -27,11 +27,16 @@ BUILDTYPE=meson
 
 . ../settings
 
-MESON_FLAGS="-Dtests=false"
+MESON_FLAGS="-Dtests=false -Dgir_dir_prefix=.."
 pkg_configure() {
 	pip3 install setuptools
 	pkg_configure_meson
 }
 
+pkg_install() {
+	pkg_install_meson &&
+	mv -v ${GIR_DIR}/* ${PREFIX}/share/gir-1.0 &&
+	pkg_install_all_common
+}
 #export LDFLAGS="${LDFLAGS} "
 #export CFLAGS="${CFLAGS} "

@@ -90,4 +90,7 @@ shared-mime-info:
 gobject-introspection:
 	@$(RUN_TARGET)
 
+glib-introspection:
+	@$(RUN_TARGET)
+
 endif

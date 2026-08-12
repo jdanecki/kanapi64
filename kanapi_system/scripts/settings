@@ -176,6 +176,8 @@ export PYTHON_SITE_PACKAGES_DIR=${KANAPI_BASE}/python-site-packages-${Python_ver
 echo "PYTHON_SITE_PACKAGES_DIR=${PYTHON_SITE_PACKAGES_DIR}"
 export CMAKE_PREFIX_PATH=$(find -L ${KANAPI_BASE} -mindepth 2 -maxdepth 4 -type d -name "cmake" 2>/dev/null | paste -sd: -)
 #echo "CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}"
+export GIR_DIR=${KANAPI_BASE}/gir-1.0
+echo "GIR_DIR"=$GIR_DIR
 
 if [ -d ${KANAPI_BASE}/libs ]
 then
@@ -989,8 +991,19 @@ pkg_install_pip_sitepacks()
   	done;
 }
 
+pkg_install_gir()
+{
+	mkdir -p ${GIR_DIR}
+	for i in ${PREFIX}/share/gir-1.0/*.gir
+	do
+		if [ -f $i ]; then
+			${LN_SF} $i ${GIR_DIR}
+		fi
+	done;
+}
+
 pkg_install_all_common() {
-	pkg_install_pc_all_only && pkg_install_libs && pkg_install_bin_all && pkg_install_sbin_all && pkg_install_aclocal && pkg_install_man && pkg_install_pam && pkg_install_dbus && pkg_install_pip_sitepacks
+	pkg_install_pc_all_only && pkg_install_libs && pkg_install_bin_all && pkg_install_sbin_all && pkg_install_aclocal && pkg_install_man && pkg_install_pam && pkg_install_dbus && pkg_install_pip_sitepacks && pkg_install_gir
 }
 
 pkg_install_all_local() {
@@ -1006,8 +1019,12 @@ pkg_install_all_cmake() {
   ninja install && pkg_install_all_common
 }
 
+pkg_install_meson() {
+  cd build && ninja install
+}
+
 pkg_install_all_meson() {
-  cd build && ninja install && pkg_install_all_common
+  pkg_install_meson && pkg_install_all_common
 }
 
 pkg_test() {
