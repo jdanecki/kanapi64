@@ -178,6 +178,8 @@ export CMAKE_PREFIX_PATH=$(find -L ${KANAPI_BASE} -mindepth 2 -maxdepth 4 -type 
 #echo "CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}"
 export GIR_DIR=${KANAPI_BASE}/gir-1.0
 echo "GIR_DIR"=$GIR_DIR
+export GIREPOSITORY_DIR=${KANAPI_BASE}/girepository-1.0
+echo "GIREPOSITORY_DIR"=${GIREPOSITORY_DIR}
 
 if [ -d ${KANAPI_BASE}/libs ]
 then
@@ -998,6 +1000,14 @@ pkg_install_gir()
 	do
 		if [ -f $i ]; then
 			${LN_SF} $i ${GIR_DIR}
+		fi
+	done;
+
+	mkdir -p ${GIREPOSITORY_DIR}
+	for i in ${PREFIX}/lib/girepository-1.0/*.typelib
+	do
+		if [ -f $i ]; then
+			${LN_SF} $i ${GIREPOSITORY_DIR}
 		fi
 	done;
 }

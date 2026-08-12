@@ -29,13 +29,23 @@ BUILDTYPE=meson
 
 MESON_FLAGS="-Dtests=false -Dgir_dir_prefix=.."
 pkg_configure() {
-	pip3 install setuptools
-	pkg_configure_meson
+	pip3 install setuptools &&
+	local_copy &&
+	patch -d gir < ../../../packages/${PACKAGE_NAME}-${VER}/girepodir.patch &&
+	meson setup --prefix $PREFIX build ${MESON_FLAGS}
+}
+
+pkg_build() {
+	cd build &&
+	pkg_build_meson
 }
 
 pkg_install() {
+	cd build &&
 	pkg_install_meson &&
 	mv -v ${GIR_DIR}/* ${PREFIX}/share/gir-1.0 &&
+	mkdir -p ${PREFIX}/lib/girepository-1.0 &&
+	mv -v ${GIREPOSITORY_DIR}/* ${PREFIX}/lib/girepository-1.0 &&
 	pkg_install_all_common
 }
 #export LDFLAGS="${LDFLAGS} "

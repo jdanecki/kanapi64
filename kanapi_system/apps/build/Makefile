@@ -561,4 +561,7 @@ apr:
 libdeflate:
 	@$(RUN_TARGET)
 
+arandr:
+	@$(RUN_TARGET)
+
 endif

@@ -11,12 +11,12 @@ gui: gtk3+ gtk3-libs qt
 
 gtk: gtk+ dconf gtk3+ dbus-glib
 
-qt: qt-everywhere-src
+qt: qt-everywhere-src qt-everywhere-opensource-src
 
 atk:
 	@$(RUN_TARGET)
 
-gdk-pixbuf: shared-mime-info gobject-introspection
+gdk-pixbuf: shared-mime-info gobject-introspection glib-introspection
 	@$(RUN_TARGET)
 
 librsvg: libcroco
@@ -39,7 +39,7 @@ dconf:
 gsettings-desktop-schemas:
 	@$(RUN_TARGET)
 
-gtk3+: gdk-pixbuf at-spi2-core adwaita-icon-theme gsettings-desktop-schemas
+gtk3+: gdk-pixbuf at-spi2-core adwaita-icon-theme gsettings-desktop-schemas pango-introspection gtk4
 # shared-mime-info (apps)
 	@$(RUN_TARGET)
 
@@ -91,6 +91,12 @@ gobject-introspection:
 	@$(RUN_TARGET)
 
 glib-introspection:
+	@$(RUN_TARGET)
+
+pango-introspection: harfbuzz-introspection
+	@$(RUN_TARGET)
+
+harfbuzz-introspection:
 	@$(RUN_TARGET)
 
 endif
