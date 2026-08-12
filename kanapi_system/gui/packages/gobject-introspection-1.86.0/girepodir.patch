@@ -5,7 +5,7 @@
  gir_files += [{'name': 'cairo', 'file': cairo_gir}]
  
 -typelibdir = join_paths(get_option('libdir'), 'girepository-1.0')
-+typelibdir = '/kanapi_0.13/packages/girepository-1.0'
++typelibdir = join_paths(get_option('libdir'), '../../girepository-1.0')
  installed_gir_files = []
  foreach gir: base_gir_files
    installed_gir_files += gir.get('file')

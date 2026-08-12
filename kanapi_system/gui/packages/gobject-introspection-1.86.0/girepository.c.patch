@@ -1,0 +1,11 @@
+--- girepository.c	2026-08-12 16:54:38.468713590 +0200
++++ girepository.c-new	2026-08-12 17:01:37.159380780 +0200
+@@ -224,7 +224,7 @@
+ 
+       libdir = GOBJECT_INTROSPECTION_LIBDIR;
+ 
+-      typelib_dir = g_build_filename (libdir, "girepository-1.0", NULL);
++      typelib_dir = g_build_filename (libdir, "../../girepository-1.0", NULL);
+ 
+       typelib_search_path = g_slist_prepend (typelib_search_path, typelib_dir);
+ 

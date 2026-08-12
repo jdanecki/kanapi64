@@ -39,7 +39,7 @@ dconf:
 gsettings-desktop-schemas:
 	@$(RUN_TARGET)
 
-gtk3+: gdk-pixbuf at-spi2-core adwaita-icon-theme gsettings-desktop-schemas pango-introspection gtk4
+gtk3+: gdk-pixbuf at-spi2-core adwaita-icon-theme gsettings-desktop-schemas pango-introspection
 # shared-mime-info (apps)
 	@$(RUN_TARGET)
 

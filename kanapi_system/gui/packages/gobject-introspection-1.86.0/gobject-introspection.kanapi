@@ -32,6 +32,7 @@ pkg_configure() {
 	pip3 install setuptools &&
 	local_copy &&
 	patch -d gir < ../../../packages/${PACKAGE_NAME}-${VER}/girepodir.patch &&
+	patch -d girepository < ../../../packages/${PACKAGE_NAME}-${VER}/girepository.c.patch &&
 	meson setup --prefix $PREFIX build ${MESON_FLAGS}
 }
 
@@ -40,13 +41,19 @@ pkg_build() {
 	pkg_build_meson
 }
 
+update_bashrc() {
+	echo "export GI_TYPELIB_PATH=${GIREPOSITORY_DIR}" >> ${HOME}/.bashrc
+}
+
 pkg_install() {
 	cd build &&
 	pkg_install_meson &&
 	mv -v ${GIR_DIR}/* ${PREFIX}/share/gir-1.0 &&
 	mkdir -p ${PREFIX}/lib/girepository-1.0 &&
 	mv -v ${GIREPOSITORY_DIR}/* ${PREFIX}/lib/girepository-1.0 &&
-	pkg_install_all_common
+	pkg_install_all_common &&
+	update_bashrc
 }
+
 #export LDFLAGS="${LDFLAGS} "
 #export CFLAGS="${CFLAGS} "

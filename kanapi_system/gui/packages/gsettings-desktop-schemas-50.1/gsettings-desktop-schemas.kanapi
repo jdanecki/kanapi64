@@ -35,9 +35,9 @@ update_bashrc() {
 	grep GSETTINGS_SCHEMA_DIR ${KANAPI_HOME}/.bashrc
 	if [ "$?" = "0" ]
 	then
-		 sed -i "s@gsettings-desktop-schemas-.*/share/@gsettings-desktop-schemas-${VER}/share/@" ${KANAPI_HOME}/.bashrc
+		 sed -i "s@gsettings-desktop-schemas-.*/share/@gsettings-desktop-schemas-${VER}/share/@" ${HOME}/.bashrc
 	else
-		echo "export GSETTINGS_SCHEMA_DIR=${PREFIX}/share/glib-2.0/schemas" >> ${KANAPI_HOME}/.bashrc
+		echo "export GSETTINGS_SCHEMA_DIR=${PREFIX}/share/glib-2.0/schemas" >> ${HOME}/.bashrc
 	fi
 }
 
