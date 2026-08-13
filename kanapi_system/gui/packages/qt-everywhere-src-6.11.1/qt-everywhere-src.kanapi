@@ -19,9 +19,12 @@
 
 PACKAGE_NAME=qt-everywhere-src
 VER=6.11.1
-URL="https://download.qt.io/official_releases/qt/6.10/6.10.1/single"
+URL="https://download.qt.io/official_releases/qt/${VER%.*}/${VER}/single"
 EXT=tar.xz
 #build depends on
+
+# NOTE: qdoc requires manual hacking with rules.ninja and cmake_install.cmake
+# See: https://wiki.qt.io/Building_Qt_Documentation#:~:text=From%20Qt%20version%205%2E11%2C%20libclang%2FLLVM%2Flibllvm%20is%20required%20to%20build%20QDoc%2E%20The%20following%20versions%20are%20required%20%28See%20also%20Installing%20Clang%20for%20QDoc%29%3A
 
 . ../settings
 

@@ -26,12 +26,31 @@ EXT=tar.xz
 . ../settings
 
 pkg_configure() {	
+	PACKAGE_SRCDIR="${KANAPI_BUILD_SRC}/qt-everywhere-src-${VER}"
+	local_copy
+	sed 's|const SizeType length;|SizeType length;|' -i qtlocation/src/3rdparty/mapbox-gl-native/deps/rapidjson/1.1.0/include/rapidjson/document.h
 	NEW_CFLAGS=`echo "${CFLAGS}" | sed "s/-fPIC//"`
-	export CFLAGS="${NEW_CFLAGS}"
-	${KANAPI_BUILD_SRC}/qt-everywhere-src-${VER}/configure --prefix=$PREFIX -v -opensource -confirm-license \
+	export CFLAGS="${NEW_CFLAGS} --include stdint.h -Wno-error"
+	export CXXFLAGS="$CFLAGS"
+	./configure --prefix=$PREFIX -v -opensource -confirm-license \
 	-qt-pcre -qt-zlib -qt-libpng \
 	-qt-libjpeg  -pkg-config -gui  \
 	-nomake examples -strip -no-pch -no-eglfs \
 	-no-directfb -no-linuxfb -qpa xcb -xcb -no-kms -xcb-xlib \
-	${LDFLAGS} ${CFLAGS}
+	-no-warnings-are-errors QMAKE_CXXFLAGS="'--include stdint.h' '-Wno-error'" \
+	-no-webengine-extensions -no-build-qtpdf -ccache
+}
+
+pkg_build() {
+	cd build
+	pkg_build_local;
+	pushd build/build/qtwebengine/src/3rdparty/gn/out/Release &&
+	${KANAPI_CXX_COMPILER} -O3 -fdata-sections -ffunction-sections -Wl,--gc-sections -Wl,-strip-all -Wl,--as-needed -lstdc++ -pthread -o gn -Wl,--start-group tools/gn/gn_main.o base.a gn_lib.a -Wl,--end-group -ldl &&
+	popd
+	pkg_build_local;
+}
+
+pkg_install() {
+	cd build
+	pkg_install_all_local
 }
