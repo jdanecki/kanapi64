@@ -8,7 +8,7 @@
 
 ## Build
 - [ ] wasi support in clang for firefox (???)
-- [ ] gtk+3 with gobject and introspection support.
+- [-] gtk+3 with gobject and introspection support.
 
 ## Publishing
 - [ ] Release KaNaPi 13 AND KaNaPi 12 as chroot (instead of docker) (sbs/bbs/cli)

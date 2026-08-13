@@ -1,0 +1,11 @@
+--- meson.build	2025-09-13 13:08:06.000000000 +0200
++++ meson.build-new	2026-08-12 16:24:42.287589881 +0200
+@@ -50,7 +50,7 @@
+ )
+ gir_files += [{'name': 'cairo', 'file': cairo_gir}]
+ 
+-typelibdir = join_paths(get_option('libdir'), 'girepository-1.0')
++typelibdir = join_paths(get_option('libdir'), '../../girepository-1.0')
+ installed_gir_files = []
+ foreach gir: base_gir_files
+   installed_gir_files += gir.get('file')
