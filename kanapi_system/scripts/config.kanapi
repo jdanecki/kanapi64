@@ -713,3 +713,4 @@ glib_introspection_ver=2.89.1
 pango_introspection_ver=1.58.0
 harfbuzz_introspection_ver=12.3.2
 arandr_ver=0.1.11
+qt5ct_ver=1.9

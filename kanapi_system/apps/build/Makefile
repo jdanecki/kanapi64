@@ -570,4 +570,7 @@ glow: go
 arandr:
 	@$(RUN_TARGET)
 
+qt5ct:
+	@$(RUN_TARGET)
+
 endif
