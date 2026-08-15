@@ -102,4 +102,10 @@ opusfile:
 pipewire:
 	@$(RUN_TARGET)
 
+libaom:
+	@$(RUN_TARGET)
+
+dav1d:
+	@$(RUN_TARGET)
+
 endif

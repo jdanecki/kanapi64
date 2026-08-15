@@ -30,10 +30,10 @@ pkg_configure() {
 	${PACKAGE_SRCDIR}/configure --prefix=$PREFIX \
 	--enable-libfreetype --enable-gnutls --disable-debug \
 	--disable-doc --enable-gpl --enable-shared \
-	--enable-vaapi --enable-libdrm
+	--enable-vaapi --enable-libdrm --enable-libdav1d --enable-libaom
 }
 
 pkg_install() {
-	pkg_install_pc_all && pkg_install_bin_all && pkg_install_libs
+	pkg_install_all
 }
 

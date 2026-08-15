@@ -160,7 +160,7 @@ x264:
 # nasm (cli)
 	@$(RUN_TARGET)
 
-ffmpeg: x264 x265
+ffmpeg: x264 x265 libaom dav1d
 	@$(RUN_TARGET)
 
 libva-intel-driver: libva
