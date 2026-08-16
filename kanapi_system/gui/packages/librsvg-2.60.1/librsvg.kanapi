@@ -27,7 +27,7 @@ EXT=tar.bz2
 pkg_configure() {
     if [ -d build ]; then rm -r build; fi
     mkdir -p build
-    meson setup --prefix $PREFIX build ${PACKAGE_SRCDIR} -Dintrospection=disabled \
+    meson setup --prefix $PREFIX build ${PACKAGE_SRCDIR} \
         -Ddocs=disabled -Dvala=disabled -Dtests=false 
 }
 

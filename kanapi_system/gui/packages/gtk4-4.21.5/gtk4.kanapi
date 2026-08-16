@@ -40,7 +40,7 @@ pkg_postprepare() {
 }
 
 pkg_configure() {
-  MESON_FLAGS="-Dvulkan=disabled -Dbuild-tests=false"
+  MESON_FLAGS="-Dvulkan=disabled -Dbuild-tests=false -Dmedia-gstreamer=disabled"
   pkg_configure_meson
 }
 

@@ -22,6 +22,7 @@ PACKAGE_NAME=xfce4-pulseaudio-plugin
 VER=0.5.1
 URL="https://archive.xfce.org/src/panel-plugins/xfce4-pulseaudio-plugin/0.5"
 EXT=tar.xz
+BUILDTYPE=meson
 #build depends on
 #LIB_DEPENDS=""
 
@@ -29,15 +30,3 @@ EXT=tar.xz
 
 #export LDFLAGS="${LDFLAGS} "
 #export CFLAGS="${CFLAGS} "
-
-pkg_configure() {
-  pkg_configure_meson
-}
-
-pkg_build() {
-  pkg_build_meson
-}
-
-pkg_install() {
-  pkg_install_all_meson
-}

@@ -22,23 +22,9 @@ PACKAGE_NAME=libwnck
 VER=43.3
 URL="https://gitlab.gnome.org/GNOME/libwnck/-/archive/43.3"
 EXT=tar.gz
-#build depends on
-#LIB_DEPENDS=""
+BUILDTYPE=meson
 
 . ../settings
 
 #export LDFLAGS="${LDFLAGS} "
 #export CFLAGS="${CFLAGS} "
-
-pkg_configure() {
-  MESON_FLAGS="-Dintrospection=disabled"
-  pkg_configure_meson
-}
-
-pkg_build() {
-  pkg_build_meson
-}
-
-pkg_install() {
-  meson install -C build && pkg_install_pc_lib_all_only && pkg_install_libs && pkg_install_bin_all
-}

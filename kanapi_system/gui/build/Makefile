@@ -72,7 +72,7 @@ gtkmm:
 gtk3-libs: gtkmm
 
 
-gtk4:
+gtk4: SDL2
 	@$(RUN_TARGET)
 
 xdg-desktop-portal: pipewire bubblewrap

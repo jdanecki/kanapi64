@@ -22,6 +22,7 @@ PACKAGE_NAME=xfce4-screenshooter
 VER=1.11.3
 URL="https://archive.xfce.org/src/apps/xfce4-screenshooter/1.11"
 EXT=tar.xz
+BUILDTYPE=meson
 #build depends on
 #LIB_DEPENDS=""
 
@@ -29,15 +30,3 @@ EXT=tar.xz
 
 #export LDFLAGS="${LDFLAGS} "
 #export CFLAGS="${CFLAGS} "
-
-pkg_configure() {
-  pkg_configure_meson
-}
-
-pkg_build() {
-  pkg_build_meson
-}
-
-pkg_install() {
-  pkg_install_all_meson
-}

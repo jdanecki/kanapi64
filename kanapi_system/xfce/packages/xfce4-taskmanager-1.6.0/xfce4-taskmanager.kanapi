@@ -22,6 +22,7 @@ PACKAGE_NAME=xfce4-taskmanager
 VER=1.6.0
 URL="https://archive.xfce.org/src/apps/xfce4-taskmanager/1.6"
 EXT=tar.xz
+BUILDTYPE=meson
 #build depends on
 #LIB_DEPENDS=""
 
@@ -29,15 +30,3 @@ EXT=tar.xz
 
 #export LDFLAGS="${LDFLAGS} "
 #export CFLAGS="${CFLAGS} "
-
-pkg_configure() {
-  pkg_configure_meson
-}
-
-pkg_build() {
-  pkg_build_meson
-}
-
-pkg_install() {
-  pkg_install_all_meson
-}

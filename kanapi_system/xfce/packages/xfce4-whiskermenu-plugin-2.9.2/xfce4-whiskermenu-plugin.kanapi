@@ -22,6 +22,7 @@ PACKAGE_NAME=xfce4-whiskermenu-plugin
 VER=2.9.2
 URL="https://archive.xfce.org/src/panel-plugins/xfce4-whiskermenu-plugin/2.9"
 EXT=tar.bz2
+BUILDTYPE=cmake
 #build depends on
 #LIB_DEPENDS=""
 
@@ -30,19 +31,4 @@ EXT=tar.bz2
 #export LDFLAGS="${LDFLAGS} "
 #export CFLAGS="${CFLAGS} "
 
-pkg_configure() {
-  CMAKE_FLAGS="-DENABLE_ACCOUNTS_SERVICE=OFF -DENABLE_GTK_LAYER_SHELL=OFF"
-  pkg_configure_cmake
-}
-
-pkg_build() {
-  pkg_build_cmake
-}
-
-pkg_install() {
-  ninja install && pkg_install_bin_all && pkg_install_libs
-}
-
-pkg_check() {
-  cmake ${PACKAGE_SRCDIR} -LAH
-}
+CMAKE_FLAGS="-DENABLE_ACCOUNTS_SERVICE=OFF -DENABLE_GTK_LAYER_SHELL=OFF"

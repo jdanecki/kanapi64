@@ -73,7 +73,7 @@ xfce4-screenshooter: xfwm4 xfce4-panel
 xfce4-taskmanager:
 	@$(RUN_TARGET)
 
-xfce4-terminal: # Requires vte from apps
+xfce4-terminal: vte
 	@$(RUN_TARGET)
 
 xfce4-appfinder:
