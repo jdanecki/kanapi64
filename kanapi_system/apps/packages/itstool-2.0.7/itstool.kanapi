@@ -36,6 +36,3 @@ pkg_postprepare() {
   # FIXME: use a python package dep
   pip3 install libxml2-python
 }
-pkg_install() {
-  pkg_install_all
-}

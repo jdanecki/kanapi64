@@ -31,7 +31,3 @@ EXT=tar.bz2
 #export CFLAGS="${CFLAGS} "
 
 CONFIG_FLAGS="--enable-install-npth-config"
-
-pkg_install() {
-  pkg_install_all
-}

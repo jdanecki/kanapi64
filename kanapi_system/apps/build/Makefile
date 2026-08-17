@@ -444,7 +444,7 @@ xmlsec1:
 firefox: # requires nodejs and rust
 	@$(RUN_TARGET)
 
-flatpak: libcap fuse libostree gpgme AppStream
+flatpak: libcap fuse libostree gpgme AppStream json-glib
 	@$(RUN_TARGET)
 
 libostree:
