@@ -25,6 +25,7 @@ EXT=tar.gz
 #build depends on
 #LIB_DEPENDS=""
 
+# needs manual patch for ffmpeg 9.0
 . ../settings
 
 export LDFLAGS="${LDFLAGS} -lm -lpthread -lstdc++"
@@ -40,7 +41,7 @@ pkg_postprepare() {
 }
 
 pkg_configure() {
-  MESON_FLAGS="-Dvulkan=disabled -Dbuild-tests=false -Dmedia-gstreamer=disabled"
+  MESON_FLAGS="-Dvulkan=disabled -Dbuild-tests=false"
   pkg_configure_meson
 }
 

@@ -13,5 +13,5 @@ KANAPI_BASE=${KANAPI_ROOT}/packages
 rm -r ${KANAPI_ROOT}/desktop
 mkdir -p ${KANAPI_ROOT}/desktop
 for f in $(find -L ${KANAPI_BASE} -name "*.desktop"); do
-  ln -s $f ${KANAPI_ROOT}/desktop/$(basename $f)
+  ln -sf $f ${KANAPI_ROOT}/desktop/$(basename $f)
 done

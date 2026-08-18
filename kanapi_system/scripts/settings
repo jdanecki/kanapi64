@@ -509,7 +509,7 @@ pkg_tar_bz2() {
 } 
 
 pkg_zip() {
-	 unzip ${KANAPI_BUILD_SRC}/${PACKAGE_FILENAME} -o -d ${KANAPI_BUILD_SRC}
+	 unzip -o ${KANAPI_BUILD_SRC}/${PACKAGE_FILENAME} -d ${KANAPI_BUILD_SRC}
 } 
 
 pkg_bz2() {

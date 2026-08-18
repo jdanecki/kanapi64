@@ -10,8 +10,23 @@ else
 fi
 KANAPI_BASE=${KANAPI_ROOT}/packages
 
-rm -r ${KANAPI_ROOT}/hicolor
-mkdir -p ${KANAPI_ROOT}/icons
-for d in $(find -L ${KANAPI_BASE} -name "hicolor"); do
-  cp -r $d ${KANAPI_ROOT}/icons
+echo "cleaning up"
+rm -rv ${KANAPI_ROOT}/hicolor
+mkdir -pv ${KANAPI_ROOT}/icons
+
+echo "creating links"
+for d in $(find -L ${KANAPI_BASE} -name "hicolor")
+do
+  echo "creating directories for $d"
+  for subdir in $(find "$d" -mindepth 1 -type d)
+  do
+    mkdir -vp "${KANAPI_ROOT}/icons/${subdir#$d/}"
+  done
+  
+  echo "creating files for $d"
+  for file in $(find "$d" -type f)
+  do
+    rel_path="${file#$d/}"
+    ln -svf "$file" "${KANAPI_ROOT}/icons/hicolor/$rel_path"
+  done
 done
