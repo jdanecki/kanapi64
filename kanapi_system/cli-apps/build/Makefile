@@ -78,4 +78,7 @@ nginx:
 pinentry:
 	@$(RUN_TARGET)
 
+parallel:
+	@$(RUN_TARGET)
+
 endif
