@@ -27,7 +27,7 @@ LIB_DEPENDS="ncursesw zlib sqlite3 openssl"
 . ../settings
 
 export CFLAGS="${CFLAGS} -I${KANAPI_BASE}/readline-${readline_ver}/include \
-	-I${KANAPI_BASE}/bzip2-${bzip2_ver}/include"
+	-I${KANAPI_BASE}/bzip2-${bzip2_ver}/include -Wno-error"
 export LDFLAGS="-L${KANAPI_BASE}/readline-${readline_ver}/lib \
 	-L${KANAPI_BASE}/bzip2-${bzip2_ver}/lib -lbz2 -lreadline -lpthread ${LDFLAGS} -lcrypt"
 export LIBS="${LDFLAGS}"
