@@ -17,3 +17,8 @@
 - [ ] ~Obsolete `pkg` or~ host new binary packages & fix `pkg`.
 
 ## Documentation - in case I get dementia
+
+## New issues
+- [ ] Check if `update_include` or `pkg_kanapi` is missing: alert the user and abort compilation.
+- [ ] /init script seems to be broken: missing /dev mount, wrong version, home missing /.
+- [ ] Add wifi scripts
