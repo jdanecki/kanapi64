@@ -29,7 +29,7 @@ EXT=tar.gz
 #export LDFLAGS="${LDFLAGS} "
 #export CFLAGS="${CFLAGS} "
 
-CONFIG_FLAGS="--enable-shared --enable-threads"
+CONFIG_FLAGS="--enable-shared --enable-threads --enable-single"
 
 pkg_repo() {
 	pkg_repo_url ${URL}/download.html

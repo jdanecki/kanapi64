@@ -573,4 +573,10 @@ arandr:
 qt5ct:
 	@$(RUN_TARGET)
 
+The-Powder-Toy:
+	@$(RUN_TARGET)
+
+jsoncpp:
+	@$(RUN_TARGET)
+
 endif
