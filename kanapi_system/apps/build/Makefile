@@ -573,7 +573,7 @@ arandr:
 qt5ct:
 	@$(RUN_TARGET)
 
-The-Powder-Toy:
+The-Powder-Toy: jsoncpp
 	@$(RUN_TARGET)
 
 jsoncpp:
