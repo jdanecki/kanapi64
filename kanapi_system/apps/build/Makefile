@@ -579,4 +579,7 @@ The-Powder-Toy: jsoncpp
 jsoncpp:
 	@$(RUN_TARGET)
 
+rofi:
+	@$(RUN_TARGET)
+
 endif
