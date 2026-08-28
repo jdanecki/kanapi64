@@ -1,0 +1,2 @@
+#!/bin/bash
+setsid bash -c 'shutdown_common; reboot -f' </dev/null >/restart.log 2>&1

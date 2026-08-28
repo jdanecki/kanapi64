@@ -1,0 +1,2 @@
+#!/bin/bash
+setsid bash -c 'shutdown_common; poweroff -f' </dev/null >/koniec.log 2>&1
