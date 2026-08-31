@@ -11,8 +11,8 @@ then
 	export LANG="C"
 fi
 
-#REPO_BASE=`git rev-parse --show-toplevel`
-REPO_BASE=/kanapi_build/kanapi
+REPO_BASE=`git rev-parse --show-toplevel`
+#REPO_BASE=/kanapi_build/kanapi
 KANAPI_VER=`cat ${REPO_BASE}/kanapi_system/scripts/KANAPI_VER`
 
 if [ "`id -u`" != "0" ]

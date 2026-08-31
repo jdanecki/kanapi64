@@ -19,5 +19,4 @@
 ## Documentation - in case I get dementia
 
 ## New issues
-- [ ] Check if `update_include` or `pkg_kanapi` is missing: alert the user and abort compilation.
 - [ ] Add wifi scripts
