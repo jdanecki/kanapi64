@@ -15,15 +15,6 @@ then
 	exit 1
 fi
 
-if [[ ! -f ${KANAPI_BIN}/update_include ]]
-then
-
-	echo "update_include is missing from ${KANAPI_BIN}"
-	echo "link it from ${REPO_BASE}/kanapi_system/scripts/update_include"
-	echo "aborting"
-	exit 1
-fi
-
 if [ "x$1" == "x" ]
 then
 	echo "package name missing!"

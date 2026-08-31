@@ -89,6 +89,9 @@ then
 	KANAPI_CXX_COMPILER=g++
 fi
 
+export UPDATE_INCLUDE="${REPO_BASE}/kanapi_system/scripts/update_include"
+##############################################################
+
 PACKAGE_VER=${PACKAGE_NAME}-${VER}
 PREFIX=${KANAPI_BASE}/${PACKAGE_VER}
 PACKAGE_SRCDIR=${KANAPI_BUILD_SRC}/${PACKAGE_VER}
@@ -664,9 +667,14 @@ pkg_update_include() {
 	then
 		if [ "${CI}" = "true" ]
 		then
-			update_include ${PREFIX} > /dev/null
+			${UPDATE_INCLUDE} ${PREFIX} > /dev/null
 		else
-			update_include ${PREFIX}
+			${UPDATE_INCLUDE} ${PREFIX}
+		fi
+		if [ $? != 0 ];
+		then
+			echo "failed ${UPDATE_INCLUDE}"
+			exit 1
 		fi
 	fi
 }
