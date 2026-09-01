@@ -17,6 +17,3 @@
 - [ ] ~Obsolete `pkg` or~ host new binary packages & fix `pkg`.
 
 ## Documentation - in case I get dementia
-
-## New issues
-- [ ] Add wifi scripts

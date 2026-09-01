@@ -1,7 +1,17 @@
 #!/bin/bash
 
-rm /kanapi_0.8/i686/packages/wpa_supplicant-2.6/run/wpa_supplicant/wlan0
-wpa_supplicant -B -Dwext -iwlan0 -c /kanapi_0.8/i686/packages/wpa_supplicant-2.6/etc/wifi.conf
-#sleep 1
-dhclient wlan0 -cf /kanapi_0.8/i686/packages/dhcp-4.3.5/etc/dhclient.conf
+if [[ -z "$1" ]];
+then
+	echo "USAGE:"
+	echo "wifi SSID PASSWORD"
+	exit 1
+fi
 
+killall wpa_supplicant
+killall dhclient
+
+# change wlan0 to your interface (which can be found by running `ip addr`), if it is different than wlan0.
+INTERFACE=wlp3s0
+# try -Dwext if nl80211 doesn't work
+wpa_supplicant -B -i${INTERFACE} -c <(wpa_passphrase $1 $2) &&
+dhclient ${INTERFACE} -v -cf /kanapi_0.13/packages/dhcp-4.4.3-P1/etc/dhclient.conf
