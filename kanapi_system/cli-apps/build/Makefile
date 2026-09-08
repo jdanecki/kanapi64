@@ -84,4 +84,7 @@ parallel:
 muon:
 	@$(RUN_TARGET)
 
+samurai:
+	@$(RUN_TARGET)
+
 endif
