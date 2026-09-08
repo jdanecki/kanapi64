@@ -81,4 +81,7 @@ pinentry:
 parallel:
 	@$(RUN_TARGET)
 
+muon:
+	@$(RUN_TARGET)
+
 endif
