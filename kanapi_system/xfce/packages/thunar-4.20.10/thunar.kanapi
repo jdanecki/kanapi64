@@ -27,5 +27,21 @@ EXT=tar.bz2
 
 . ../settings
 
+pkg_configure() {
+	local_copy
+	pushd thunar
+	patch < ../../../../../xfce/packages/${PACKAGE_NAME}-${VER}/norootwarning.patch
+	popd
+	./configure --prefix=$PREFIX ${CONFIG_FLAGS}
+}
+
+pkg_build() {
+	pkg_build_local
+}
+
+pkg_install() {
+	pkg_install_all_local
+}
+
 #export LDFLAGS="${LDFLAGS} "
 #export CFLAGS="${CFLAGS} "
