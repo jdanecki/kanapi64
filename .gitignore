@@ -15,3 +15,4 @@ kanapi_system/wayland/build
 kanapi_system/python/build
 kanapi_system/cli-apps/build
 kanapi_system/chroot/chroot*
+kanapi_system/xapp/build

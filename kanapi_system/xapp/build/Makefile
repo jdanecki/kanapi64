@@ -5,9 +5,12 @@ SCRIPTS_DIR:=$(REPO_BASE)/kanapi_system/scripts
 
 include $(SCRIPTS_DIR)/Makefile.common
 
-xapp: xcalc
+xapp: xcalc xeyes
 
 xcalc:
+	@$(RUN_TARGET)
+
+xeyes:
 	@$(RUN_TARGET)
 
 endif

@@ -26,7 +26,7 @@ x11-all: x11-lib wm xapp
 
 x11-lib: graphics x-support imlib2
 
-x11-manual: vtwm ratpoison oclock xcalc xclock xconsole xedit oneko xeyes \
+x11-manual: vtwm ratpoison oclock xcalc xclock xconsole xedit oneko \
 	xload xmag xman xlunch st x11perf xf86-video-s3 xf86-video-tseng
 
 x-support:  \
@@ -377,9 +377,6 @@ libXtst:
 	@$(RUN_TARGET)
 
 xdpyinfo: libXtst
-	@$(RUN_TARGET)
-
-xeyes:
 	@$(RUN_TARGET)
 
 xev: 
