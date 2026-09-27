@@ -38,6 +38,7 @@ pkg_build() {
 	pkg_build_make
 }
 
+MAKE_FLAGS="PREFIX=$PREFIX"
 pkg_install() {
 	cd build/src &&
 	pkg_install_all
