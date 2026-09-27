@@ -582,4 +582,7 @@ jsoncpp:
 rofi:
 	@$(RUN_TARGET)
 
+wireguard-tools:
+	@$(RUN_TARGET)
+
 endif
