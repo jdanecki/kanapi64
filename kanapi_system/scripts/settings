@@ -177,8 +177,6 @@ export PYTHON_DIR=${KANAPI_BASE}/Python-${Python_ver}
 echo "PYTHON_DIR=$PYTHON_DIR"
 export PYTHON_SITE_PACKAGES_DIR=${KANAPI_BASE}/python-site-packages-${Python_ver} # python sometimes breaks site-packages when changing version.
 echo "PYTHON_SITE_PACKAGES_DIR=${PYTHON_SITE_PACKAGES_DIR}"
-export CMAKE_PREFIX_PATH=$(find -L ${KANAPI_BASE} -mindepth 2 -maxdepth 4 -type d -name "cmake" 2>/dev/null | paste -sd: -)
-#echo "CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}"
 export GIR_DIR=${KANAPI_BASE}/gir-1.0
 echo "GIR_DIR"=$GIR_DIR
 export GIREPOSITORY_DIR=${KANAPI_BASE}/girepository-1.0
@@ -621,6 +619,8 @@ pkg_configure_meson() {
 }
 
 pkg_configure_cmake() {
+  export CMAKE_PREFIX_PATH=$(find -L ${KANAPI_BASE} -mindepth 2 -maxdepth 4 -type d -name "cmake" 2>/dev/null | paste -sd: -) &&
+  echo "CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}" &&
   cmake -G Ninja ${PACKAGE_SRCDIR} -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=${PREFIX} ${CMAKE_FLAGS}
 }
 
