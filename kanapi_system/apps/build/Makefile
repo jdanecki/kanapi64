@@ -585,4 +585,10 @@ rofi:
 wireguard-tools:
 	@$(RUN_TARGET)
 
+avahi: libdaemon
+	@$(RUN_TARGET)
+
+libdaemon:
+	@$(RUN_TARGET)
+
 endif
