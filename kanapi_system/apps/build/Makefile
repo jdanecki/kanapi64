@@ -591,4 +591,7 @@ avahi: libdaemon
 libdaemon:
 	@$(RUN_TARGET)
 
+sane-backends:
+	@$(RUN_TARGET)
+
 endif
