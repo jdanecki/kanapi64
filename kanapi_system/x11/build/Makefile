@@ -26,7 +26,7 @@ x11-all: x11-lib wm xapp
 
 x11-lib: graphics x-support imlib2
 
-x11-manual: vtwm ratpoison oclock xcalc xclock xconsole xedit oneko \
+x11-manual: vtwm ratpoison oclock xcalc xclock xconsole xedit \
 	xload xmag xman xlunch st x11perf xf86-video-s3 xf86-video-tseng
 
 x-support:  \
@@ -365,9 +365,6 @@ xorg-cf-files:
 	@$(RUN_TARGET)
 
 imake: xorg-cf-files
-	@$(RUN_TARGET)
-
-oneko: imake
 	@$(RUN_TARGET)
 
 xdriinfo:

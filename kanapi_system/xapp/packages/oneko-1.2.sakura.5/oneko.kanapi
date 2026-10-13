@@ -22,24 +22,23 @@ VER=1.2.sakura.5
 URL="http://www.daidouji.com/oneko/distfiles"
 EXT=tar.gz
 #build depends on
+LIB_DEPENDS="xext x11"
 . ../settings
 
 pkg_configure() {
 	local_copy
-	imake -I${KANAPI_BASE}/xorg-cf-files-${xorg_cf_files_ver}/lib/X11/config \
-		-DBinDir=${PREFIX}/bin
-#	xmkmf
 }
 
 pkg_build() {
-	cd build
-	${MAKE} INCLUDES="`pkg-config --cflags x11 xext`" \
-		LOCAL_LDFLAGS="`pkg-config --libs x11 xext xcb xau`" 
+	cd build &&
+	gcc oneko.c -O2 \
+		$CFLAGS $LDFLAGS \
+                -DSHAPE -o oneko -std=c89 -D_DEFAULT_SOURCE
 }
 
 pkg_install() {
-	cd build
-	pkg_install_make
+	mkdir -p ${PREFIX}/bin &&
+	cp build/oneko ${PREFIX}/bin &&
 	pkg_install_bin_all
 }
 

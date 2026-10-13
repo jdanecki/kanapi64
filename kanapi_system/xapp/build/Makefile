@@ -13,4 +13,7 @@ xcalc:
 xeyes:
 	@$(RUN_TARGET)
 
+oneko:
+	@$(RUN_TARGET)
+
 endif
