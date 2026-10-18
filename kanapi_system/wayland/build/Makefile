@@ -18,16 +18,16 @@ wayland-protocols:
 
 xwayland: xserver-xwayland
 
-xserver-xwayland:
+xserver-xwayland: pixman
 	@$(RUN_TARGET)
 
 seatd:
 	@$(RUN_TARGET)
 
-sway: wlroots
+sway: wlroots json-c
 	@$(RUN_TARGET)
 
-swayfx: wlroots scenefx
+swayfx: wlroots scenefx json-c
 	@$(RUN_TARGET)
 
 scenefx:

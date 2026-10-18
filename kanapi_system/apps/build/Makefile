@@ -594,4 +594,7 @@ libdaemon:
 sane-backends:
 	@$(RUN_TARGET)
 
+json-c:
+	@$(RUN_TARGET)
+
 endif

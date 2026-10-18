@@ -22,22 +22,11 @@ PACKAGE_NAME=wlroots
 VER=0.19.2
 URL="https://gitlab.freedesktop.org/wlroots/wlroots/-/releases/${VER}/downloads"
 EXT=tar.gz
+BUILDTYPE=meson
 #build depends on
 #LIB_DEPENDS=""
 
 . ../settings
 
 #export LDFLAGS="${LDFLAGS} "
-#export CFLAGS="${CFLAGS} "
-
-pkg_configure() {
-  pkg_configure_meson
-}
-
-pkg_build() {
-  pkg_build_meson
-}
-
-pkg_install() {
-  pkg_install_all_meson
-}
+export CFLAGS="${CFLAGS} -Wno-error"
