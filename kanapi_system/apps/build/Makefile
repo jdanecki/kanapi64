@@ -597,4 +597,7 @@ sane-backends:
 json-c:
 	@$(RUN_TARGET)
 
+libsecret:
+	@$(RUN_TARGET)
+
 endif
