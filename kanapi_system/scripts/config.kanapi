@@ -728,3 +728,4 @@ libdaemon_ver=0.14
 sane_backends_ver=1.4.0
 json_c_ver=0.19
 libsecret_ver=0.21.8.2
+wl_clipboard_ver=2.3.0

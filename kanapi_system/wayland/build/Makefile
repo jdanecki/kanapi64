@@ -42,4 +42,7 @@ swaybg:
 mangowc: wlroots scenefx
 	@$(RUN_TARGET)
 
+wl-clipboard:
+	@$(RUN_TARGET)
+
 endif
