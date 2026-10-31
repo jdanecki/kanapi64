@@ -338,7 +338,7 @@ fuse:
 pi-sswd-mngr:
 	@$(RUN_TARGET)
 
-luanti: openal-soft
+luanti: openal-soft libzip
 # pango (x11)
 	@$(RUN_TARGET)
 
@@ -598,6 +598,9 @@ json-c:
 	@$(RUN_TARGET)
 
 libsecret:
+	@$(RUN_TARGET)
+
+libzip:
 	@$(RUN_TARGET)
 
 endif
