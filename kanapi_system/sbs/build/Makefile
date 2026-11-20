@@ -27,7 +27,7 @@ mpc: mpfr
 binutils: mpc
 	@$(RUN_TARGET)
 
-gcc: glibc binutils
+gcc: glibc binutils zstd
 	@$(RUN_TARGET)
 
 zlib:
@@ -36,7 +36,7 @@ zlib:
 libffi:
 	@$(RUN_TARGET)
 
-glib: libffi zlib pcre2 zstd
+glib: libffi pcre2
 	@$(RUN_TARGET)
 
 pkg-config: glib
@@ -45,7 +45,7 @@ pkg-config: glib
 xz:
 	@$(RUN_TARGET)
 
-file: xz
+file: xz zlib
 	@$(RUN_TARGET)
 
 busybox:
@@ -60,13 +60,13 @@ make:
 openssl: 
 	@$(RUN_TARGET)
 
-libassuan:
+libassuan: libgpg-error
 	@$(RUN_TARGET)
 
-libgpg-error: libassuan
+libgpg-error:
 	@$(RUN_TARGET)
 
-libgcrypt: libgpg-error
+libgcrypt: libassuan
 	@$(RUN_TARGET)
 
 libssh2: libgcrypt

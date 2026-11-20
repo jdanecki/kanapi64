@@ -6,9 +6,11 @@ SCRIPTS_DIR=/kanapi_build/kanapi/kanapi_system/scripts
 include $(SCRIPTS_DIR)/Makefile.common
 
 bbs: bash-completion m4 perl autoconf automake libtool bison sed gettext ncurses readline gawk cmake ccache \
-	flex attr acl libarchive e2fsprogs git coreutils diffutils Python ninja tar findutils patch slang util-linux less openssh mtools which unzip meson
+	flex attr acl libarchive e2fsprogs git coreutils diffutils util-linux Python ninja tar findutils patch slang \
+	less openssh mtools which unzip meson
 
 ccache:
+	#xxhash from cli
 	@$(RUN_TARGET)
 
 bash-completion:
@@ -17,7 +19,7 @@ bash-completion:
 m4:
 	@$(RUN_TARGET)
 
-perl:
+perl: libxcrypt
 	@$(RUN_TARGET)
 
 autoconf:
@@ -32,10 +34,10 @@ grep:
 libtool: grep
 	@$(RUN_TARGET)
 
-bison:	
+bison: gettext
 	@$(RUN_TARGET)
 
-sed:	
+sed: attr
 	@$(RUN_TARGET)
 
 gettext:
@@ -63,6 +65,7 @@ acl:
 	@$(RUN_TARGET)
 
 libarchive:
+	#lz4 from cli
 	@$(RUN_TARGET)
 
 e2fsprogs:
@@ -90,6 +93,7 @@ libxcrypt:
 	@$(RUN_TARGET)
 
 Python: sqlite-autoconf bzip2 libxcrypt
+	#gdbm from cli
 	@$(RUN_TARGET)
 
 re2c:

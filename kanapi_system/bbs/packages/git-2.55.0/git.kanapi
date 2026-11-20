@@ -40,7 +40,8 @@ pkg_configure() {
 }
 
 pkg_build() {
-	pkg_build_local
+	cd build
+	${MAKE} -j ${MAKE_JOBS} MAKEINFO=true ${MAKE_FLAGS} NO_GETTEXT=YesPlease
 }
 
 pkg_install() {

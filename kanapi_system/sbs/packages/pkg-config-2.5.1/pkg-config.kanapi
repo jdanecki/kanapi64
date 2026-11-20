@@ -86,5 +86,7 @@ pkg_check() {
 	done
 	autoconf --version
 	automake --version
+    libtool --version
+    echo $PATH
 
 }

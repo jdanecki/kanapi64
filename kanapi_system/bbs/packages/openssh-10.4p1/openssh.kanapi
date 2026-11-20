@@ -1,6 +1,6 @@
 #!/bin/bash
 #
-# Copyright (c) 2012-2025 Jacek Danecki <jacek.m.danecki@gmail.com>
+# Copyright (c) 2012-2026 Jacek Danecki <jacek.m.danecki@gmail.com>
 # Copyright (c) 2022-2026 Piotr Danecki <piotr.a.danecki@gmail.com>
 #
 # This file is part of KaNaPi project
@@ -20,7 +20,8 @@
 
 PACKAGE_NAME=openssh
 VER=10.4p1
-URL="http://ftp.icm.edu.pl/pub/OpenBSD/OpenSSH/portable"
+#URL="http://ftp.icm.edu.pl/pub/OpenBSD/OpenSSH/portable"
+URL="https://ftp.psnc.pl/pub/OpenBSD/OpenSSH/portable"
 EXT=tar.gz
 
 LIB_DEPENDS="zlib openssl"

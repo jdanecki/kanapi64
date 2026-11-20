@@ -79,6 +79,7 @@ then
 fi
 
 export PATH=${KANAPI_BIN}:${PATH}
+#export PATH=${KANAPI_BIN}
 
 if [ -z "${KANAPI_C_COMPILER}" ]
 then 
