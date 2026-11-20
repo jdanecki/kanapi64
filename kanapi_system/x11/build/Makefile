@@ -619,4 +619,7 @@ libglvnd:
 libepoxy:
 	@$(RUN_TARGET)
 
+dwm:
+	@$(RUN_TARGET)
+
 endif
