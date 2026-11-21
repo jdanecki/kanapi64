@@ -31,6 +31,8 @@ export CFLAGS="${CFLAGS} ${GPG_ERROR_CFLAGS} ${LIBGCRYPT_CFLAGS}"
 export LDFLAGS="${LDFLAGS} ${GPG_ERROR_LDFLAGS} ${LIBGCRYPT_LDFLAGS}"
 export NO_INSTALL_HARDLINKS=1
 
+. "$HOME/.cargo/env"
+
 pkg_configure() {
 	local_copy
 	PERL=${KANAPI_BASE}/perl-${perl_ver}/bin/perl
@@ -45,7 +47,9 @@ pkg_build() {
 }
 
 pkg_install() {
-	pkg_install_all_local
+	cd build
+	mkdir -p ${DESTDIR}/${PREFIX}
+	${MAKE} -j ${MAKE_JOBS} install MAKEINFO=true ${MAKE_FLAGS} NO_GETTEXT=YesPlease &&  pkg_install_all_common
 }
 
 pkg_check() {
