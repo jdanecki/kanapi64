@@ -22,11 +22,11 @@ docker: docker-ce
 
 boot: grub linux linux-firmware
 
-cli-lib: pci_ids libusb libdrm libev libevdev cacert sound babl \
+cli-lib: pci_ids libusb libdrm libev libevdev babl \
 	gnutls lua
 
 disabled: ntfs-3g_ntfsprogs nfs iotop wget enet Hermes  \
-	sox udev vala  db mdadm
+	sox udev vala  db mdadm cacert
 
 linux:
 	@$(RUN_TARGET)
