@@ -31,5 +31,6 @@ BUILDTYPE=meson
 #export CFLAGS="${CFLAGS} "
 
 pkg_postprepare() {
+    mkdir -p ${PACKAGE_SRCDIR}
 	cp -r ${KANAPI_BUILD_SRC}/libglvnd-v${VER}-faa23f21fc677af5792825dc30cb1ccef4bf33a6/* ${PACKAGE_SRCDIR}
 }

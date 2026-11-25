@@ -41,15 +41,14 @@ pkg_configure() {
 	--with-perl=${PERL} --without-tcltk
 }
 
+MAKE_FLAGS=NO_GETTEXT=YesPlease
+
 pkg_build() {
-	cd build
-	${MAKE} -j ${MAKE_JOBS} MAKEINFO=true ${MAKE_FLAGS} NO_GETTEXT=YesPlease
+	pkg_build_local
 }
 
 pkg_install() {
-	cd build
-	mkdir -p ${DESTDIR}/${PREFIX}
-	${MAKE} -j ${MAKE_JOBS} install MAKEINFO=true ${MAKE_FLAGS} NO_GETTEXT=YesPlease &&  pkg_install_all_common
+    pkg_install_all_local
 }
 
 pkg_check() {

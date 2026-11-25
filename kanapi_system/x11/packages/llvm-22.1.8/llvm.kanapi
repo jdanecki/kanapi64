@@ -41,12 +41,20 @@ pkg_postprepare() {
 pkg_configure() {
   cmake -G Ninja ${PACKAGE_SRCDIR}/${PACKAGE_NAME} -DCMAKE_INSTALL_PREFIX=${PREFIX} -DCMAKE_C_COMPILER="${KANAPI_C_COMPILER}" \
     -DCMAKE_CXX_COMPILER="${KANAPI_CXX_COMPILER}" -DCMAKE_BUILD_TYPE=Release -DBUILD_SHARED_LIBS=ON \
-    -DLLVM_TARGETS_TO_BUILD="X86" \
+    -DLLVM_TARGETS_TO_BUILD="X86;AMDGPU" \
     -DLLVM_ENABLE_ZLIB=OFF -DLLVM_INCLUDE_DOCS=OFF -DLLVM_INCLUDE_EXAMPLES=OFF \
     -DLLVM_INCLUDE_TESTS=OFF -DLLVM_INCLUDE_TOOLS=ON -DLLVM_INCLUDE_UTILS=ON \
-    -DLLVM_TOOL_LIBCLC_BUILD=ON -DLIBCLC_TARGETS_TO_BUILD="spirv-mesa3d-;spirv64-mesa3d-" \
-    -DLLVM_ENABLE_PROJECTS="clang;libclc;clang-tools-extra" \
+    -DLLVM_TOOL_LIBCLC_BUILD=ON -DLLVM_ENABLE_PROJECTS="clang;libclc;clang-tools-extra" \
+    -DLIBCLC_TARGETS_TO_BUILD="spirv-mesa3d-;spirv64-mesa3d-" \
     -DCMAKE_EXE_LINKER_FLAGS="-ldl -Wl,-rpath-link,${KANAPI_BASE}/gcc-${gcc_ver}/lib64"
+
+#step 1 - llvm without spirv
+#step 2 - build spirv with llvm
+#step 3 - rebuild llvm with spirv
+  #  -DLLVM_TARGETS_TO_BUILD="X86" \
+  #-DLIBCLC_TARGETS_TO_BUILD="spirv-mesa3d-;spirv64-mesa3d-"
+  #-DLLVM_ENABLE_PROJECTS="clang;libclc;clang-tools-extra" \
+
 }
 
 pkg_build() {

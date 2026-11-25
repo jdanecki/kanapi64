@@ -45,5 +45,6 @@ pkg_build() {
 
 pkg_install() {
 	pkg_install_all_local
+#TODO: link lm-sensors-VER/include/sensors to /usr/include
 }
 

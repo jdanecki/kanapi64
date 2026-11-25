@@ -34,11 +34,17 @@ pkg_configure() {
     if [ -d build ] ; then rm -r build; fi &&
     mkdir -p build &&
     meson setup --prefix $PREFIX build ${PACKAGE_SRCDIR}  \
-    -Dplatforms=x11 -Dgallium-drivers=crocus,i915,iris,zink -Dvulkan-drivers=intel \
-    -Dgallium-rusticl=false -Dcpp_rtti=false -Damd-use-llvm=false \
+    -Dplatforms=x11 -Dgallium-drivers=crocus,i915,iris,zink,radeonsi -Dvulkan-drivers=intel,amd \
+    -Dgallium-rusticl=false -Dcpp_rtti=false -Dllvm=enabled \
     -Dandroid-libbacktrace=disabled -Dandroid-libperfetto=disabled -Dandroid-strict=false \
+    -Degl=enabled -Dgbm=enabled \
     -Dgallium-d3d12-graphics=disabled -Dgallium-d3d12-video=disabled \
-    -Dmicrosoft-clc=disabled -Db_ndebug=true -Ddebug=false -Dbuildtype=release
+    -Dmicrosoft-clc=disabled -Db_ndebug=true -Ddebug=false -Dbuildtype=release 
+
+# for video accel
+#    -Dvideo-codecs=all -Dgallium-va=enabled -Dgallium-vdpau=enabled
+    
+#    -Dplatforms=x11 -Dgallium-drivers=crocus,i915,iris,zink -Dvulkan-drivers=intel \
 }
 
 pkg_install() {
