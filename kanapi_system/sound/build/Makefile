@@ -37,6 +37,7 @@ jack2: libsndfile libsamplerate # Does not compile due to a dependence of long-d
 	@$(RUN_TARGET)
 
 pulseaudio: libsndfile intltool
+	#needs dbus from gui
 	@$(RUN_TARGET)
 
 libvorbis: libogg

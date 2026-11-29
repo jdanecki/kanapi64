@@ -26,3 +26,7 @@ EXT=tar.xz
 . ../settings
 
 CONFIG_FLAGS="--without-selinux --disable-nls"
+
+pkg_check() {
+    echo PATH=$PATH
+}

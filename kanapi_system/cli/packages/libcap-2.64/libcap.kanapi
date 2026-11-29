@@ -47,5 +47,5 @@ pkg_install() {
     pkg_update_include	
 	pkg_install_pc_all_only
     pkg_install_libs
+# TODO: add link /usr/include/sys/capability.h
 }
-

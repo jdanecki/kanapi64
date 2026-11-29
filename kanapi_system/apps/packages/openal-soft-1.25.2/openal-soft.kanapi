@@ -26,6 +26,8 @@ BUILDTYPE=cmake
 #build depends on
 #LIB_DEPENDS=""
 
+export CMAKE_FLAGS="-DCMAKE_EXE_LINKER_FLAGS=-lm"
+
 . ../settings
 
 pkg_download() {
@@ -33,4 +35,4 @@ pkg_download() {
 	pkg_curl
 }
 
-#CMAKE_FLAGS="-lstdc++"
+#CMAKE_FLAGS="-lstdc++ -lm"

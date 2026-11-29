@@ -22,11 +22,11 @@ docker: docker-ce
 
 boot: grub linux linux-firmware
 
-cli-lib: pci_ids libusb libdrm libev libevdev cacert sound babl \
+cli-lib: pci_ids libusb libdrm libev libevdev babl \
 	gnutls lua
 
-disabled: ntfs-3g_ntfsprogs nfs iotop wget enet Hermes libdrm \
-	sox udev vala ctags db mdadm
+disabled: ntfs-3g_ntfsprogs nfs iotop wget enet Hermes  \
+	sox udev vala  db mdadm cacert
 
 linux:
 	@$(RUN_TARGET)
@@ -40,7 +40,7 @@ rtl8188eu:
 patchelf:
 	@$(RUN_TARGET)
 
-vim:
+vim: libxml2
 	@$(RUN_TARGET)
 
 bc: ed
@@ -379,9 +379,11 @@ svgalib:
 	@$(RUN_TARGET)
 
 xxHash:
+	#move to bbs
 	@$(RUN_TARGET)
 
 lz4:
+	#move to bbs
 	@$(RUN_TARGET)
 
 zsh:

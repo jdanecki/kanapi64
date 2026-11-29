@@ -36,14 +36,20 @@ pkg_configure() {
 }
 
 pkg_build() {
-  ${MAKE} -C build/libcap -j ${MAKE_JOBS} MAKEINFO=true
+  ${MAKE} -C build/libcap -j ${MAKE_JOBS} MAKEINFO=true prefix=${PREFIX} lib="lib"
 }
 
 pkg_install() {
+#    cd build/libcap; make  libcap.pc lib="lib" prefix=${PREFIX}
   mkdir -p ${PREFIX}/lib/pkgconfig
   cp -arv build/libcap/include ${PREFIX}
   cp -v build/libcap/libcap* ${PREFIX}/lib
   cp -v build/libcap/libpsx* ${PREFIX}/lib
   cp -v build/libcap/libcap.pc ${PREFIX}/lib/pkgconfig
   pkg_install_all_common
+}
+
+pkg_check() {
+    echo "PREFIX=${PREFIX}"
+    echo "LIBDIR=${LIBDIR}"
 }

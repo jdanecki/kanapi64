@@ -603,4 +603,23 @@ libsecret:
 libzip:
 	@$(RUN_TARGET)
 
+# build after cups to make it actually function
+cups-filters: libcupsfilters libppd
+	@$(RUN_TARGET)
+
+libcupsfilters: lcms2 qpdf poppler
+	@$(RUN_TARGET)
+
+lcms2:
+	@$(RUN_TARGET)
+
+pdfio:
+	@$(RUN_TARGET)
+
+libppd:
+	@$(RUN_TARGET)
+
+qpdf:
+	@$(RUN_TARGET)
+
 endif

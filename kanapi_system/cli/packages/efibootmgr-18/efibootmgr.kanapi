@@ -28,7 +28,7 @@ LIB_DEPENDS="efivar popt"
 . ../settings
 
 #export LDFLAGS="${LDFLAGS} "
-#export CFLAGS="${CFLAGS} "
+export CFLAGS="${CFLAGS} -I`${PKG_CONFIG} --variable=includedir efivar`"
 
 export prefix=${PREFIX}
 export EFIDIR=kanapi

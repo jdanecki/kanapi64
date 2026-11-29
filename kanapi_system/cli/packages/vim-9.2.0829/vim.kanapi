@@ -36,7 +36,7 @@ pkg_download() {
     pkg_curl
 } 
 
-CONFIG_FLAGS="--without-x --enable-gui=no --disable-selinux"
+CONFIG_FLAGS="--without-x --enable-gui=no --disable-selinux --disable-canberra"
 pkg_configure() {
 	pkg_configure_local
 }
