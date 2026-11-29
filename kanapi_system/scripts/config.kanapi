@@ -730,3 +730,4 @@ json_c_ver=0.19
 libsecret_ver=0.21.8.2
 wl_clipboard_ver=2.3.0
 libzip_ver=1.12.1
+distcc_ver=3.4
