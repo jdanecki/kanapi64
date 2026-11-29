@@ -452,4 +452,7 @@ distcc:
 nload:
 	@$(RUN_TARGET)
 
+iperf:
+	@$(RUN_TARGET)
+
 endif
