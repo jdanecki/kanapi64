@@ -449,4 +449,7 @@ grub: efibootmgr dosfstools
 distcc:
 	@$(RUN_TARGET)
 
+nload:
+	@$(RUN_TARGET)
+
 endif
