@@ -14,6 +14,7 @@ then
 	echo "aborting"
 	exit 1
 fi
+export PATH="${KANAPI_BIN}:$PATH"
 
 if [ "x$1" == "x" ]
 then

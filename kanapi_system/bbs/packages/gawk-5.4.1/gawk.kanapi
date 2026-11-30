@@ -24,9 +24,12 @@ URL="GNU"
 EXT=tar.xz
 #build depends on
 
-LIB_DEPENDS="ncursesw"
+LIB_DEPENDS="ncursesw tinfow"
 
 . ../settings
+
+#hack for linux mint
+export AWK=/usr/bin/mawk
 
 export LDFLAGS="-L${KANAPI_BASE}/readline-${readline_ver}/lib -lreadline ${LDFLAGS}"
 
@@ -34,4 +37,6 @@ CONFIG_FLAGS="--with-readline=${KANAPI_BASE}/readline-${readline_ver} --disable-
 
 pkg_check() {
 	echo "LDFLAGS=${LDFLAGS}"
+	which gawk
+	/usr/bin/ldd `which gawk`
 }

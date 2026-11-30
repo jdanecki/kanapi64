@@ -30,7 +30,7 @@ pkg_configure() {
 	export LDFLAGS="${LDFLAGS} -fPIC"
 	if [ ! -d ${PKG_CONFIG} ] ; then  mkdir -p ${PREFIX}/lib/pkgconfig ; fi
 	${PACKAGE_SRCDIR}/configure --prefix=$PREFIX --enable-pc-files=yes --with-pkg-config-libdir=${PREFIX}/lib/pkgconfig \
-  	--with-shared --enable-termcap --with-termpath=${PREFIX}/etc/termcap --without-{debug,ada,tests}
+  	--with-shared --enable-termcap --with-termpath=${PREFIX}/etc/termcap --without-{debug,ada,tests} --with-termlib
 }
 
 pkg_install() {
