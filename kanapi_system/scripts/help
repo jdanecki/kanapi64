@@ -3,17 +3,21 @@
 # $1 - package name
 # $2 - verbose|ci
 
-REPO_BASE=`git rev-parse --show-toplevel`
-KANAPI_VER=`cat ${REPO_BASE}/kanapi_system/scripts/KANAPI_VER`
-KANAPI_BIN="/kanapi_${KANAPI_VER}/bin"
-
-if [[ ! -f ${KANAPI_BIN}/pkg_kanapi ]]
+if command -v git >/dev/null 2>&1
 then
-	echo "pkg_kanapi is missing from ${KANAPI_BIN}"
-	echo "link it from ${REPO_BASE}/kanapi_system/scripts/pkg_kanapi"
-	echo "aborting"
-	exit 1
+	REPO_BASE=`git rev-parse --show-toplevel`
+	KANAPI_VER=`cat ${REPO_BASE}/kanapi_system/scripts/KANAPI_VER`
+	KANAPI_BIN="/kanapi_${KANAPI_VER}/bin"
+
+	if [[ ! -f ${KANAPI_BIN}/pkg_kanapi ]]
+	then
+		echo "pkg_kanapi is missing from ${KANAPI_BIN}"
+		echo "link it from ${REPO_BASE}/kanapi_system/scripts/pkg_kanapi"
+		echo "aborting"
+		exit 1
+	fi
 fi
+
 export PATH="${KANAPI_BIN}:$PATH"
 
 if [ "x$1" == "x" ]

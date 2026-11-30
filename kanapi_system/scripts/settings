@@ -11,8 +11,13 @@ then
 	export LANG="C"
 fi
 
-REPO_BASE=`git rev-parse --show-toplevel`
-#REPO_BASE=/kanapi_build/kanapi
+if command -v git >/dev/null 2>&1
+then
+	REPO_BASE=`git rev-parse --show-toplevel`
+else
+	REPO_BASE=/kanapi_build/kanapi
+fi
+
 KANAPI_VER=`cat ${REPO_BASE}/kanapi_system/scripts/KANAPI_VER`
 
 if [ "`id -u`" != "0" ]
@@ -884,6 +889,10 @@ pkg_install_usr_sbin_all() {
 }
 
 pkg_strip_libraries() {
+	if [[ ! -z "${DESTDIR}" ]];
+	then
+		return 0
+	fi
 	if [ "${STRIP_LIBRARIES}" = "1" ]
 	then
 		for b in ${PREFIX}/lib/lib* ${PREFIX}/lib64/lib*

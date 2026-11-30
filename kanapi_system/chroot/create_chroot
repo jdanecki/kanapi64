@@ -21,6 +21,7 @@ export KANAPI_DESTDIR=${CHROOT_DIR}
 
 . ${KANAPI_SCRIPTS_DIR}/settings
 
+
 set -e          # exit on error
 set -u          # use of unset variables as error
 set -o pipefail # if anything fails in a pipe chain, the full command errors out
@@ -201,3 +202,5 @@ ln -sf /kanapi_build/kanapi/kanapi_system/scripts/pkg_dev ${CHROOT_KANAPI_BIN}
 ln -sf /kanapi_build/kanapi/kanapi_system/scripts/update_include ${CHROOT_KANAPI_BIN}
 export KANAPI_ROOT=${CHROOT_DIR}
 ${KANAPI_SCRIPTS_DIR}/create_rootfs
+ln -sf ${LIBC_PREFIX}/lib/ld-linux-x86-64.so.2 ${CHROOT_KANAPI_DIR}/packages/libs
+
