@@ -40,7 +40,7 @@ BUILDTYPE=meson
 
 CFLAGS="${CFLAGS} -lm"
 LDFLAGS="${LDFLAGS} -lm"
-export MESON_FLAGS="-Dtests=false -Dselinux=disabled"
+export MESON_FLAGS="-Dtests=false -Dselinux=disabled -Dlibdir=lib"
 export SSL_CERT_FILE="${KANAPI_BASE}/curl-${curl_ver}/etc/ca-bundle.crt"
 # pkg_configure() {
 #     mkdir build 
