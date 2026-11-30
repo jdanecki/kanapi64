@@ -29,7 +29,10 @@ LIB_DEPENDS="ncursesw tinfow"
 . ../settings
 
 #hack for linux mint
-export AWK=/usr/bin/mawk
+if [ -x /usr/bin/mawk ]
+then 
+	export AWK=/usr/bin/mawk
+fi
 
 export LDFLAGS="-L${KANAPI_BASE}/readline-${readline_ver}/lib -lreadline ${LDFLAGS}"
 
