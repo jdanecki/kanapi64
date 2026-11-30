@@ -38,9 +38,9 @@ BUILDTYPE=meson
 # 	pkg_curl	
 # }
 
-CFLAGS="-lm"
-LDFLAGS="-lm"
-export MESON_FLAGS="-Dtests=false"
+CFLAGS="${CFLAGS} -lm"
+LDFLAGS="${LDFLAGS} -lm"
+export MESON_FLAGS="-Dtests=false -Dselinux=disabled"
 export SSL_CERT_FILE="${KANAPI_BASE}/curl-${curl_ver}/etc/ca-bundle.crt"
 # pkg_configure() {
 #     mkdir build 
@@ -55,9 +55,11 @@ export SSL_CERT_FILE="${KANAPI_BASE}/curl-${curl_ver}/etc/ca-bundle.crt"
 # }
 
 pkg_check() {
+	echo "CFLAGS=${CFLAGS}"
+	echo "LDFLAGS=${LDFLAGS}"
 	echo "KANAPI_BASE=${KANAPI_BASE}"
-	echo -n "ca-bundle: /kanapi_0.11/packages/curl-${curl_ver}/etc/ca-bundle.crt "
-	if [ -e /kanapi_0.11/packages/curl-${curl_ver}/etc/ca-bundle.crt ]
+	echo -n "ca-bundle: ${KANAPI_BASE}/curl-${curl_ver}/etc/ca-bundle.crt "
+	if [ -e ${KANAPI_BASE}/curl-${curl_ver}/etc/ca-bundle.crt ]
 	then
 	    echo "ok"
 	else 
