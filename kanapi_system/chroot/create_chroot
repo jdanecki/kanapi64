@@ -204,4 +204,5 @@ export KANAPI_ROOT=${CHROOT_DIR}
 ${KANAPI_SCRIPTS_DIR}/create_rootfs
 ln -sf ${LIBC_PREFIX}/lib/ld-linux-x86-64.so.2 ${CHROOT_KANAPI_DIR}/packages/libs
 cp -f ${THIS_DIR}/start-chroot.sh ${CHROOT_DIR}
+mkdir -p ${CHROOT_KANAPI_DIR}/home/src
 
