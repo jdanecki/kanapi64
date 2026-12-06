@@ -23,6 +23,7 @@ VER=3.24.52
 URL="https://gitlab.gnome.org/GNOME/gtk/-/archive/${VER}/gtk-${VER}.tar.bz2"
 EXT=tar.bz2
 BUILDTYPE=meson
+LIB_DEPENDS="libpng"
 
 . ../settings
 

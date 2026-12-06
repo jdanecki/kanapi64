@@ -29,6 +29,7 @@ LIB_DEPENDS="libpng zlib expat x11 xcb xau xext"
 
 export LDFLAGS="${LDFLAGS} -lpthread -lm"
 export CPP="gcc -E ${CFLAGS}"
+export CFLAGS="${CFLAGS} -O2 -std=gnu11" 
 
 pkg_configure() {
 	${PACKAGE_SRCDIR}/configure --prefix=$PREFIX  \

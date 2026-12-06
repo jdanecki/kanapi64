@@ -116,6 +116,39 @@ int test3()
     return 0;
 }
 
+int test4()
+{
+    GError *error = NULL;
+    GdkPixbuf *pb = gdk_pixbuf_new_from_resource("/org/gtk/libgtk/icons/24x24/status/image-missing.png", &error);
+    GtkWidget *image = gtk_image_new_from_pixbuf(pb);
+    GtkWidget *box = gtk_box_new(GTK_ORIENTATION_VERTICAL, 0);
+    gtk_box_pack_start(GTK_BOX(box), image, TRUE, TRUE, 0);
+    GtkWidget *window = gtk_window_new(GTK_WINDOW_TOPLEVEL);
+    gtk_container_add(GTK_CONTAINER(window), box);
+
+    gtk_widget_show_all(window);
+    gtk_main();
+}
+
+int test5()
+{
+    GtkWidget *window, *image;
+    GIcon *icon;
+    GError *error = NULL;
+
+    icon = g_icon_new_for_string("/org/gtk/libgtk/icons/24x24/status/image-missing.png", &error);
+
+    image = gtk_image_new_from_gicon(icon, GTK_ICON_SIZE_DIALOG);
+
+    window = gtk_window_new(GTK_WINDOW_TOPLEVEL);
+    gtk_container_add(GTK_CONTAINER(window), image);
+
+    gtk_widget_show_all(window);
+
+    gtk_main();
+    return 0;
+}
+
 int main(int argc, char **argv)
 {
     gtk_init(&argc, &argv);
@@ -129,6 +162,9 @@ int main(int argc, char **argv)
     //test1();
 //    test2();
     test3();
+    test4();
+    test5();
+
     return 0;
 }
 

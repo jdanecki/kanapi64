@@ -55,7 +55,7 @@ test_gl: test_gl.c
 test_flags:	
 	gcc test_gcc0.c -Wall -Wno-error-implicit-function-declaration -o $(RESULTS)/test_flags ; $(RESULTS)/test_flags
 
-FLAGS:=$(shell pkg-config --cflags --libs gtk+-3.0)
+FLAGS:=$(shell pkg-config --cflags --libs gtk+-3.0) -lpng -lm
 
 test_gtk: test_gtk.c
 	 gcc -g test_gtk.c $(FLAGS) -o test_gtk

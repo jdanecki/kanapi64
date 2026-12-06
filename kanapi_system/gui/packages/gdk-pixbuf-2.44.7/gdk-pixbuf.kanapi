@@ -27,18 +27,7 @@ BUILDTYPE=meson
 . ../settings
 
 MESON_FLAGS="-Dandroid=disabled -Dglycin=disabled -Dinstalled_tests=false -Dman=false -Dtests=false -Dbuiltin_loaders=none -Djpeg=enabled -Dgif=enabled -Dpng=enabled -Dtiff=enabled"
-# pkg_configure() {
-#     if [ -d build ] ; then rm -r build; fi
-#     mkdir -p build
-#     meson setup --prefix $PREFIX build ${PACKAGE_SRCDIR} 
-# }
-
-# pkg_build() {
-#     meson compile -C build
-# }
-#
-# pkg_install() {
-#     meson install -C build
-# 	pkg_install_bin_all && pkg_install_libs && pkg_install_pc_lib_all_only
-#     meson install -C build
-# }
+pkg_install() {
+    pkg_install_all_meson &&
+    gdk-pixbuf-query-loaders > ${PREFIX}/lib/gdk-pixbuf-2.0/2.10.0/loaders.cache
+}

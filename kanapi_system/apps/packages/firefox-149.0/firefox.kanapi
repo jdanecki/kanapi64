@@ -61,3 +61,7 @@ pkg_check() {
   CONFIG_FLAGS="--help"
   pkg_configure | less
 }
+
+# MOZ_SANDBOX_LOGGING=1 firefox
+# security.sandbox.content.read_path_whitelist
+# security.sandbox.content.level=2

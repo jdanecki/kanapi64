@@ -29,3 +29,9 @@ SF_URL="enlightenment/${PACKAGE_NAME}-src/${VER}/${PACKAGE_NAME}-${VER}.${EXT}"
 
 export LDFLAGS="${LDFLAGS} -lm -L${KANAPI_BASE}/jpegsrc-${jpegsrc_ver}/lib -L${KANAPI_BASE}/bzip2-${bzip2_ver}/lib"
 export CFLAGS="${CFLAGS} -I${KANAPI_BASE}/jpegsrc-${jpegsrc_ver}/include -I${KANAPI_BASE}/bzip2-${bzip2_ver}/include"
+
+pkg_check() {
+    echo "CFLAGS=$CFLAGS"
+    echo "LDFLAGS=$LDFLAGS"
+}
+

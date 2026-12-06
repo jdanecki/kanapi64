@@ -568,6 +568,7 @@ glow: go
 	@$(RUN_TARGET)
 
 arandr:
+# pip3 install PyGObject
 	@$(RUN_TARGET)
 
 qt5ct:

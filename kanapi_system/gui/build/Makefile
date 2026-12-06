@@ -73,6 +73,7 @@ gtk3-libs: gtkmm
 
 
 gtk4: SDL2
+#needs xcursor from x11
 	@$(RUN_TARGET)
 
 xdg-desktop-portal: pipewire bubblewrap
@@ -94,6 +95,7 @@ glib-introspection:
 	@$(RUN_TARGET)
 
 pango-introspection: harfbuzz-introspection
+# needs cairo
 	@$(RUN_TARGET)
 
 harfbuzz-introspection:

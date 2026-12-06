@@ -34,7 +34,8 @@ pkg_configure() {
     if [ -d build ] ; then rm -r build; fi &&
     mkdir -p build &&
     meson setup --prefix $PREFIX build ${PACKAGE_SRCDIR}  \
-    -Dplatforms=x11 -Dgallium-drivers=crocus,i915,iris,zink,radeonsi -Dvulkan-drivers=intel,amd \
+    -Dplatforms=x11 -Dgallium-drivers=crocus,i915,iris,zink,radeonsi,nouveau,llvmpipe,softpipe \
+    -Dvulkan-drivers=intel,amd -Dglx=dri \
     -Dgallium-rusticl=false -Dcpp_rtti=false -Dllvm=enabled \
     -Dandroid-libbacktrace=disabled -Dandroid-libperfetto=disabled -Dandroid-strict=false \
     -Degl=enabled -Dgbm=enabled \
