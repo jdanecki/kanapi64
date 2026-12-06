@@ -44,4 +44,5 @@ pkg_install() {
   mkdir -p ${PREFIX}
   cd build
   make install DESTDIR=${PREFIX}
+# copy your timezone to /kanapi_0.13/packages/glibc-2.43/etc/localtime
 }
