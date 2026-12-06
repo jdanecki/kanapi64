@@ -23,11 +23,11 @@ VER=1.8.2
 URL="https://gitlab.gnome.org/GNOME/libhandy/-/archive/${VER}"
 EXT=tar.gz
 #build depends on
-#LIB_DEPENDS=""
+LIB_DEPENDS="libpng"
 
 . ../settings
 
-#export LDFLAGS="${LDFLAGS} "
+export LDFLAGS="${LDFLAGS} -lm"
 #export CFLAGS="${CFLAGS} "
 
 pkg_configure() {
