@@ -83,8 +83,8 @@ pkg_install() {
 		patchelf --set-interpreter ${LIBC_PREFIX}/lib/ld-linux-x86-64.so.2 ${PREFIX}/libexec/gcc/x86_64-pc-linux-gnu/${VER}/$i
 	done
 
-	${LN_SF} ${PREFIX}/lib /usr/lib
-	${LN_SF} ${PREFIX}/include /usr/include
+	#${LN_SF} ${PREFIX}/lib /usr/lib
+	#${LN_SF} ${PREFIX}/include /usr/include
 }
 
 pkg_check() {

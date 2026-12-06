@@ -26,8 +26,6 @@ LIB_DEPENDS="openssl libgcrypt"
 
 . ../settings
 
-#export LDFLAGS="${LDFLAGS} -L${LD_LIBRARY_PATH}"
-
 pkg_configure() {
 	${PACKAGE_SRCDIR}/configure --prefix=$PREFIX --disable-rpath
 }

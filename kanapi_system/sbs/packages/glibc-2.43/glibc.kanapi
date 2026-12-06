@@ -63,7 +63,7 @@ pkg_install() {
 	fi
 	mkdir -p ${KANAPI_BASE}/libs
 	ln -sf ${PREFIX}/lib/ld-linux-x86-64.so.2 ${KANAPI_BASE}/libs
-	ln -sf ${PREFIX}/lib /usr/lib
-	ln -sf ${PREFIX}/include /usr/include
+	#ln -sf ${PREFIX}/lib /usr/lib
+	#ln -sf ${PREFIX}/include /usr/include
 }
 

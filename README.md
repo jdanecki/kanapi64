@@ -46,7 +46,7 @@ The simplest way to try KaNaPi is to use docker images from docker hub.
 * GUI image  - https://hub.docker.com/r/kanapi/kanapi-gui
 * APPS image - https://hub.docker.com/r/kanapi/kanapi-apps
 
-Docker image versions are described [here](docker-images.md)
+Docker image versions are described [here](doc/old/docker-images.md)
 
 ## Authors 
 

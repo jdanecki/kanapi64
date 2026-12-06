@@ -446,4 +446,13 @@ dosfstools:
 grub: efibootmgr dosfstools
 	@$(RUN_TARGET)
 
+distcc:
+	@$(RUN_TARGET)
+
+nload:
+	@$(RUN_TARGET)
+
+iperf:
+	@$(RUN_TARGET)
+
 endif

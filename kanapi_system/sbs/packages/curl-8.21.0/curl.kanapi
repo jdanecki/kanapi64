@@ -24,7 +24,7 @@ URL="https://curl.se/download"
 EXT=tar.bz2
 #build depends on
 
-LIB_DEPENDS="libssh2 zlib openssl"
+LIB_DEPENDS="libssh2 zlib openssl libzstd"
 
 . ../settings
 #USE_WGET=1

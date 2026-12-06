@@ -31,7 +31,7 @@ LIB_DEPENDS="zlib openssl"
 export CFLAGS="${CFLAGS}"
 export LDFLAGS="${LDFLAGS} -lpthread"
 
-CONFIG_FLAGS="--without-openssl-header-check --disable-strip --with-privsep-path=${PREFIX}/var/empty"
+CONFIG_FLAGS="--without-openssl-header-check --disable-strip --with-privsep-path=${PREFIX}/var/empty --with-sandbox=no"
 
 pkg_install() {
 	${MAKE} install-nokeys MAKEINFO=true && pkg_install_all_common

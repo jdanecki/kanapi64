@@ -23,6 +23,8 @@ VER=8.3
 URL="GNU"
 EXT=tar.gz
 #build depends on
+LIB_DEPENDS="ncursesw tinfow"
+
 . ../settings
 
 CONFIG_FLAGS="bash_cv_func_sigsetjmp=yes bash_cv_wcwidth_broken=no"
@@ -33,3 +35,11 @@ pkg_install() {
 	if [ -d ${PREFIX}/bin ] ; then rmdir ${PREFIX}/bin ; fi
 	exit ${RET}
 }
+
+pkg_check() {
+	echo "CFLAGS=${CFLAGS}"
+	which awk
+	awk --version
+	/usr/bin/ldd `which awk`
+}
+
