@@ -24,34 +24,26 @@ RUN_TARGET_VER=$(call check_dir,$(DIR_NAME_VER),$(target_package)); $(call targe
 endif
 
 kanapi_download:
-	@if [ "$${TRAVIS}" = "true" ] ; then echo "travis_fold:start:$(PKG)_download" ; fi
 	@PKG_COLOR=$(colorBoldMagenta) pkg_kanapi $(PKG).kanapi download $(VERBOSE)
-	@if [ "$${TRAVIS}" = "true" ] ; then echo "travis_fold:end:$(PKG)_download" ; fi
 	$(call DATE_RULE)
 
 kanapi_redownload:
 	@PKG_COLOR=$(colorBoldMagenta) pkg_kanapi $(PKG).kanapi redownload $(VERBOSE)
 
 kanapi_prepare: kanapi_download
-	@if [ "$${TRAVIS}" = "true" ] ; then echo "travis_fold:start:$(PKG)_prepare" ; fi
 	@pkg_kanapi $(PKG).kanapi prepare $(VERBOSE)
-	@if [ "$${TRAVIS}" = "true" ] ; then echo "travis_fold:end:$(PKG)_prepare" ; fi
 	$(call DATE_RULE)
 
 kanapi_reprepare: kanapi_download
 	@pkg_kanapi $(PKG).kanapi reprepare $(VERBOSE)
 
 kanapi_configure: kanapi_prepare
-	@if [ "$${TRAVIS}" = "true" ] ; then echo "travis_fold:start:$(PKG)_configure" ; fi
 	@PKG_COLOR=$(colorBrown) pkg_kanapi $(PKG).kanapi configure $(VERBOSE)
 	@#; if [ "$$?" != "0" ] ; then find . -name config.log -exec cat {} \; ; false; fi
-	@if [ "$${TRAVIS}" = "true" ] ; then echo "travis_fold:end:$(PKG)_configure" ; fi
 	$(call DATE_RULE)
 
 kanapi_build: kanapi_configure
-	@if [ "$${TRAVIS}" = "true" ] ; then echo "travis_fold:start:$(PKG)_build" ; fi
 	@PKG_COLOR=$(colorBoldGreen) pkg_kanapi $(PKG).kanapi build $(VERBOSE)
-	@if [ "$${TRAVIS}" = "true" ] ; then echo "travis_fold:end:$(PKG)_build" ; fi
 	$(call DATE_RULE)
 
 kanapi_rebuild_install:
@@ -65,10 +57,8 @@ kanapi_install: kanapi_verify kanapi_build
 			echo -e "\n$(PKG): already installed\n"; \
 			exit 0; \
 		fi; \
-		if [ "$${TRAVIS}" = "true" ]; then echo "travis_fold:start:$(PKG)_install"; fi; \
 		PKG_COLOR=$(colorBoldBlue) pkg_kanapi $(PKG).kanapi install $(VERBOSE); \
 		pkg_kanapi $(PKG).kanapi verify $(VERBOSE); \
-		if [ "$${TRAVIS}" = "true" ]; then echo "travis_fold:end:$(PKG)_install"; fi; \
 		pkg_kanapi $(PKG).kanapi update_meta $(VERBOSE); \
 		if [ "$${CI}" = "true" ]; then df -h /; fi; \
 	}
