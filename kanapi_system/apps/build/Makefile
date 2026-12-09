@@ -623,4 +623,7 @@ libppd:
 qpdf:
 	@$(RUN_TARGET)
 
+nvtop:
+	@$(RUN_TARGET)
+
 endif
